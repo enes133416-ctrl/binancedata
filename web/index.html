@@ -74,6 +74,8 @@
   .grid2 { display:grid; grid-template-columns:repeat(auto-fit, minmax(320px, 1fr)); gap:12px; }
   .grid2 label { display:flex; justify-content:space-between; align-items:center; gap:8px; color:var(--muted); margin:6px 0; font-size:13px; }
   ol.steps { padding-left:18px; color:var(--muted); font-size:13px; } ol.steps b { color:var(--text); }
+  ul.findings { margin:4px 0 12px; padding-left:20px; } ul.findings li { margin:3px 0; }
+  table.jt tr.cur td { background:#1e2533; font-weight:600; }
   footer { color:var(--muted); font-size:12px; padding:16px; text-align:center; border-top:1px solid var(--line); }
   td.coin, table.main th:first-child { position:sticky; left:0; background:var(--bg); z-index:1; }
   table.main th:first-child { background:var(--panel); }
@@ -109,6 +111,7 @@
   <div class="tabs">
     <button data-tab="tabLive" class="on">Canlı tarama</button>
     <button data-tab="tabJournal">Sinyal kayıtları &amp; isabet</button>
+    <button data-tab="tabForward">Forward test</button>
     <button data-tab="tabSettings">Ayarlar &amp; Telegram</button>
   </div>
 
@@ -138,6 +141,13 @@
     <div id="journal"></div>
     <button class="btn" id="exportCsv">CSV indir</button>
     <button class="btn" id="clearJournal">Kayıtları sil</button>
+  </section>
+
+  <section id="tabForward" class="tab" hidden>
+    <p class="muted small">Her coin için her <input id="ftEvery" type="number" min="5" step="5" style="width:52px"> saniyede o anki tahmin (skor, yön, hedef/stop, süre)
+      kaydedilir; 1/3/5/15 dk sonra gerçekte ne olduğu ölçülür. Sayfa açık kaldıkça birikir.
+      <button class="btn" id="ftToggle">Durdur</button> <button class="btn" id="ftCsv">CSV indir</button> <button class="btn" id="ftClear">Sıfırla</button></p>
+    <div id="forward"></div>
   </section>
 
   <section id="tabSettings" class="tab" hidden>
@@ -176,5 +186,6 @@
 <footer>Veriler Binance'in herkese açık uç noktalarından doğrudan bu tarayıcıya gelir. Bu bir analiz aracıdır, yatırım tavsiyesi değildir ve emir açamaz. 20x kaldıraçta %5'lik ters hareket pozisyonu tasfiye eder; her zaman stop kullan.</footer>
 <script src="engine.js"></script>
 <script src="app.js"></script>
+<script src="forward.js"></script>
 </body>
 </html>

@@ -52,6 +52,7 @@ izleme listesi: SUN, TRX, JST, GENIUS, SC, KMNO, HYPE, LUNC, NIGHT, LISTA (Ayarl
   marjin getirisi ve yaklaşık likidasyon fiyatı.
 - **Bildirim:** ses, masaüstü bildirimi ve **Telegram** (bot token + chat id; kurulum adımları
   “Ayarlar & Telegram” sekmesinde). Token sadece tarayıcının localStorage'ında durur.
+- **Forward test sekmesi:** her 30 sn her coinin tahminini kaydeder, 1/3/5/15 dk sonra ölçer: skor gücüne göre yön isabeti ve “kenar”, eşik senaryoları (±30…±70 eşikte hedef/stop/net getiri), süre tahmininin isabeti, coin ve gösterge bazında başarı, otomatik Türkçe bulgular; CSV indirilebilir.
 - **Sinyal kayıtları:** her sinyal kaydedilir, hedef/stop/zaman aşımı sonucu otomatik işlenir; coin ve
   skor aralığına göre isabet oranı, ortalama getiri ve ortalama süre gösterilir; CSV indirilebilir.
 
