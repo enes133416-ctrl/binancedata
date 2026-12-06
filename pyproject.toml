@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "binance-mcp"
+version = "1.0.0"
+description = "Live Binance market data (prices, order books, candlesticks, indicators, futures) for Claude via MCP"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = ["mcp>=1.10"]
+
+[project.scripts]
+binance-mcp = "binance_mcp.server:main"
+binance-data = "binance_mcp.cli:main"
+
+[tool.setuptools]
+packages = ["binance_mcp"]

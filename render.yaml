@@ -1,0 +1,13 @@
+# One-click deploy on Render.com (Blueprint). Pick the Frankfurt region:
+# Binance blocks US servers (HTTP 451), futures data needs a non-US region.
+services:
+  - type: web
+    name: binance-mcp
+    runtime: docker
+    region: frankfurt
+    plan: free
+    envVars:
+      - key: MCP_PATH
+        generateValue: true   # random secret; your URL becomes https://<app>.onrender.com/<value>
+      - key: BINANCE_TZ_OFFSET
+        value: "3"
