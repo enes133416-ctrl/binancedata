@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sinyal Paneli: 10 Coin Canlı</title>
+<style>
+  :root { --bg:#0b0e14; --panel:#121722; --line:#232a36; --text:#e6e9ef; --muted:#8a93a6; --up:#2ebd85; --dn:#f6465d; --acc:#f0b90b; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  header { display:flex; flex-wrap:wrap; align-items:center; gap:10px 16px; padding:10px 16px; border-bottom:1px solid var(--line); background:var(--panel); position:sticky; top:0; z-index:5; }
+  header h1 { font-size:16px; margin:0; }
+  .feeds { display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin-left:auto; }
+  .feed { font-size:12px; padding:2px 8px; border-radius:10px; background:#1b2130; color:var(--muted); }
+  .feed.ok { color:var(--up); } .feed.bad { color:#e0a030; }
+  .clock { font:12px ui-monospace, monospace; color:var(--muted); }
+  .controls { display:flex; flex-wrap:wrap; gap:8px 18px; align-items:center; padding:10px 16px; border-bottom:1px solid var(--line); }
+  .controls label { color:var(--muted); font-size:13px; display:flex; align-items:center; gap:6px; }
+  .seg button, .tfs button, .tabs button, .btn { background:#1b2130; color:var(--text); border:1px solid var(--line); padding:4px 10px; cursor:pointer; font:inherit; font-size:13px; }
+  .seg button:first-child { border-radius:6px 0 0 6px; } .seg button:last-child { border-radius:0 6px 6px 0; }
+  .seg button.on, .tfs button.on, .tabs button.on { background:var(--acc); color:#111; border-color:var(--acc); font-weight:600; }
+  .btn { border-radius:6px; }
+  input[type=number], input[type=text], input[type=password] { background:#0e121a; color:var(--text); border:1px solid var(--line); border-radius:6px; padding:4px 6px; font:inherit; font-size:13px; }
+  input[type=number] { width:64px; }
+  main { padding:12px 16px 40px; max-width:1500px; margin:0 auto; }
+  .tabs { display:flex; gap:4px; margin-bottom:10px; }
+  .tabs button { border-radius:6px; }
+  .wrap { overflow-x:auto; border:1px solid var(--line); border-radius:8px; }
+  table.main { width:100%; border-collapse:collapse; min-width:1180px; }
+  table.main th { text-align:left; font-weight:500; color:var(--muted); font-size:12px; padding:8px; border-bottom:1px solid var(--line); background:var(--panel); white-space:nowrap; }
+  table.main td { padding:7px 8px; border-bottom:1px solid #1a202b; white-space:nowrap; }
+  table.main tbody tr { cursor:pointer; }
+  table.main tbody tr:hover { background:#151b27; }
+  tr.sel { background:#1a2233 !important; }
+  tr.flash { animation:fl 1s ease-in-out 6; }
+  @keyframes fl { 50% { background:#3a3210; } }
+  td.coin b { display:block; } td.coin small { color:var(--muted); font-size:11px; } td.coin em { color:#e0a030; font-style:normal; }
+  .num { font-family:ui-monospace, SFMono-Regular, Menlo, monospace; font-size:13px; text-align:right; }
+  .up { color:var(--up); } .dn { color:var(--dn); } .muted { color:var(--muted); } .small { font-size:12px; }
+  .cbar { display:inline-block; position:relative; height:8px; background:#1b2130; border-radius:4px; vertical-align:middle; }
+  .cbar::after { content:''; position:absolute; left:50%; top:-2px; bottom:-2px; width:1px; background:#3a4356; }
+  .cbar i { position:absolute; top:0; bottom:0; border-radius:4px; }
+  .cbar i.bu { background:var(--up); } .cbar i.bd { background:var(--dn); }
+  td.score b { display:inline-block; width:38px; text-align:right; font-family:ui-monospace, monospace; margin-left:6px; }
+  .pill { display:inline-block; padding:1px 8px; border-radius:10px; font-size:12px; background:#2a2f3c; }
+  .pill.pl { background:rgba(46,189,133,.18); color:var(--up); font-weight:600; }
+  .pill.ps { background:rgba(246,70,93,.18); color:var(--dn); font-weight:600; }
+  #detail { margin-top:14px; display:grid; grid-template-columns: 1fr 250px 380px; gap:12px; }
+  #detail[hidden] { display:none; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:12px; min-width:0; }
+  .card h3 { margin:0 0 8px; font-size:15px; } .card h3 small { color:var(--muted); font-weight:400; font-size:12px; }
+  #chart { width:100%; height:380px; display:block; }
+  .tfs { display:flex; gap:2px; margin-bottom:8px; } .tfs button { border-radius:4px; padding:2px 9px; }
+  .lv { position:relative; display:flex; justify-content:space-between; font:12px ui-monospace, monospace; padding:1px 4px; }
+  .lv i { position:absolute; right:0; top:0; bottom:0; opacity:.18; }
+  .lv.ask { color:var(--dn); } .lv.ask i { background:var(--dn); }
+  .lv.bid { color:var(--up); } .lv.bid i { background:var(--up); }
+  .lv span { position:relative; }
+  .lv.mid { justify-content:center; color:var(--acc); padding:5px 0; font-weight:600; }
+  .planhead { font-size:16px; margin-bottom:8px; } .planhead .pill { margin-left:6px; font-size:11px; }
+  table.pt { width:100%; border-collapse:collapse; margin:6px 0; } table.pt td, table.pt th { padding:3px 4px; font-size:13px; border-bottom:1px solid #1a202b; text-align:left; }
+  table.pt th { color:var(--muted); font-weight:500; font-size:12px; }
+  table.pt tr.cur td { background:#1e2533; font-weight:600; }
+  .comp { display:grid; grid-template-columns:90px 96px 34px; align-items:center; gap:4px; font-size:12px; color:var(--muted); }
+  .comps { margin:8px 0; }
+  .note { padding:8px 12px; border-radius:6px; margin:0 0 8px; font-size:13px; }
+  .note.warn { background:#2c2414; color:#f3c969; } .note.info { background:#14212c; color:#8cc4f0; }
+  #loading { color:var(--muted); font-size:13px; }
+  .jstats { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:10px; }
+  .jstats div { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:10px 14px; min-width:150px; }
+  .jstats b { display:block; font-size:20px; } .jstats span { color:var(--muted); font-size:12px; }
+  table.jt { border-collapse:collapse; width:100%; margin-bottom:12px; } table.jt th, table.jt td { padding:5px 8px; border-bottom:1px solid #1a202b; text-align:left; font-size:13px; white-space:nowrap; }
+  table.jt th { color:var(--muted); font-weight:500; }
+  .grid2 { display:grid; grid-template-columns:repeat(auto-fit, minmax(320px, 1fr)); gap:12px; }
+  .grid2 label { display:flex; justify-content:space-between; align-items:center; gap:8px; color:var(--muted); margin:6px 0; font-size:13px; }
+  ol.steps { padding-left:18px; color:var(--muted); font-size:13px; } ol.steps b { color:var(--text); }
+  footer { color:var(--muted); font-size:12px; padding:16px; text-align:center; border-top:1px solid var(--line); }
+  td.coin, table.main th:first-child { position:sticky; left:0; background:var(--bg); z-index:1; }
+  table.main th:first-child { background:var(--panel); }
+  tr.sel td.coin { background:#1a2233; }
+  @media (max-width: 1100px) { #detail { grid-template-columns:1fr; } }
+  @media (max-width: 700px) { header { position:static; } main { padding:10px 8px 40px; } #chart { height:300px; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Sinyal Paneli <span class="muted" style="font-weight:400">· 10 coin canlı</span></h1>
+  <span id="tgBadge" class="feed bad">Telegram</span>
+  <div class="feeds" id="feeds"></div>
+</header>
+
+<div class="controls">
+  <label>Kaldıraç
+    <span class="seg"><button data-lev="5">5x</button><button data-lev="10">10x</button><button data-lev="20">20x</button></span>
+  </label>
+  <label>Sinyal eşiği ±<b id="thv"></b>
+    <input id="threshold" type="range" min="35" max="90" step="1">
+  </label>
+  <label>Min. hedef % <input id="minTarget" type="number" step="0.05" min="0.1"></label>
+  <label>Max. süre (dk) <input id="maxMin" type="number" step="1" min="1"></label>
+  <label><input id="sound" type="checkbox"> Ses</label>
+  <label><input id="desktop" type="checkbox"> Masaüstü bildirimi</label>
+  <label><input id="sortScore" type="checkbox"> Skora göre sırala</label>
+  <span id="loading"></span>
+</div>
+
+<main>
+  <div id="notes"></div>
+  <div class="tabs">
+    <button data-tab="tabLive" class="on">Canlı tarama</button>
+    <button data-tab="tabJournal">Sinyal kayıtları &amp; isabet</button>
+    <button data-tab="tabSettings">Ayarlar &amp; Telegram</button>
+  </div>
+
+  <section id="tabLive" class="tab">
+    <div class="wrap">
+      <table class="main">
+        <thead><tr>
+          <th>Coin</th><th class="num">Fiyat</th><th title="−100 güçlü short … +100 güçlü long">Skor</th><th>Durum</th><th class="num">15 sn</th>
+          <th class="num">1 dk</th><th class="num">3 dk</th><th class="num">5 dk</th><th class="num">15 dk</th>
+          <th class="num">Spread</th><th title="Fiyata yakın seviyelerde alıcı (yeşil) / satıcı (kırmızı) ağırlığı">Defter</th>
+          <th title="Son 30 sn agresif alım (yeşil) / satım (kırmızı)">Akış 30sn</th>
+          <th class="num">Fonlama</th><th class="num" title="Açık pozisyon değişimi, son 15 dk">OI 15dk</th>
+          <th class="num" title="1 dakikalık ortalama gerçek aralık: coinin dakikada ne kadar oynadığı">ATR 1dk</th>
+        </tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+    <p class="muted small">Satıra tıkla: grafik (1s/1m/3m/5m/15m/1h/1d), emir defteri ve kaldıraç bazında işlem planı. Sinyal, skor eşiği <b>art arda birkaç saniye</b> aşılınca, kâr/risk oranı uygunsa ve hedef “max. süre” içinde ulaşılabilir görünüyorsa tetiklenir.</p>
+    <div id="detail" hidden>
+      <div class="card"><h3 id="dtitle"></h3><div class="tfs" id="tfs"></div><canvas id="chart"></canvas></div>
+      <div class="card"><h3>Emir defteri <small>ilk 10 seviye</small></h3><div id="book"></div></div>
+      <div class="card"><h3>İşlem planı</h3><div id="plan"></div></div>
+    </div>
+  </section>
+
+  <section id="tabJournal" class="tab" hidden>
+    <div id="journal"></div>
+    <button class="btn" id="exportCsv">CSV indir</button>
+    <button class="btn" id="clearJournal">Kayıtları sil</button>
+  </section>
+
+  <section id="tabSettings" class="tab" hidden>
+    <div class="grid2">
+      <div class="card">
+        <h3>Telegram bildirimi</h3>
+        <ol class="steps">
+          <li>Telegram'da <b>@BotFather</b>'ı aç, <b>/newbot</b> yaz, bota bir isim ver. Verdiği <b>token</b>'ı kopyala.</li>
+          <li>BotFather'ın verdiği linkten <b>kendi botunu</b> aç ve <b>Başlat</b>'a (/start) bas.</li>
+          <li>Token'ı aşağıya yapıştır, <b>Chat ID bul</b>'a bas.</li>
+          <li><b>Test mesajı gönder</b>'e bas; Telegram'a mesaj gelmeli.</li>
+        </ol>
+        <label>Bot token <input id="tgToken" type="password" placeholder="123456:ABC..." autocomplete="off" style="width:240px"></label>
+        <label>Chat ID <input id="tgChat" type="text" placeholder="otomatik bulunur" style="width:240px"></label>
+        <label><span><input id="tgOutcome" type="checkbox"> Sinyal sonucunu da bildir (hedef / stop / süre doldu)</span></label>
+        <p><button class="btn" id="tgFind">Chat ID bul</button> <button class="btn" id="tgTest">Test mesajı gönder</button></p>
+        <p id="tgMsg" class="small"></p>
+        <p class="muted small">Token sadece bu tarayıcıda saklanır, hiçbir sunucuya gitmez (yalnızca Telegram'a). Telegram botları telefon numarasına doğrudan mesaj atamaz; bu yüzden bot + chat id gerekir.</p>
+      </div>
+      <div class="card">
+        <h3>Strateji ayarları</h3>
+        <label>Kâr / risk oranı (hedef ÷ stop) <input id="rr" type="number" step="0.1" min="1"></label>
+        <label>Sinyal için kaç saniye üst üste eşik aşılsın <input id="hold" type="number" step="1" min="1"></label>
+        <label>Aynı coinde sinyaller arası bekleme (sn) <input id="cooldownSec" type="number" step="10" min="0"></label>
+        <label>Sinyal zaman aşımı (dk) <input id="timeoutMin" type="number" step="1" min="1"></label>
+        <label>Taker komisyonu, işlem başı (%) <input id="takerFee" type="number" step="0.005" min="0"></label>
+        <label>Bakım marjini oranı, likidasyon tahmini için (%) <input id="mmr" type="number" step="0.1" min="0"></label>
+        <h3 style="margin-top:14px">Coin listesi</h3>
+        <p><input id="coinsInput" type="text" style="width:100%"></p>
+        <button class="btn" id="saveCoins">Kaydet ve yeniden yükle</button>
+        <p class="muted small">Vadeli kontrat varsa o kullanılır (ör. LUNC → 1000LUNCUSDT); yoksa spot verisi.</p>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>Veriler Binance'in herkese açık uç noktalarından doğrudan bu tarayıcıya gelir. Bu bir analiz aracıdır, yatırım tavsiyesi değildir ve emir açamaz. 20x kaldıraçta %5'lik ters hareket pozisyonu tasfiye eder; her zaman stop kullan.</footer>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

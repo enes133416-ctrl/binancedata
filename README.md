@@ -25,12 +25,49 @@ veriden verir.
 | `get_market_overview` | Tek çağrıda piyasa özeti (BTC, ETH…, yükselen/düşen sayısı, liderler) |
 | `search_symbols` | Sembol arama (örn. "PEPE", "TRY") |
 | `get_futures_metrics` | Vadeli: mark/index fiyat, funding (anlık + geçmiş), open interest (+ geçmiş), long/short oranları, taker alış/satış oranı |
+| `scan_watchlist` | **Kısa vade sinyal taraması**: izleme listesindeki her coin için −100…+100 long/short skoru, nedenleri, giriş/hedef/stop, tahmini süre ve 5x/10x/20x izole kaldıraçta marjin getirisi + yaklaşık likidasyon |
 | `binance_status` | Bağlantı kontrolü |
 
 Semboller esnektir: `btc` → BTCUSDT, `eth/try` → ETHTRY, `SOL-USDC` → SOLUSDC.
 Saatler varsayılan olarak Türkiye saatiyle (UTC+3) gösterilir.
 
 ![örnek grafik](docs/example_chart.png)
+
+---
+
+## Sinyal Paneli (web/): 10 coin canlı tarama + Telegram
+
+`web/` klasörü, tarayıcıda çalışan, sunucu gerektirmeyen bir **canlı sinyal paneli**dir. Varsayılan
+izleme listesi: SUN, TRX, JST, GENIUS, SC, KMNO, HYPE, LUNC, NIGHT, LISTA (Ayarlar'dan değiştirilebilir).
+
+- **Veri:** Binance USDⓈ-M vadeli WebSocket'leri (defter `/public`, işlem/mum/mark price `/market`),
+  100 ms defter, anlık işlemler, 1s (işlemlerden üretilir) / 1m / 3m / 5m / 15m canlı mumlar, 1h / 1d,
+  fonlama, açık pozisyon (OI), long/short oranı, likidasyon akışı. Vadeli erişilemezse otomatik spot yedeği.
+- **Skor (−100…+100):** son 30 sn / 2 dk agresif alım-satım akışı, fiyata yakın defter dengesi,
+  saniyelik ivme, 1/3/5 dk momentum, 15 dk trend filtresi, OI/fonlama; RSI aşırılık cezası ve hacim
+  patlaması bonusu. Eşik birkaç saniye üst üste aşılınca, kâr/risk uygunsa ve hedef “max. süre”
+  içinde tipik olarak ulaşılabiliyorsa **sinyal** düşer.
+- **Plan:** limit giriş (en iyi alış/satış), hedef (min. %0,5, coinin oynaklığına göre), stop
+  (ATR/spread/fiyat adımı tabanlı), tahmini süre (tipik + aralık), 5x/10x/20x izole için komisyon dahil
+  marjin getirisi ve yaklaşık likidasyon fiyatı.
+- **Bildirim:** ses, masaüstü bildirimi ve **Telegram** (bot token + chat id; kurulum adımları
+  “Ayarlar & Telegram” sekmesinde). Token sadece tarayıcının localStorage'ında durur.
+- **Sinyal kayıtları:** her sinyal kaydedilir, hedef/stop/zaman aşımı sonucu otomatik işlenir; coin ve
+  skor aralığına göre isabet oranı, ortalama getiri ve ortalama süre gösterilir; CSV indirilebilir.
+
+**Açmak için** (Türkiye'den; vadeli veri ABD sunucularında engelli):
+- GitHub Pages: `main`'e birleştirince `https://enes133416-ctrl.github.io/binancedata/` adresinde yayınlanır
+  (bir kerelik: Settings → Pages → Source: *GitHub Actions*).
+- Veya yerelde: `cd web && python3 -m http.server 8000` → http://localhost:8000
+  (`index.html`'i çift tıklayıp açmak da çalışır).
+- URL seçenekleri: `?mode=spot` (spot verisine zorla), `?coins=HYPE,NIGHT,LUNC`.
+
+Aynı skor mantığı MCP tarafında `scan_watchlist` aracı ve `python3 -m binance_mcp.cli scan` komutudur
+(`binance_mcp/signals.py`; `tests/test_signals.py` iki motorun aynı skoru verdiğini kontrol eder).
+Motor testleri: `node --test tests/test_engine.js`.
+
+> Bu bir analiz aracıdır, yatırım tavsiyesi değildir ve emir açamaz. Önce “Sinyal kayıtları” sekmesinde
+> en az 30-50 sinyalin isabetini görün; 20x kaldıraçta %5 ters hareket pozisyonu tasfiye eder.
 
 ---
 

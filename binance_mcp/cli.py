@@ -8,6 +8,8 @@ Examples:
     binance-data ta sol --intervals 1h 4h 1d
     binance-data movers --sort losers
     binance-data futures btc
+    binance-data scan                      # 10 coinlik izleme listesi, kısa vade sinyal
+    binance-data scan hype night --threshold 50
 """
 
 from __future__ import annotations
@@ -17,12 +19,13 @@ import json
 import sys
 
 from . import market as md
+from . import signals as sg
 from .client import BinanceError
 
 
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(prog="binance-data", description="Binance anlık piyasa verisi")
-    p.add_argument("--market", "-m", default="spot", help="spot | futures")
+    p.add_argument("--market", "-m", default=None, help="spot | futures (varsayılan: spot; scan için futures)")
     sub = p.add_subparsers(dest="cmd", required=True)
 
     s = sub.add_parser("price", help="anlık fiyat")
@@ -82,10 +85,16 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("--period", default="1h")
     s.add_argument("--history", type=int, default=12)
 
+    s = sub.add_parser("scan", help="izleme listesi için kısa vadeli long/short sinyal taraması")
+    s.add_argument("coins", nargs="*")
+    s.add_argument("--threshold", type=int, default=60)
+    s.add_argument("--min-target", type=float, default=0.5)
+    s.add_argument("--max-minutes", type=float, default=15)
+
     sub.add_parser("status", help="bağlantı kontrolü")
 
     a = p.parse_args(argv)
-    m = a.market
+    m = a.market or "spot"
     try:
         if a.cmd == "price":
             out = md.get_prices(a.symbols or None, m, a.quote)
@@ -115,6 +124,8 @@ def main(argv: list[str] | None = None) -> int:
             out = md.search_symbols(a.query, m, a.quote)
         elif a.cmd == "futures":
             out = md.futures_metrics(a.symbol, a.period, a.history)
+        elif a.cmd == "scan":
+            out = sg.scan_watchlist(a.coins or None, a.market or "futures", a.threshold, a.min_target, a.max_minutes)
         else:
             out = md.status()
     except BinanceError as exc:

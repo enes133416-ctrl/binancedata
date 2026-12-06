@@ -18,6 +18,7 @@ from typing import Any, Callable
 import anyio
 
 from . import market as md
+from . import signals as sg
 from .client import BinanceError
 
 try:  # mcp >= 2
@@ -183,6 +184,20 @@ async def get_futures_metrics(symbol: str, period: str = "1h", history: int = 12
     long/short position ratio and taker buy/sell volume ratio.
     period: 5m 15m 30m 1h 2h 4h 6h 12h 1d; history: number of points (max 500, last 30 days)."""
     return _dump(await _run(md.futures_metrics, symbol, period, history))
+
+
+@server.tool()
+async def scan_watchlist(coins: list[str] | None = None, market: str = "futures", threshold: int = 60,
+                         min_target_pct: float = 0.5, max_minutes: float = 15) -> str:
+    """Short-term (seconds to 15 min) LONG/SHORT signal scan for a watchlist, for leveraged scalping.
+    Default watchlist: SUN TRX JST GENIUS SC KMNO HYPE LUNC NIGHT LISTA. For each coin it combines
+    aggressive trade flow (last 30 s / 2 min), order-book imbalance, second-level momentum, 1m/3m/5m
+    candle momentum, the 15m trend and futures OI/funding into a score -100..+100 (+ long, - short),
+    sorted strongest first. Coins near or above the threshold get a plan: limit entry, target, stop,
+    reward/risk, typical time to target, and margin P&L + approx. liquidation for 5x/10x/20x isolated
+    (fees included). market='futures' (USD-M, falls back to spot if blocked) or 'spot'.
+    Use it for questions like "which of my coins is giving a signal now?". Not financial advice."""
+    return _dump(await _run(sg.scan_watchlist, _list(coins), market, threshold, min_target_pct, max_minutes))
 
 
 @server.tool()
