@@ -18,6 +18,7 @@ from typing import Any, Callable
 import anyio
 
 from . import market as md
+from . import coach as ch
 from . import signals as sg
 from .client import BinanceError
 
@@ -198,6 +199,28 @@ async def scan_watchlist(coins: list[str] | None = None, market: str = "futures"
     (fees included). market='futures' (USD-M, falls back to spot if blocked) or 'spot'.
     Use it for questions like "which of my coins is giving a signal now?". Not financial advice."""
     return _dump(await _run(sg.scan_watchlist, _list(coins), market, threshold, min_target_pct, max_minutes))
+
+
+@server.tool()
+async def soxl_coach(symbol: str = "SOXL", side: str | None = None, leverage: float | None = None,
+                     entry_price: float | None = None, ref_price: float | None = None,
+                     liquidations_today: int = 0, losses_in_a_row: int = 0, trades_today: int = 0) -> str:
+    """SOXLUSDT futures expert + trading mentor in one call (works for any symbol). Use it EVERY time
+    the user talks about trading SOXL: "girilir mi?", "short açayım mı?", "1-2 dk içinde nereye gider?",
+    "şu an riskli mi?", "kaldıracı düşüreyim mi?", or reports a position / liquidation.
+    Returns: verdict (DUR / BEKLE / DİKKATLİ GİR / UYGUN) with reasons; direction score (trade flow,
+    order book, 1m-15m momentum); expected typical and bad price range for the next 1/2/5/15 minutes;
+    volatility regime and spikes; worst 15/60/120 min moves today; short/long squeeze risk (funding,
+    OI, long/short ratios); US stock session and hot hours (SOXL's underlying is a US ETF); for 3x-20x
+    isolated: liquidation distance, chance of liquidation in 15/60 min, which leverage is safe and the
+    max leverage now; trade plan when there is one; mentor (discipline) rules.
+    side: 'LONG'/'SHORT' the user wants or holds. leverage: their leverage. entry_price: their open
+    position's entry (gives liquidation price, distance, P&L and advice for it). ref_price: the live
+    SOXLUSDT futures price when the tool had to use the spot proxy SOXLBUSDT (futures blocked, HTTP 451),
+    so levels are scaled to it. liquidations_today / losses_in_a_row / trades_today: the user's day so
+    far; 2+ liquidations today means DUR (stop for the day). Analysis only, not financial advice."""
+    return _dump(await _run(ch.soxl_coach, symbol, side, leverage, entry_price, ref_price,
+                            liquidations_today, losses_in_a_row, trades_today))
 
 
 @server.tool()

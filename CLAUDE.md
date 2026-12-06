@@ -17,6 +17,10 @@ The project's `.mcp.json` registers it as the `binance` server.
 - "Which coin is giving a signal now?" / short-term long-short questions about the watchlist
   (SUN TRX JST GENIUS SC KMNO HYPE LUNC NIGHT LISTA): use `scan_watchlist`, give entry/target/stop/ETA
   per leverage from its plan, and say when nothing passes the threshold instead of forcing a trade.
+- SOXL / SOXLUSDT futures (the user's main trade: isolated 10x-20x): use the `soxl-uzmani` skill
+  (`.claude/skills/soxl-uzmani/SKILL.md`) on EVERY such message. It calls `soxl_coach`
+  (CLI: `python3 -m binance_mcp.cli coach --side short --lev 20 --entry 39.5 --liq-today 1`) and answers as
+  expert + mentor: verdict DUR/BEKLE/DİKKATLİ GİR/UYGUN, 1-2 min range, safe leverage, discipline rules.
 - Reply in the user's language (usually Turkish). Quote the timestamp of the data you used.
 - Cloud sessions (claude.ai/code) run on US servers: Binance blocks futures there (HTTP 451), and spot
   data automatically comes from the `data-api.binance.vision` mirror. If futures data fails for this

@@ -26,12 +26,40 @@ veriden verir.
 | `search_symbols` | Sembol arama (örn. "PEPE", "TRY") |
 | `get_futures_metrics` | Vadeli: mark/index fiyat, funding (anlık + geçmiş), open interest (+ geçmiş), long/short oranları, taker alış/satış oranı |
 | `scan_watchlist` | **Kısa vade sinyal taraması**: izleme listesindeki her coin için −100…+100 long/short skoru, nedenleri, giriş/hedef/stop, tahmini süre ve 5x/10x/20x izole kaldıraçta marjin getirisi + yaklaşık likidasyon |
+| `soxl_coach` | **SOXLUSDT vadeli uzmanı + akıl hocası**: karar (DUR / BEKLE / DİKKATLİ GİR / UYGUN), önümüzdeki 1/2/5/15 dk için tipik ve sert fiyat aralığı, volatilite rejimi ve spike'lar, bugünün en sert 15/60/120 dk hareketleri, short/long sıkışması riski, ABD seansı ve sıcak saatler, 3x-20x için likidasyon mesafesi + 15/60 dk içinde likide olma olasılığı + şu anki en yüksek güvenli kaldıraç, açık pozisyon kontrolü ve disiplin kuralları |
 | `binance_status` | Bağlantı kontrolü |
 
 Semboller esnektir: `btc` → BTCUSDT, `eth/try` → ETHTRY, `SOL-USDC` → SOLUSDC.
 Saatler varsayılan olarak Türkiye saatiyle (UTC+3) gösterilir.
 
 ![örnek grafik](docs/example_chart.png)
+
+---
+
+## SOXL uzmanı (akıl hocası)
+
+`.claude/skills/soxl-uzmani/` skill'i, Claude Code bu repoda açıldığında (terminal, masaüstü, claude.ai/code,
+mobil) otomatik yüklenir. SOXL hakkında her yazdığınızda `soxl_coach` aracını çağırıp canlı veriyle cevap verir.
+Doğrudan çağırmak için `/soxl-uzmani` yazın. Örnekler:
+
+- "Şu an SOXL short açılır mı? 20x düşünüyorum."
+- "39.50'den 20x short'tayım, ne yapayım?"
+- "1-2 dakika içinde nereye kadar düşer?"
+- "Bugün 1 kez likide oldum, devam edeyim mi?"
+
+Cevap her seferinde aynı karttır: karar, 1-2 dk aralık, risk, güvenli kaldıraç, varsa plan/pozisyon ve bir
+akıl hocası notu. Disiplin kuralları skill dosyasındadır (2 likidasyondan sonra o gün işlem yok, 1 likidasyondan
+sonra 60 dk mola + en fazla 5x, stopsuz işlem yok, 3 kat kârda yarısı ana cüzdana gider).
+
+Terminalden aynı analiz:
+
+```bash
+python -m binance_mcp.cli coach --side short --lev 20 --entry 39.5 --liq-today 1
+```
+
+> Vadeli verisi ABD sunucularında engelli (HTTP 451). claude.ai/code bulut oturumlarında araç, SOXL'yi izleyen
+> `SOXLBUSDT` spot paritesini vekil olarak kullanır ve bunu cevabında belirtir. Fonlama, OI ve long/short oranı
+> için Türkiye'den yerel kurulum (Claude Desktop / Claude Code) gerekir.
 
 ---
 
@@ -189,7 +217,8 @@ python -m binance_mcp.cli book btc --levels 20 --group 100
 python -m binance_mcp.cli chart eth 4h --limit 150 -o eth.png
 ```
 
-Diğer komutlar: `ticker`, `tops`, `klines`, `ta`, `trades`, `movers`, `overview`, `search`, `futures`, `status`.
+Diğer komutlar: `ticker`, `tops`, `klines`, `ta`, `trades`, `movers`, `overview`, `search`, `futures`, `scan`,
+`coach`, `status`.
 Vadeli piyasa için komuttan önce `-m futures` ekleyin.
 
 ## Ayarlar (ortam değişkenleri)

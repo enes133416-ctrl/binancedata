@@ -10,6 +10,8 @@ Examples:
     binance-data futures btc
     binance-data scan                      # 10 coinlik izleme listesi, kısa vade sinyal
     binance-data scan hype night --threshold 50
+    binance-data coach                     # SOXL uzmanı: girilir mi, 1-2 dk aralık, kaldıraç, risk
+    binance-data coach --side short --lev 20 --entry 39.5 --liq-today 1
 """
 
 from __future__ import annotations
@@ -19,6 +21,7 @@ import json
 import sys
 
 from . import market as md
+from . import coach as ch
 from . import signals as sg
 from .client import BinanceError
 
@@ -91,6 +94,16 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("--min-target", type=float, default=0.5)
     s.add_argument("--max-minutes", type=float, default=15)
 
+    s = sub.add_parser("coach", help="SOXL vadeli uzmanı + akıl hocası (risk, kaldıraç, 1-2 dk aralık)")
+    s.add_argument("symbol", nargs="?", default="SOXL")
+    s.add_argument("--side", help="LONG / SHORT")
+    s.add_argument("--lev", type=float, help="kaldıraç, ör. 20")
+    s.add_argument("--entry", type=float, help="açık pozisyonun giriş fiyatı")
+    s.add_argument("--ref", type=float, help="vadeli anlık fiyat (spot vekil kullanılırsa ölçek için)")
+    s.add_argument("--liq-today", type=int, default=0, help="bugünkü likidasyon sayısı")
+    s.add_argument("--losses", type=int, default=0, help="üst üste zarar sayısı")
+    s.add_argument("--trades", type=int, default=0, help="bugünkü işlem sayısı")
+
     sub.add_parser("status", help="bağlantı kontrolü")
 
     a = p.parse_args(argv)
@@ -126,6 +139,8 @@ def main(argv: list[str] | None = None) -> int:
             out = md.futures_metrics(a.symbol, a.period, a.history)
         elif a.cmd == "scan":
             out = sg.scan_watchlist(a.coins or None, a.market or "futures", a.threshold, a.min_target, a.max_minutes)
+        elif a.cmd == "coach":
+            out = ch.soxl_coach(a.symbol, a.side, a.lev, a.entry, a.ref, a.liq_today, a.losses, a.trades)
         else:
             out = md.status()
     except BinanceError as exc:
