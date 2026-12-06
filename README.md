@@ -1,1 +1,179 @@
-# binancedata
+# binancedata: Claude için canlı Binance verisi (MCP eklentisi)
+
+Bu repo, Claude'a **anlık Binance verisi** veren bir **MCP sunucusudur** (Claude'un "eklenti /
+bağlayıcı" sistemi). Bağladığınızda Claude'a "BTC'nin emir defterinde büyük duvarlar nerede?",
+"ETH 4 saatlik grafiği çiz ve yorumla" gibi sorular sorabilirsiniz. Claude cevabı o anki gerçek
+veriden verir.
+
+- API anahtarı **gerekmez**. Sadece herkese açık piyasa verisini okur, **işlem açamaz**.
+- Spot ve vadeli işlem (USDⓈ-M perpetual) desteklenir.
+- Sadece `mcp` paketine ihtiyaç duyar. Grafikler dahil her şey saf Python ile çalışır.
+
+## Araçlar (Claude'un kullanabildiği komutlar)
+
+| Araç | Ne verir |
+|---|---|
+| `get_price` | Bir veya birçok sembolün anlık fiyatı. Boş bırakılırsa tüm USDT (veya TRY, BTC…) çiftleri |
+| `get_ticker_24h` | 24 saatlik değişim, yüksek/düşük, hacim, işlem sayısı, en iyi alış/satış |
+| `get_order_book` | **Emir defteri**: spread, ±%0.1…%10 bantlarda alış/satış likiditesi, dengesizlik skoru, en büyük 5 duvar, kümülatif seviyeler, fiyat gruplama (örn. 100$'lık kovalar) |
+| `get_book_tickers` | Tüm çiftlerin en iyi alış/satış fiyatı ve spread'i tek seferde |
+| `get_klines` | **Mum verisi (OHLCV)**, 1s…1M, 5000 muma kadar, tarih aralığı seçilebilir, istenirse indikatörlerle |
+| `get_candlestick_chart` | **Mum grafiği görseli (PNG)**: hacim ve EMA çizgileriyle. Claude grafiği görüp yorumlar |
+| `get_technical_analysis` | Çoklu zaman dilimi: SMA/EMA, RSI, Stoch RSI, MACD, Bollinger, ATR, VWAP, trend, destek/direnç |
+| `get_recent_trades` | Son işlemler: alıcı/satıcı baskısı, en büyük işlemler |
+| `get_top_movers` | En çok yükselen / düşen / hacimli / işlem gören / oynak çiftler |
+| `get_market_overview` | Tek çağrıda piyasa özeti (BTC, ETH…, yükselen/düşen sayısı, liderler) |
+| `search_symbols` | Sembol arama (örn. "PEPE", "TRY") |
+| `get_futures_metrics` | Vadeli: mark/index fiyat, funding (anlık + geçmiş), open interest (+ geçmiş), long/short oranları, taker alış/satış oranı |
+| `binance_status` | Bağlantı kontrolü |
+
+Semboller esnektir: `btc` → BTCUSDT, `eth/try` → ETHTRY, `SOL-USDC` → SOLUSDC.
+Saatler varsayılan olarak Türkiye saatiyle (UTC+3) gösterilir.
+
+![örnek grafik](docs/example_chart.png)
+
+---
+
+## Kurulum: 3 yol
+
+> **Önemli:** Binance, ABD'deki sunuculara erişimi engelliyor (HTTP 451). Kendi bilgisayarınızda
+> (Türkiye) çalıştırırsanız her şey çalışır. Spot verisi engelli yerlerde otomatik olarak
+> `data-api.binance.vision` aynasından alınır. **Vadeli işlem verisinin aynası yoktur**, bu yüzden
+> ABD sunucularında (Claude Code web oturumları dahil) futures araçları çalışmaz.
+
+### 1) Claude Desktop (bilgisayarınızda, önerilen)
+
+1. [Python 3.10+](https://www.python.org/downloads/) kurun. Windows'ta kurulumda *"Add Python to PATH"* kutusunu işaretleyin.
+2. Repoyu indirip kurun:
+
+```bash
+git clone https://github.com/enes133416-ctrl/binancedata.git
+```
+
+```bash
+cd binancedata
+```
+
+```bash
+pip install .
+```
+
+3. Claude Desktop'ta **Ayarlar → Geliştirici → Yapılandırmayı düzenle** (Settings → Developer → Edit Config)
+   ile `claude_desktop_config.json` dosyasını açın ve şunu ekleyin:
+
+```json
+{
+  "mcpServers": {
+    "binance": {
+      "command": "python",
+      "args": ["-m", "binance_mcp"]
+    }
+  }
+}
+```
+
+   macOS/Linux'ta `python` yerine `python3` yazın. Birden fazla Python varsa tam yolu yazın
+   (Windows örneği: `C:\\Users\\ADINIZ\\AppData\\Local\\Programs\\Python\\Python312\\python.exe`).
+
+4. Claude Desktop'ı tamamen kapatıp açın. Sohbet kutusundaki araç (🔧/bağlayıcı) menüsünde `binance` görünecektir.
+
+### 2) Claude Code (terminal veya claude.ai/code + GitHub)
+
+Repo kökünde bir `.mcp.json` var. Claude Code bu klasörde açıldığında `binance` sunucusunu
+otomatik önerir (ilk seferde onay isteyebilir). `CLAUDE.md`, Claude'a piyasa sorularında bu
+araçları kullanmasını söyler.
+
+- **Kendi bilgisayarınızda:** `pip install mcp` yapın, sonra repo klasöründe `claude` komutunu çalıştırın.
+  Başka bir klasörden her yerde kullanmak isterseniz:
+
+```bash
+claude mcp add --scope user binance -- python3 -m binance_mcp
+```
+
+  (Bunun için önce `pip install .` ile paketi kurmuş olmanız gerekir.)
+
+- **claude.ai/code (bulut) + GitHub reposu:** Oturumu bu repoyla başlatın. Spot verisi (fiyat, emir
+  defteri, mumlar, grafikler, indikatörler) çalışır. Futures verisi ise ABD sunucusu engeli
+  nedeniyle çalışmaz. MCP araçları yüklenmezse Claude aynı veriyi `python3 -m binance_mcp.cli …` ile çeker.
+
+### 3) claude.ai web / mobil: "Özel bağlayıcı" (uzak sunucu)
+
+claude.ai'nin web ve mobil uygulaması yerel programları çalıştıramaz. Bu yüzden sunucuyu internette
+yayınlamanız gerekir:
+
+1. Bu repoyu [Render.com](https://render.com)'a bağlayın: **New → Blueprint** seçin ve bu repoyu gösterin.
+   `render.yaml` sunucuyu **Frankfurt** bölgesinde (Binance'in engellemediği bir yerde) kurar ve
+   gizli bir yol üretir (`MCP_PATH`).
+2. Render panelindeki **Environment** sekmesinden `MCP_PATH` değerini kopyalayın.
+   Adresiniz şöyle olur: `https://<uygulama-adınız>.onrender.com/<MCP_PATH değeri>`
+3. claude.ai'de **Ayarlar → Bağlayıcılar → Özel bağlayıcı ekle** (Settings → Connectors → Add
+   custom connector) bölümüne bu adresi yapıştırın. Özel bağlayıcıların kullanılabilirliği
+   planınıza göre değişebilir.
+4. Sohbette bağlayıcıyı açın ve sorun.
+
+Docker ile başka bir yerde çalıştırmak da mümkün (AB veya Türkiye bölgesi seçin):
+
+```bash
+docker build -t binance-mcp .
+```
+
+```bash
+docker run -p 8000:8000 -e MCP_PATH=/uzun-rastgele-bir-yol binance-mcp
+```
+
+> Render'ın ücretsiz planında sunucu bir süre kullanılmayınca uyur. Uyandıktan sonraki ilk istek
+> birkaç saniye gecikebilir. Veriler herkese açık piyasa verisi olduğu için kimlik doğrulama yoktur.
+> Uzun ve rastgele bir `MCP_PATH`, adresi tahmin edilemez yapar.
+
+---
+
+## Örnek sorular
+
+- "BTC, ETH ve SOL'un şu anki fiyatları ne?"
+- "BTCUSDT emir defterini 100$'lık gruplarla göster. Alış mı satış mı baskın, en büyük duvarlar nerede?"
+- "ETH 4 saatlik mum grafiğini çiz, EMA 20/50/200 ekle ve yorumla."
+- "SOL için 15m, 1h, 4h, 1d teknik analiz yap. RSI ve MACD ne diyor?"
+- "Son 24 saatte en çok yükselen 10 USDT çifti hangileri? Hacmi 1 milyon doların altındakileri ele."
+- "TRY paritelerinde en hacimli 10 coin?"
+- "BTC vadeli funding oranı, open interest ve long/short oranı nasıl?"
+- "BTC'nin 1 Kasım 2026'dan bugüne günlük mumlarını getir ve en büyük düşüş günlerini bul."
+
+## Terminalden kullanım (isteğe bağlı)
+
+```bash
+python -m binance_mcp.cli price btc eth sol
+```
+
+```bash
+python -m binance_mcp.cli book btc --levels 20 --group 100
+```
+
+```bash
+python -m binance_mcp.cli chart eth 4h --limit 150 -o eth.png
+```
+
+Diğer komutlar: `ticker`, `tops`, `klines`, `ta`, `trades`, `movers`, `overview`, `search`, `futures`, `status`.
+Vadeli piyasa için komuttan önce `-m futures` ekleyin.
+
+## Ayarlar (ortam değişkenleri)
+
+| Değişken | Varsayılan | Açıklama |
+|---|---|---|
+| `BINANCE_TZ_OFFSET` | `3` | Saatlerin gösterileceği UTC farkı (Türkiye = 3) |
+| `BINANCE_SPOT_BASE_URL` | api.binance.com, …, data-api.binance.vision | Virgülle ayrılmış spot adresleri (sırayla denenir) |
+| `BINANCE_FUTURES_BASE_URL` | `https://fapi.binance.com` | Vadeli adresi |
+| `BINANCE_TIMEOUT` | `10` | İstek zaman aşımı (saniye) |
+| `MCP_TRANSPORT` | `stdio` | `http` ile uzak sunucu modu |
+| `PORT`, `HOST`, `MCP_PATH` | `8000`, `0.0.0.0`, `/mcp` | HTTP modu ayarları |
+
+## Geliştirme
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+Testler çevrimdışıdır (Binance yanıtları taklit edilir).
+
+---
+
+*Yatırım tavsiyesi değildir. Veriler Binance'in herkese açık API'sinden alınır.*

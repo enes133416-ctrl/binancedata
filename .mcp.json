@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "binance": {
+      "command": "python3",
+      "args": ["-m", "binance_mcp"]
+    }
+  }
+}
