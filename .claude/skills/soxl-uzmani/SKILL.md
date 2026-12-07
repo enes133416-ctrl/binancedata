@@ -60,7 +60,10 @@ Renk: DUR = 🟥, BEKLE = 🟨, DİKKATLİ GİR / UYGUN = 🟩. Kullanıcı tek 
 - **ABD seansı.** SOXL'nin dayanağı ABD'de işlem görüyor (Türkiye saatiyle kışın 17:30-00:00, yazın 16:30-23:00).
   Açılışın ilk 30-45 dakikası, 08:30 ET makro veri saati (kışın 16:30), Fed/FOMC (14:00 ET, kışın 22:00)
   ve kapanış sonrası çip bilançoları (NVDA, AMD, AVGO, MU) en sert dakikalardır. `hot_window_now` ya da
-  `hot_window_soon` doluysa kaldıracı düşür ya da bekle. Hafta sonu ve gece dayanak kapalıdır; piyasa incedir,
+  `hot_window_soon` doluysa kaldıracı düşür ya da bekle. **Pazar gecesi** iki tehlikeli an vardır: 18:00 ET
+  (kışın Pazartesi 02:00 TR) ABD endeks vadelileri açılır, 20:00 ET (kışın 04:00 TR) gece seansı açılır ve dayanak
+  yeniden işlem görür. Hafta sonu kendi başına giden SOXLB fiyatı bu anlarda gerçek fiyata oturur. 7 Aralık 2026
+  04:00-04:07 TR arasında 10 dakikada %8 düşüş ve ardından %6,75 tepki oldu; kullanıcı bu gece 3 kez likide oldu. Hafta sonu ve gece dayanak kapalıdır; piyasa incedir,
   iğne atar ve pazartesi açılışında boşluk (gap) riski vardır. Önemli bir makro ya da bilanço günü olup
   olmadığından emin değilsen söyle; kullanıcıdan ekonomik takvime bakmasını iste.
 - **Kaldıraç önerisi** her zaman `max_leverage_now` ve `leverage_table`'dan gelir. `safe: false` olan bir

@@ -78,6 +78,13 @@ class MathTest(unittest.TestCase):
         self.assertIn("açık", tue["phase"])
         self.assertTrue(tue["hot_window_now"])
         self.assertEqual(tue["us_regular_hours_local"], "17:30-00:00")
+        # Sunday 20:00 ET (04:00 Türkiye, Monday) = overnight session open, the 7 Dec 2026 crash
+        sun = ch.us_session(datetime(2026, 12, 7, 1, 2, tzinfo=timezone.utc))
+        self.assertTrue(sun["weekend"])
+        self.assertTrue(sun["hot_window_now"])
+        self.assertIn("gece seansı", sun["hot_window_now"][0])
+        soon = ch.us_session(datetime(2026, 12, 6, 22, 40, tzinfo=timezone.utc))
+        self.assertTrue(soon["hot_window_soon"])
 
     def test_squeeze(self):
         sq = ch.squeeze_risk(2.0, 0.8, -0.0005, 4.0, 0.7, 1.3, 1.4)

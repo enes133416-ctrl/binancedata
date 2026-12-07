@@ -103,6 +103,11 @@ _HOT = (  # (start ET, end ET, reason) on US weekdays
     ((15, 45), (16, 5), "ABD kapanışı: pozisyon kapatmaları, ani mumlar"),
     ((16, 0), (16, 45), "Kapanış sonrası bilançolar (NVDA, AMD, AVGO, MU, TSM...)"),
 )
+_HOT_SUNDAY = (  # Sunday evening ET: the weekend token price meets real prices again
+    ((17, 55), (18, 45), "ABD endeks vadelileri haftalık açılışı (18:00 ET): hafta sonu fiyatı gerçek piyasayla buluşur"),
+    ((19, 55), (20, 45), "ABD gece seansı açılışı (20:00 ET): dayanak hisseler yeniden işlem görür, tokenize fiyat "
+                         "sert düzeltebilir (6-7 Aralık 2026: 10 dk'da -%8)"),
+)
 
 
 def us_session(now: datetime | None = None) -> dict[str, Any]:
@@ -127,8 +132,9 @@ def us_session(now: datetime | None = None) -> dict[str, Any]:
     else:
         phase = "ABD kapanış sonrası (after-hours)"
     hot, upcoming = [], []
-    if not weekend and wd < 5:
-        for (sh, sm), (eh, em), why in _HOT:
+    windows = _HOT if not weekend and wd < 5 else _HOT_SUNDAY if wd == 6 else ()
+    if windows:
+        for (sh, sm), (eh, em), why in windows:
             s, e = at(sh, sm), at(eh, em)
             if s <= et < e:
                 hot.append(f"{why} [{_hm(s)}-{_hm(e)} {TZ_LABEL}]")
