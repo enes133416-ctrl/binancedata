@@ -51,6 +51,8 @@ class Order:
     tag: str = ""
     oco: str = ""             # aynı gruptaki biri dolunca diğerleri iptal
     reduce_only: bool = False
+    grp: str = ""             # emir grubu (cancel için)
+    cancel: str = ""          # bu emir dolunca bu gruptaki emirler iptal
     children: list = field(default_factory=list)  # bu emir dolunca aynı mumda devreye girer
 
 
@@ -197,6 +199,8 @@ class Engine:
                     active.extend(o.children)
                     if o.oco:
                         active = [x for x in active if x.oco != o.oco]
+                    if o.cancel:
+                        active = [x for x in active if x.grp != o.cancel]
                 cur = at
                 if self._liq_check(bar, cur):
                     return
