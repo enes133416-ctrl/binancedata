@@ -29,5 +29,7 @@ The project's `.mcp.json` registers it as the `binance` server.
 - `binance_mcp/backtest.py` is the range-breakout ("gitgel") backtest:
   `python3 -m binance_mcp.backtest soxlb` writes `backtest/results/<SYMBOL>/` (REPORT.md, trades CSV, summary
   JSON, equity PNG, grid.json); raw 1m candles are cached in `backtest/data/` (gitignored).
+  `binance_mcp/strategies.py` compares 5 classic strategies on the same data with an IS/OOS split:
+  `python3 -m binance_mcp.strategies soxlb` writes `backtest/results/<SYMBOL>/strategies/`.
 - `web/` is the live signal panel (static HTML/JS, GitHub Pages). `web/engine.js` and
   `binance_mcp/signals.py` implement the same scoring: change both together (a parity test checks it).

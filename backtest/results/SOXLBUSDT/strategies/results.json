@@ -1,0 +1,597 @@
+{
+ "meta": {
+  "symbol": "SOXLBUSDT",
+  "from": "2026-07-07 16:30",
+  "to": "2026-12-08 05:01",
+  "candles_1m": 221072,
+  "split_at": "2026-10-07 19:12",
+  "sims": [
+   {
+    "capital": 1000.0,
+    "alloc": 1.0,
+    "leverage": 1.0,
+    "taker_fee": 0.05,
+    "maker_fee": 0.02,
+    "slippage": 0.02,
+    "mmr": 0.5
+   },
+   {
+    "capital": 1000.0,
+    "alloc": 0.25,
+    "leverage": 10,
+    "taker_fee": 0.05,
+    "maker_fee": 0.02,
+    "slippage": 0.02,
+    "mmr": 0.5
+   }
+  ],
+  "benchmarks": {
+   "al_tut_long": {
+    "return_pct": -80.61,
+    "is_return_pct": -10.63,
+    "oos_return_pct": -78.3
+   },
+   "hep_short": {
+    "return_pct": 80.61,
+    "is_return_pct": 10.63,
+    "oos_return_pct": 63.25
+   }
+  }
+ },
+ "strategies": [
+  {
+   "name": "ema_trend",
+   "title": "EMA 21/55 trend (1s)",
+   "desc": "Hızlı EMA yavaş EMA'nın üstündeyse long, altındaysa short; kesişimde ters çevir.",
+   "params": {
+    "fast": 21,
+    "slow": 55
+   },
+   "runs": {
+    "1x": {
+     "final": 905.82,
+     "return_pct": -9.42,
+     "max_dd_pct": 55.58,
+     "trades": 51,
+     "win_rate_pct": 35.3,
+     "profit_factor": 0.86,
+     "long_pnl": -676.53,
+     "short_pnl": 462.02,
+     "liquidations": 0,
+     "is_return_pct": -34.52,
+     "oos_return_pct": 38.33,
+     "monthly_pct": {
+      "2026-07": -35.3,
+      "2026-08": -23.5,
+      "2026-09": 19.2,
+      "2026-10": 43.6,
+      "2026-11": -8.2,
+      "2026-12": 16.5
+     }
+    },
+    "0.25x10": {
+     "final": 246.57,
+     "return_pct": -75.34,
+     "max_dd_pct": 89.59,
+     "trades": 60,
+     "win_rate_pct": 31.7,
+     "profit_factor": 0.58,
+     "long_pnl": -1235.69,
+     "short_pnl": 413.98,
+     "liquidations": 11,
+     "is_return_pct": -75.98,
+     "oos_return_pct": 2.64,
+     "monthly_pct": {
+      "2026-07": -71.0,
+      "2026-08": -51.5,
+      "2026-09": 34.1,
+      "2026-10": 103.2,
+      "2026-11": -54.5,
+      "2026-12": 41.2
+     }
+    }
+   },
+   "grid": [
+    {
+     "params": {
+      "fast": 10,
+      "slow": 30
+     },
+     "return_pct": -16.15,
+     "max_dd_pct": 55.6,
+     "trades": 127,
+     "is_return_pct": 2.64,
+     "oos_return_pct": -18.31
+    },
+    {
+     "params": {
+      "fast": 21,
+      "slow": 55
+     },
+     "return_pct": -9.42,
+     "max_dd_pct": 55.58,
+     "trades": 51,
+     "is_return_pct": -34.52,
+     "oos_return_pct": 38.33
+    },
+    {
+     "params": {
+      "fast": 34,
+      "slow": 89
+     },
+     "return_pct": -40.87,
+     "max_dd_pct": 63.35,
+     "trades": 35,
+     "is_return_pct": -53.9,
+     "oos_return_pct": 28.26
+    },
+    {
+     "params": {
+      "fast": 50,
+      "slow": 200
+     },
+     "return_pct": 38.79,
+     "max_dd_pct": 44.34,
+     "trades": 16,
+     "is_return_pct": -1.18,
+     "oos_return_pct": 40.46
+    }
+   ],
+   "grid_profitable": 1,
+   "grid_median_return": -12.79,
+   "walk_forward": {
+    "picked": {
+     "fast": 10,
+     "slow": 30
+    },
+    "is_return_pct": 2.64,
+    "oos_return_pct": -18.31
+   }
+  },
+  {
+   "name": "donchian",
+   "title": "Donchian/Turtle kırılım (4s)",
+   "desc": "Kapanış önceki N mumun en yükseğini aşınca long, en düşüğünün altına inince short. Stop: giriş ± 2 ATR, sonra M mumluk karşı kanalla takip.",
+   "params": {
+    "entry": 20,
+    "exit": 10,
+    "atr_mult": 2.0
+   },
+   "runs": {
+    "1x": {
+     "final": 729.6,
+     "return_pct": -27.04,
+     "max_dd_pct": 55.25,
+     "trades": 41,
+     "win_rate_pct": 39.0,
+     "profit_factor": 0.83,
+     "long_pnl": -175.57,
+     "short_pnl": -76.15,
+     "liquidations": 0,
+     "is_return_pct": -44.39,
+     "oos_return_pct": 31.2,
+     "monthly_pct": {
+      "2026-07": -8.5,
+      "2026-08": -35.0,
+      "2026-09": 6.4,
+      "2026-10": 49.2,
+      "2026-11": -3.5,
+      "2026-12": -19.9
+     }
+    },
+    "0.25x10": {
+     "final": 396.3,
+     "return_pct": -60.37,
+     "max_dd_pct": 87.17,
+     "trades": 41,
+     "win_rate_pct": 39.0,
+     "profit_factor": 0.75,
+     "long_pnl": -319.15,
+     "short_pnl": -258.18,
+     "liquidations": 6,
+     "is_return_pct": -80.34,
+     "oos_return_pct": 101.59,
+     "monthly_pct": {
+      "2026-07": -22.1,
+      "2026-08": -66.8,
+      "2026-09": 6.1,
+      "2026-10": 136.7,
+      "2026-11": 0.5,
+      "2026-12": -39.4
+     }
+    }
+   },
+   "grid": [
+    {
+     "params": {
+      "entry": 10,
+      "exit": 5
+     },
+     "return_pct": -37.77,
+     "max_dd_pct": 50.43,
+     "trades": 67,
+     "is_return_pct": -34.01,
+     "oos_return_pct": -5.69
+    },
+    {
+     "params": {
+      "entry": 20,
+      "exit": 10
+     },
+     "return_pct": -27.04,
+     "max_dd_pct": 55.25,
+     "trades": 41,
+     "is_return_pct": -44.39,
+     "oos_return_pct": 31.2
+    },
+    {
+     "params": {
+      "entry": 30,
+      "exit": 15
+     },
+     "return_pct": 3.8,
+     "max_dd_pct": 40.01,
+     "trades": 25,
+     "is_return_pct": -24.04,
+     "oos_return_pct": 36.65
+    },
+    {
+     "params": {
+      "entry": 55,
+      "exit": 20
+     },
+     "return_pct": -22.98,
+     "max_dd_pct": 55.44,
+     "trades": 17,
+     "is_return_pct": -9.83,
+     "oos_return_pct": -14.59
+    }
+   ],
+   "grid_profitable": 1,
+   "grid_median_return": -25.01,
+   "walk_forward": {
+    "picked": {
+     "entry": 55,
+     "exit": 20
+    },
+    "is_return_pct": -9.83,
+    "oos_return_pct": -14.59
+   }
+  },
+  {
+   "name": "supertrend",
+   "title": "Supertrend ATR10 x3 (1s)",
+   "desc": "ATR bantlı Supertrend yönü yukarıysa long, aşağıysa short; yön dönünce ters çevir.",
+   "params": {
+    "period": 10,
+    "mult": 3.0
+   },
+   "runs": {
+    "1x": {
+     "final": 800.66,
+     "return_pct": -19.93,
+     "max_dd_pct": 59.74,
+     "trades": 117,
+     "win_rate_pct": 39.3,
+     "profit_factor": 0.91,
+     "long_pnl": -379.74,
+     "short_pnl": 104.17,
+     "liquidations": 0,
+     "is_return_pct": -47.43,
+     "oos_return_pct": 52.29,
+     "monthly_pct": {
+      "2026-07": 4.0,
+      "2026-08": -25.6,
+      "2026-09": -30.9,
+      "2026-10": 56.8,
+      "2026-11": 22.2,
+      "2026-12": -21.8
+     }
+    },
+    "0.25x10": {
+     "final": 111.65,
+     "return_pct": -88.84,
+     "max_dd_pct": 93.87,
+     "trades": 123,
+     "win_rate_pct": 37.4,
+     "profit_factor": 0.78,
+     "long_pnl": -746.92,
+     "short_pnl": -164.69,
+     "liquidations": 12,
+     "is_return_pct": -86.11,
+     "oos_return_pct": -19.59,
+     "monthly_pct": {
+      "2026-07": 4.6,
+      "2026-08": -57.9,
+      "2026-09": -66.6,
+      "2026-10": 144.6,
+      "2026-11": -23.5,
+      "2026-12": -59.3
+     }
+    }
+   },
+   "grid": [
+    {
+     "params": {
+      "period": 10,
+      "mult": 2.0
+     },
+     "return_pct": -55.81,
+     "max_dd_pct": 77.36,
+     "trades": 169,
+     "is_return_pct": -35.32,
+     "oos_return_pct": -31.68
+    },
+    {
+     "params": {
+      "period": 10,
+      "mult": 3.0
+     },
+     "return_pct": -19.93,
+     "max_dd_pct": 59.74,
+     "trades": 117,
+     "is_return_pct": -47.43,
+     "oos_return_pct": 52.29
+    },
+    {
+     "params": {
+      "period": 14,
+      "mult": 3.0
+     },
+     "return_pct": -60.34,
+     "max_dd_pct": 70.49,
+     "trades": 119,
+     "is_return_pct": -57.57,
+     "oos_return_pct": -6.55
+    },
+    {
+     "params": {
+      "period": 20,
+      "mult": 4.0
+     },
+     "return_pct": 74.99,
+     "max_dd_pct": 50.88,
+     "trades": 71,
+     "is_return_pct": -8.92,
+     "oos_return_pct": 92.13
+    }
+   ],
+   "grid_profitable": 1,
+   "grid_median_return": -37.87,
+   "walk_forward": {
+    "picked": {
+     "period": 20,
+     "mult": 4.0
+    },
+    "is_return_pct": -8.92,
+    "oos_return_pct": 92.13
+   }
+  },
+  {
+   "name": "bb_revert",
+   "title": "Bollinger ortalamaya dönüş + EMA200 filtresi (15dk)",
+   "desc": "Fiyat EMA200 altındayken (düşüş trendi) üst Bollinger bandının üstünde kapanırsa short, üstündeyken alt bandın altında kapanırsa long. TP: orta bant, stop: 1.5 ATR, zaman stopu.",
+   "params": {
+    "bb": 20,
+    "k": 2.0,
+    "trend": 200,
+    "atr_stop": 1.5,
+    "max_bars": 24
+   },
+   "runs": {
+    "1x": {
+     "final": 782.14,
+     "return_pct": -21.79,
+     "max_dd_pct": 42.48,
+     "trades": 274,
+     "win_rate_pct": 42.7,
+     "profit_factor": 0.9,
+     "long_pnl": -159.43,
+     "short_pnl": -58.43,
+     "liquidations": 0,
+     "is_return_pct": -1.21,
+     "oos_return_pct": -20.83,
+     "monthly_pct": {
+      "2026-07": 17.6,
+      "2026-08": -4.0,
+      "2026-09": -13.5,
+      "2026-10": 1.0,
+      "2026-11": -20.2,
+      "2026-12": -0.5
+     }
+    },
+    "0.25x10": {
+     "final": 450.47,
+     "return_pct": -54.95,
+     "max_dd_pct": 78.2,
+     "trades": 274,
+     "win_rate_pct": 42.7,
+     "profit_factor": 0.9,
+     "long_pnl": -425.04,
+     "short_pnl": -124.49,
+     "liquidations": 0,
+     "is_return_pct": -10.71,
+     "oos_return_pct": -49.55,
+     "monthly_pct": {
+      "2026-07": 43.2,
+      "2026-08": -11.9,
+      "2026-09": -31.3,
+      "2026-10": 0.4,
+      "2026-11": -46.9,
+      "2026-12": -2.4
+     }
+    }
+   },
+   "grid": [
+    {
+     "params": {
+      "k": 2.0,
+      "atr_stop": 1.0
+     },
+     "return_pct": -51.72,
+     "max_dd_pct": 56.81,
+     "trades": 320,
+     "is_return_pct": -34.34,
+     "oos_return_pct": -26.47
+    },
+    {
+     "params": {
+      "k": 2.0,
+      "atr_stop": 1.5
+     },
+     "return_pct": -21.79,
+     "max_dd_pct": 42.48,
+     "trades": 274,
+     "is_return_pct": -1.21,
+     "oos_return_pct": -20.83
+    },
+    {
+     "params": {
+      "k": 2.5,
+      "atr_stop": 1.5
+     },
+     "return_pct": 2.28,
+     "max_dd_pct": 32.69,
+     "trades": 134,
+     "is_return_pct": 7.6,
+     "oos_return_pct": -4.95
+    },
+    {
+     "params": {
+      "k": 2.5,
+      "atr_stop": 2.5
+     },
+     "return_pct": -10.42,
+     "max_dd_pct": 37.12,
+     "trades": 124,
+     "is_return_pct": 9.16,
+     "oos_return_pct": -17.94
+    }
+   ],
+   "grid_profitable": 1,
+   "grid_median_return": -16.11,
+   "walk_forward": {
+    "picked": {
+     "k": 2.5,
+     "atr_stop": 2.5
+    },
+    "is_return_pct": 9.16,
+    "oos_return_pct": -17.94
+   }
+  },
+  {
+   "name": "gitgel_v2",
+   "title": "Gitgel v2: aralık kırılımı + stop-loss (1dk)",
+   "desc": "Kullanıcının stratejisi düzeltilmiş hali: 30 dk %0.5'lik aralık (ölü/sabit mumlar <%30), tepe+0.02 long / dip-0.02 short stop emri (OCO, 60 dk geçerli), stop = aralığın karşı kenarı, TP = 3 x risk.",
+   "params": {
+    "window": 30,
+    "range_pct": 0.5,
+    "offset": 0.02,
+    "rr": 3.0,
+    "max_flat": 0.3,
+    "ttl": 60,
+    "touches": 2
+   },
+   "runs": {
+    "1x": {
+     "final": 762.38,
+     "return_pct": -23.76,
+     "max_dd_pct": 27.39,
+     "trades": 302,
+     "win_rate_pct": 28.5,
+     "profit_factor": 0.81,
+     "long_pnl": -36.39,
+     "short_pnl": -201.23,
+     "liquidations": 0,
+     "is_return_pct": -7.22,
+     "oos_return_pct": -17.83,
+     "monthly_pct": {
+      "2026-07": -2.3,
+      "2026-08": -5.1,
+      "2026-09": 4.9,
+      "2026-10": -9.5,
+      "2026-11": -11.6,
+      "2026-12": -2.0
+     }
+    },
+    "0.25x10": {
+     "final": 486.52,
+     "return_pct": -51.35,
+     "max_dd_pct": 56.89,
+     "trades": 302,
+     "win_rate_pct": 28.5,
+     "profit_factor": 0.81,
+     "long_pnl": -90.23,
+     "short_pnl": -423.25,
+     "liquidations": 0,
+     "is_return_pct": -19.26,
+     "oos_return_pct": -39.75,
+     "monthly_pct": {
+      "2026-07": -6.0,
+      "2026-08": -12.9,
+      "2026-09": 10.9,
+      "2026-10": -22.8,
+      "2026-11": -27.1,
+      "2026-12": -5.0
+     }
+    }
+   },
+   "grid": [
+    {
+     "params": {
+      "window": 30,
+      "rr": 2.0
+     },
+     "return_pct": -28.8,
+     "max_dd_pct": 30.84,
+     "trades": 339,
+     "is_return_pct": -13.18,
+     "oos_return_pct": -17.99
+    },
+    {
+     "params": {
+      "window": 30,
+      "rr": 3.0
+     },
+     "return_pct": -23.76,
+     "max_dd_pct": 27.39,
+     "trades": 302,
+     "is_return_pct": -7.22,
+     "oos_return_pct": -17.83
+    },
+    {
+     "params": {
+      "window": 60,
+      "rr": 3.0
+     },
+     "return_pct": -2.61,
+     "max_dd_pct": 12.72,
+     "trades": 60,
+     "is_return_pct": 5.97,
+     "oos_return_pct": -8.1
+    },
+    {
+     "params": {
+      "window": 120,
+      "rr": 4.0
+     },
+     "return_pct": 1.05,
+     "max_dd_pct": 2.54,
+     "trades": 6,
+     "is_return_pct": 1.7,
+     "oos_return_pct": -0.65
+    }
+   ],
+   "grid_profitable": 1,
+   "grid_median_return": -13.19,
+   "walk_forward": {
+    "picked": {
+     "window": 60,
+     "rr": 3.0
+    },
+    "is_return_pct": 5.97,
+    "oos_return_pct": -8.1
+   }
+  }
+ ]
+}

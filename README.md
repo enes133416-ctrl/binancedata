@@ -205,6 +205,11 @@ yeni anaparayla devam edilir. Sonuçlar `backtest/results/<SEMBOL>/` altına kay
 `REPORT.md`, işlem listesi `trades_*.csv`, `summary_*.json`, anapara grafiği `equity_*.png`, `grid.json`.
 Ham mumlar `backtest/data/` altında önbelleklenir (git'e girmez).
 
+5 klasik stratejiyi (EMA trend, Donchian, Supertrend, Bollinger ortalamaya dönüş, stop'lu gitgel) aynı veride
+karşılaştırmak için: `python -m binance_mcp.strategies soxlb` → `backtest/results/<SEMBOL>/strategies/`
+(REPORT.md, results.json, işlem CSV'leri, equity_all.png). Rapor ilk/son dönem ayrımı ve ileriye dönük
+ayar seçimi içerir.
+
 ## Ayarlar (ortam değişkenleri)
 
 | Değişken | Varsayılan | Açıklama |
