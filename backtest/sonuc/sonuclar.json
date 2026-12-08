@@ -1,0 +1,4803 @@
+{
+ "veri": {
+  "ilk": "2026-12-05 05:13",
+  "son": "2026-12-08 05:12",
+  "mum": 4320,
+  "acilis": 36.97,
+  "kapanis": 34.66,
+  "max": 40.73,
+  "min": 31.61
+ },
+ "sonuclar": [
+  {
+   "strateji": "1) Akıllı Martingale DCA (spot)",
+   "son": 918.44,
+   "getiri_%": -8.16,
+   "max_dd_%": 13.53,
+   "islem": 25,
+   "kazanma_%": 96.0,
+   "komisyon_$": 9.49,
+   "likidasyon": false
+  },
+  {
+   "strateji": "2) Kelly ortalamaya dönüş (≤3x)",
+   "son": 846.55,
+   "getiri_%": -15.35,
+   "max_dd_%": 22.94,
+   "islem": 112,
+   "kazanma_%": 33.0,
+   "komisyon_$": 130.15,
+   "likidasyon": false
+  },
+  {
+   "strateji": "3) Kaldıraçlı trend takibi (5x)",
+   "son": 873.58,
+   "getiri_%": -12.64,
+   "max_dd_%": 22.26,
+   "islem": 24,
+   "kazanma_%": 33.3,
+   "komisyon_$": 111.85,
+   "likidasyon": false
+  },
+  {
+   "strateji": "4) Straddle sıkışma kırılımı (≤3x)",
+   "son": 585.81,
+   "getiri_%": -41.42,
+   "max_dd_%": 42.75,
+   "islem": 43,
+   "kazanma_%": 41.9,
+   "komisyon_$": 104.21,
+   "likidasyon": false
+  },
+  {
+   "strateji": "5) Yüzdelik geometrik grid (spot)",
+   "son": 922.7,
+   "getiri_%": -7.73,
+   "max_dd_%": 16.52,
+   "islem": 384,
+   "kazanma_%": 100.0,
+   "komisyon_$": 27.85,
+   "likidasyon": false
+  }
+ ],
+ "islemler": {
+  "1) Akıllı Martingale DCA (spot)": [
+   {
+    "zaman": "2026-12-05 06:07",
+    "yon": "LONG",
+    "giris": 37.709007,
+    "cikis": 38.086097,
+    "pnl": 0.4326,
+    "not": "TP (0 SO)"
+   },
+   {
+    "zaman": "2026-12-05 06:58",
+    "yon": "LONG",
+    "giris": 37.832588,
+    "cikis": 38.210914,
+    "pnl": 2.0557,
+    "not": "TP (2 SO)"
+   },
+   {
+    "zaman": "2026-12-05 14:43",
+    "yon": "LONG",
+    "giris": 37.243018,
+    "cikis": 37.615448,
+    "pnl": 3.5236,
+    "not": "TP (3 SO)"
+   },
+   {
+    "zaman": "2026-12-05 17:46",
+    "yon": "LONG",
+    "giris": 37.486226,
+    "cikis": 37.861088,
+    "pnl": 2.0672,
+    "not": "TP (2 SO)"
+   },
+   {
+    "zaman": "2026-12-05 21:31",
+    "yon": "LONG",
+    "giris": 37.8029,
+    "cikis": 38.180929,
+    "pnl": 2.0715,
+    "not": "TP (2 SO)"
+   },
+   {
+    "zaman": "2026-12-06 04:36",
+    "yon": "LONG",
+    "giris": 37.506018,
+    "cikis": 37.881078,
+    "pnl": 2.0757,
+    "not": "TP (2 SO)"
+   },
+   {
+    "zaman": "2026-12-06 16:01",
+    "yon": "LONG",
+    "giris": 37.496122,
+    "cikis": 37.871083,
+    "pnl": 2.08,
+    "not": "TP (2 SO)"
+   },
+   {
+    "zaman": "2026-12-06 18:21",
+    "yon": "LONG",
+    "giris": 38.75036,
+    "cikis": 39.137864,
+    "pnl": 0.4388,
+    "not": "TP (0 SO)"
+   },
+   {
+    "zaman": "2026-12-06 19:29",
+    "yon": "LONG",
+    "giris": 38.870517,
+    "cikis": 39.259222,
+    "pnl": 0.439,
+    "not": "TP (0 SO)"
+   },
+   {
+    "zaman": "2026-12-06 22:34",
+    "yon": "LONG",
+    "giris": 39.681571,
+    "cikis": 40.078386,
+    "pnl": 0.4392,
+    "not": "TP (0 SO)"
+   },
+   {
+    "zaman": "2026-12-06 23:26",
+    "yon": "LONG",
+    "giris": 38.109916,
+    "cikis": 33.812656,
+    "pnl": -115.4224,
+    "not": "acil stop"
+   },
+   {
+    "zaman": "2026-12-07 16:40",
+    "yon": "LONG",
+    "giris": 33.651117,
+    "cikis": 33.987628,
+    "pnl": 0.9736,
+    "not": "TP (1 SO)"
+   },
+   {
+    "zaman": "2026-12-07 17:26",
+    "yon": "LONG",
+    "giris": 32.657487,
+    "cikis": 32.984062,
+    "pnl": 5.1411,
+    "not": "TP (4 SO)"
+   },
+   {
+    "zaman": "2026-12-07 17:52",
+    "yon": "LONG",
+    "giris": 32.505165,
+    "cikis": 32.830217,
+    "pnl": 0.9802,
+    "not": "TP (1 SO)"
+   },
+   {
+    "zaman": "2026-12-07 18:00",
+    "yon": "LONG",
+    "giris": 32.362058,
+    "cikis": 32.685679,
+    "pnl": 0.3925,
+    "not": "TP (0 SO)"
+   },
+   {
+    "zaman": "2026-12-07 18:44",
+    "yon": "LONG",
+    "giris": 33.26249,
+    "cikis": 33.595115,
+    "pnl": 0.9817,
+    "not": "TP (1 SO)"
+   },
+   {
+    "zaman": "2026-12-07 19:02",
+    "yon": "LONG",
+    "giris": 32.873863,
+    "cikis": 33.202601,
+    "pnl": 0.9827,
+    "not": "TP (1 SO)"
+   },
+   {
+    "zaman": "2026-12-07 20:24",
+    "yon": "LONG",
+    "giris": 32.983476,
+    "cikis": 33.31331,
+    "pnl": 0.9838,
+    "not": "TP (1 SO)"
+   },
+   {
+    "zaman": "2026-12-07 21:51",
+    "yon": "LONG",
+    "giris": 33.052797,
+    "cikis": 33.383325,
+    "pnl": 1.8712,
+    "not": "TP (2 SO)"
+   },
+   {
+    "zaman": "2026-12-07 23:32",
+    "yon": "LONG",
+    "giris": 33.072982,
+    "cikis": 33.403712,
+    "pnl": 0.3948,
+    "not": "TP (0 SO)"
+   },
+   {
+    "zaman": "2026-12-08 00:20",
+    "yon": "LONG",
+    "giris": 33.24256,
+    "cikis": 33.574986,
+    "pnl": 0.9873,
+    "not": "TP (1 SO)"
+   },
+   {
+    "zaman": "2026-12-08 01:50",
+    "yon": "LONG",
+    "giris": 33.349679,
+    "cikis": 33.683175,
+    "pnl": 1.8779,
+    "not": "TP (2 SO)"
+   },
+   {
+    "zaman": "2026-12-08 03:52",
+    "yon": "LONG",
+    "giris": 33.161654,
+    "cikis": 33.49327,
+    "pnl": 1.8818,
+    "not": "TP (2 SO)"
+   },
+   {
+    "zaman": "2026-12-08 04:22",
+    "yon": "LONG",
+    "giris": 33.143073,
+    "cikis": 33.474504,
+    "pnl": 0.397,
+    "not": "TP (0 SO)"
+   },
+   {
+    "zaman": "2026-12-08 04:36",
+    "yon": "LONG",
+    "giris": 33.203151,
+    "cikis": 33.535183,
+    "pnl": 0.3971,
+    "not": "TP (0 SO)"
+   }
+  ],
+  "2) Kelly ortalamaya dönüş (≤3x)": [
+   {
+    "zaman": "2026-12-05 06:27",
+    "yon": "SHORT",
+    "giris": 38.428468,
+    "cikis": 38.630576,
+    "pnl": -17.2858,
+    "not": "stop"
+   },
+   {
+    "zaman": "2026-12-05 07:24",
+    "yon": "LONG",
+    "giris": 37.991394,
+    "cikis": 38.343394,
+    "pnl": 10.745,
+    "not": "hedef"
+   },
+   {
+    "zaman": "2026-12-05 09:01",
+    "yon": "LONG",
+    "giris": 37.81134,
+    "cikis": 38.127507,
+    "pnl": 23.3682,
+    "not": "hedef"
+   },
+   {
+    "zaman": "2026-12-05 11:03",
+    "yon": "LONG",
+    "giris": 38.051412,
+    "cikis": 38.231912,
+    "pnl": 12.8917,
+    "not": "hedef"
+   },
+   {
+    "zaman": "2026-12-05 11:36",
+    "yon": "SHORT",
+    "giris": 38.328498,
+    "cikis": 38.175331,
+    "pnl": 10.7523,
+    "not": "hedef"
+   },
+   {
+    "zaman": "2026-12-05 12:17",
+    "yon": "LONG",
+    "giris": 38.091424,
+    "cikis": 37.927722,
+    "pnl": -14.8722,
+    "not": "stop"
+   },
+   {
+    "zaman": "2026-12-05 12:22",
+    "yon": "LONG",
+    "giris": 37.941379,
+    "cikis": 37.778322,
+    "pnl": -14.6359,
+    "not": "stop"
+   },
+   {
+    "zaman": "2026-12-05 13:30",
+    "yon": "LONG",
+    "giris": 37.761325,
+    "cikis": 37.599042,
+    "pnl": -14.4027,
+    "not": "stop"
+   },
+   {
+    "zaman": "2026-12-05 13:31",
+    "yon": "LONG",
+    "giris": 37.491244,
+    "cikis": 37.330122,
+    "pnl": -14.1739,
+    "not": "stop"
+   },
+   {
+    "zaman": "2026-12-05 13:32",
+    "yon": "LONG",
+    "giris": 37.421223,
+    "cikis": 37.260402,
+    "pnl": -13.9488,
+    "not": "stop"
+   },
+   {
+    "zaman": "2026-12-05 13:33",
+    "yon": "LONG",
+    "giris": 37.481241,
+    "cikis": 37.320162,
+    "pnl": -5.7196,
+    "not": "stop"
+   },
+   {
+    "zaman": "2026-12-05 13:34",
+    "yon": "LONG",
+    "giris": 37.51125,
+    "cikis": 38.043083,
+    "pnl": 15.4307,
+    "not": "hedef"
+   },
+   {
+    "zaman": "2026-12-05 14:33",
+    "yon": "SHORT",
+    "giris": 38.18854,
+    "cikis": 37.89454,
+    "pnl": 20.802,
+    "not": "hedef"
+   },
+   {
+    "zaman": "2026-12-05 15:50",
+    "yon": "LONG",
+    "giris": 37.331196,
+    "cikis": 37.168846,
+    "pnl": -14.2795,
+    "not": "stop"
+   },
+   {
+    "zaman": "2026-12-05 16:06",
+    "yon": "LONG",
+    "giris": 36.971088,
+    "cikis": 36.744437,
+    "pnl": -19.2125,
+    "not": "stop"
+   },
+   {
+    "zaman": "2026-12-05 16:09",
+    "yon": "LONG",
+    "giris": 36.771028,
+    "cikis": 36.533612,
+    "pnl": -19.7264,
+    "not": "stop"
+   },
+   {
+    "zaman": "2026-12-05 16:57",
+    "yon": "SHORT",
+    "giris": 37.548732,
+    "cikis": 37.716653,
+    "pnl": -5.5147,
+    "not": "stop"
+   },
+   {
+    "zaman": "2026-12-05 18:03",
+    "yon": "LONG",
+    "giris": 37.391214,
+    "cikis": 37.230521,
+    "pnl": -5.5054,
+    "not": "stop"
+   },
+   {
+    "zaman": "2026-12-05 18:42",
+    "yon": "LONG",
+    "giris": 37.041109,
+    "cikis": 36.881921,
+    "pnl": -5.4689,
+    "not": "stop"
+   },
+   {
+    "zaman": "2026-12-05 19:40",
+    "yon": "SHORT",
+    "giris": 37.218831,
+    "cikis": 37.378961,
+    "pnl": -5.443,
+    "not": "stop"
+   },
+   {
+    "zaman": "2026-12-05 19:41",
+    "yon": "SHORT",
+    "giris": 37.438765,
+    "cikis": 37.605887,
+    "pnl": -5.372,
+    "not": "stop"
+   },
+   {
+    "zaman": "2026-12-05 19:59",
+    "yon": "SHORT",
+    "giris": 37.598717,
+    "cikis": 37.760482,
+    "pnl": -5.3714,
+    "not": "stop"
+   },
+   {
+    "zaman": "2026-12-05 20:23",
+    "yon": "SHORT",
+    "giris": 38.008594,
+    "cikis": 38.182118,
+    "pnl": -5.2809,
+    "not": "stop"
+   },
+   {
+    "zaman": "2026-12-05 20:24",
+    "yon": "SHORT",
+    "giris": 38.048582,
+    "cikis": 38.231973,
+    "pnl": -5.1998,
+    "not": "stop"
+   },
+   {
+    "zaman": "2026-12-05 21:38",
+    "yon": "LONG",
+    "giris": 38.031406,
+    "cikis": 37.867962,
+    "pnl": -5.2567,
+    "not": "stop"
+   },
+   {
+    "zaman": "2026-12-05 23:08",
+    "yon": "SHORT",
+    "giris": 37.978603,
+    "cikis": 37.689603,
+    "pnl": 7.746,
+    "not": "hedef"
+   },
+   {
+    "zaman": "2026-12-05 23:53",
+    "yon": "LONG",
+    "giris": 37.691304,
+    "cikis": 37.917971,
+    "pnl": 6.0504,
+    "not": "hedef"
+   },
+   {
+    "zaman": "2026-12-06 00:33",
+    "yon": "SHORT",
+    "giris": 38.038585,
+    "cikis": 38.21146,
+    "pnl": -5.5759,
+    "not": "stop"
+   },
+   {
+    "zaman": "2026-12-06 01:59",
+    "yon": "LONG",
+    "giris": 37.881361,
+    "cikis": 37.718562,
+    "pnl": -5.2612,
+    "not": "stop"
+   },
+   {
+    "zaman": "2026-12-06 02:01",
+    "yon": "LONG",
+    "giris": 37.841349,
+    "cikis": 37.678722,
+    "pnl": -5.2264,
+    "not": "stop"
+   },
+   {
+    "zaman": "2026-12-06 02:03",
+    "yon": "LONG",
+    "giris": 37.661295,
+    "cikis": 37.499442,
+    "pnl": -5.1918,
+    "not": "stop"
+   },
+   {
+    "zaman": "2026-12-06 02:06",
+    "yon": "LONG",
+    "giris": 37.521253,
+    "cikis": 37.360002,
+    "pnl": -5.1574,
+    "not": "stop"
+   },
+   {
+    "zaman": "2026-12-06 04:07",
+    "yon": "SHORT",
+    "giris": 37.828648,
+    "cikis": 37.991402,
+    "pnl": -5.133,
+    "not": "stop"
+   },
+   {
+    "zaman": "2026-12-06 04:12",
+    "yon": "SHORT",
+    "giris": 38.108564,
+    "cikis": 37.662064,
+    "pnl": 11.9099,
+    "not": "hedef"
+   },
+   {
+    "zaman": "2026-12-06 04:55",
+    "yon": "LONG",
+    "giris": 37.51125,
+    "cikis": 37.906583,
+    "pnl": 10.7911,
+    "not": "hedef"
+   },
+   {
+    "zaman": "2026-12-06 07:33",
+    "yon": "LONG",
+    "giris": 37.791334,
+    "cikis": 37.628922,
+    "pnl": -5.2189,
+    "not": "stop"
+   },
+   {
+    "zaman": "2026-12-06 08:53",
+    "yon": "LONG",
+    "giris": 37.651292,
+    "cikis": 37.489482,
+    "pnl": -5.1842,
+    "not": "stop"
+   },
+   {
+    "zaman": "2026-12-06 10:32",
+    "yon": "SHORT",
+    "giris": 37.748672,
+    "cikis": 37.614672,
+    "pnl": 3.2771,
+    "not": "hedef"
+   },
+   {
+    "zaman": "2026-12-06 11:02",
+    "yon": "LONG",
+    "giris": 37.441229,
+    "cikis": 37.280322,
+    "pnl": -5.1663,
+    "not": "stop"
+   },
+   {
+    "zaman": "2026-12-06 11:18",
+    "yon": "LONG",
+    "giris": 37.281181,
+    "cikis": 37.358789,
+    "pnl": 1.6916,
+    "not": "zaman stopu"
+   },
+   {
+    "zaman": "2026-12-06 12:55",
+    "yon": "SHORT",
+    "giris": 37.498747,
+    "cikis": 37.36408,
+    "pnl": 3.3145,
+    "not": "hedef"
+   },
+   {
+    "zaman": "2026-12-06 13:11",
+    "yon": "LONG",
+    "giris": 37.221163,
+    "cikis": 37.408663,
+    "pnl": 4.8754,
+    "not": "hedef"
+   },
+   {
+    "zaman": "2026-12-06 13:54",
+    "yon": "SHORT",
+    "giris": 37.58872,
+    "cikis": 37.750442,
+    "pnl": -5.1913,
+    "not": "stop"
+   },
+   {
+    "zaman": "2026-12-06 13:56",
+    "yon": "SHORT",
+    "giris": 37.698687,
+    "cikis": 37.402187,
+    "pnl": 7.9093,
+    "not": "hedef"
+   },
+   {
+    "zaman": "2026-12-06 15:01",
+    "yon": "LONG",
+    "giris": 37.391214,
+    "cikis": 37.640547,
+    "pnl": 6.6737,
+    "not": "hedef"
+   },
+   {
+    "zaman": "2026-12-06 15:32",
+    "yon": "SHORT",
+    "giris": 37.978603,
+    "cikis": 38.142002,
+    "pnl": -5.2379,
+    "not": "stop"
+   },
+   {
+    "zaman": "2026-12-06 15:37",
+    "yon": "SHORT",
+    "giris": 38.168546,
+    "cikis": 37.570379,
+    "pnl": 16.4388,
+    "not": "hedef"
+   },
+   {
+    "zaman": "2026-12-06 16:37",
+    "yon": "LONG",
+    "giris": 37.521253,
+    "cikis": 37.360002,
+    "pnl": -5.2885,
+    "not": "stop"
+   },
+   {
+    "zaman": "2026-12-06 16:40",
+    "yon": "LONG",
+    "giris": 37.161145,
+    "cikis": 37.901812,
+    "pnl": 21.2762,
+    "not": "hedef"
+   },
+   {
+    "zaman": "2026-12-06 17:21",
+    "yon": "SHORT",
+    "giris": 38.218531,
+    "cikis": 38.382962,
+    "pnl": -5.3879,
+    "not": "stop"
+   },
+   {
+    "zaman": "2026-12-06 17:22",
+    "yon": "SHORT",
+    "giris": 38.538435,
+    "cikis": 38.740623,
+    "pnl": -5.1821,
+    "not": "stop"
+   },
+   {
+    "zaman": "2026-12-06 17:28",
+    "yon": "SHORT",
+    "giris": 38.668396,
+    "cikis": 38.916057,
+    "pnl": -5.0133,
+    "not": "stop"
+   },
+   {
+    "zaman": "2026-12-06 17:38",
+    "yon": "SHORT",
+    "giris": 38.938315,
+    "cikis": 38.781631,
+    "pnl": 2.625,
+    "not": "zaman stopu"
+   },
+   {
+    "zaman": "2026-12-06 19:19",
+    "yon": "SHORT",
+    "giris": 39.018291,
+    "cikis": 39.186163,
+    "pnl": -5.2995,
+    "not": "stop"
+   },
+   {
+    "zaman": "2026-12-06 20:28",
+    "yon": "SHORT",
+    "giris": 38.878333,
+    "cikis": 38.738333,
+    "pnl": 3.3997,
+    "not": "hedef"
+   },
+   {
+    "zaman": "2026-12-06 21:06",
+    "yon": "SHORT",
+    "giris": 38.968306,
+    "cikis": 39.135963,
+    "pnl": -5.2815,
+    "not": "stop"
+   },
+   {
+    "zaman": "2026-12-06 21:26",
+    "yon": "SHORT",
+    "giris": 39.118261,
+    "cikis": 39.286563,
+    "pnl": -5.2464,
+    "not": "stop"
+   },
+   {
+    "zaman": "2026-12-06 21:34",
+    "yon": "SHORT",
+    "giris": 39.328198,
+    "cikis": 39.497404,
+    "pnl": -5.2116,
+    "not": "stop"
+   },
+   {
+    "zaman": "2026-12-06 21:37",
+    "yon": "SHORT",
+    "giris": 39.518141,
+    "cikis": 39.688164,
+    "pnl": -5.1771,
+    "not": "stop"
+   },
+   {
+    "zaman": "2026-12-06 21:39",
+    "yon": "SHORT",
+    "giris": 39.848042,
+    "cikis": 40.019484,
+    "pnl": -5.1427,
+    "not": "stop"
+   },
+   {
+    "zaman": "2026-12-06 22:49",
+    "yon": "SHORT",
+    "giris": 40.077973,
+    "cikis": 40.250404,
+    "pnl": -5.1085,
+    "not": "stop"
+   },
+   {
+    "zaman": "2026-12-06 22:50",
+    "yon": "SHORT",
+    "giris": 40.307904,
+    "cikis": 40.481325,
+    "pnl": -5.0747,
+    "not": "stop"
+   },
+   {
+    "zaman": "2026-12-06 23:08",
+    "yon": "SHORT",
+    "giris": 40.457859,
+    "cikis": 40.631925,
+    "pnl": -5.041,
+    "not": "stop"
+   },
+   {
+    "zaman": "2026-12-06 23:10",
+    "yon": "SHORT",
+    "giris": 40.547832,
+    "cikis": 40.722285,
+    "pnl": -5.0076,
+    "not": "stop"
+   },
+   {
+    "zaman": "2026-12-07 01:38",
+    "yon": "LONG",
+    "giris": 39.551862,
+    "cikis": 39.381884,
+    "pnl": -4.9649,
+    "not": "stop"
+   },
+   {
+    "zaman": "2026-12-07 01:52",
+    "yon": "LONG",
+    "giris": 39.41182,
+    "cikis": 39.242444,
+    "pnl": -4.932,
+    "not": "stop"
+   },
+   {
+    "zaman": "2026-12-07 02:02",
+    "yon": "LONG",
+    "giris": 39.291784,
+    "cikis": 39.613951,
+    "pnl": 7.862,
+    "not": "hedef"
+   },
+   {
+    "zaman": "2026-12-07 02:49",
+    "yon": "SHORT",
+    "giris": 39.898027,
+    "cikis": 39.54036,
+    "pnl": 8.7304,
+    "not": "hedef"
+   },
+   {
+    "zaman": "2026-12-07 03:17",
+    "yon": "LONG",
+    "giris": 39.361805,
+    "cikis": 39.151064,
+    "pnl": -4.8186,
+    "not": "stop"
+   },
+   {
+    "zaman": "2026-12-07 03:32",
+    "yon": "LONG",
+    "giris": 38.991694,
+    "cikis": 38.773396,
+    "pnl": -4.7581,
+    "not": "stop"
+   },
+   {
+    "zaman": "2026-12-07 03:40",
+    "yon": "LONG",
+    "giris": 38.791634,
+    "cikis": 38.570372,
+    "pnl": -4.7164,
+    "not": "stop"
+   },
+   {
+    "zaman": "2026-12-07 03:45",
+    "yon": "LONG",
+    "giris": 38.531556,
+    "cikis": 38.305032,
+    "pnl": -4.6682,
+    "not": "stop"
+   },
+   {
+    "zaman": "2026-12-07 04:01",
+    "yon": "LONG",
+    "giris": 37.221163,
+    "cikis": 36.85178,
+    "pnl": -4.3948,
+    "not": "stop"
+   },
+   {
+    "zaman": "2026-12-07 04:03",
+    "yon": "LONG",
+    "giris": 36.691004,
+    "cikis": 36.29546,
+    "pnl": -4.3425,
+    "not": "stop"
+   },
+   {
+    "zaman": "2026-12-07 04:04",
+    "yon": "LONG",
+    "giris": 36.330896,
+    "cikis": 35.90723,
+    "pnl": -4.2944,
+    "not": "stop"
+   },
+   {
+    "zaman": "2026-12-07 04:07",
+    "yon": "LONG",
+    "giris": 35.740719,
+    "cikis": 36.918921,
+    "pnl": 10.8942,
+    "not": "zaman stopu"
+   },
+   {
+    "zaman": "2026-12-07 07:12",
+    "yon": "LONG",
+    "giris": 36.320893,
+    "cikis": 36.138906,
+    "pnl": -4.7299,
+    "not": "stop"
+   },
+   {
+    "zaman": "2026-12-07 07:25",
+    "yon": "LONG",
+    "giris": 36.120833,
+    "cikis": 36.6805,
+    "pnl": 13.9794,
+    "not": "hedef"
+   },
+   {
+    "zaman": "2026-12-07 08:30",
+    "yon": "LONG",
+    "giris": 35.81074,
+    "cikis": 35.625152,
+    "pnl": -4.7542,
+    "not": "stop"
+   },
+   {
+    "zaman": "2026-12-07 08:45",
+    "yon": "LONG",
+    "giris": 35.440629,
+    "cikis": 35.244627,
+    "pnl": -4.6798,
+    "not": "stop"
+   },
+   {
+    "zaman": "2026-12-07 08:53",
+    "yon": "LONG",
+    "giris": 35.160545,
+    "cikis": 35.996045,
+    "pnl": 17.7107,
+    "not": "hedef"
+   },
+   {
+    "zaman": "2026-12-07 09:52",
+    "yon": "SHORT",
+    "giris": 35.979203,
+    "cikis": 36.16309,
+    "pnl": -4.8155,
+    "not": "stop"
+   },
+   {
+    "zaman": "2026-12-07 11:42",
+    "yon": "LONG",
+    "giris": 35.720713,
+    "cikis": 36.09388,
+    "pnl": 8.5021,
+    "not": "hedef"
+   },
+   {
+    "zaman": "2026-12-07 11:57",
+    "yon": "SHORT",
+    "giris": 36.439065,
+    "cikis": 36.057232,
+    "pnl": 7.6266,
+    "not": "hedef"
+   },
+   {
+    "zaman": "2026-12-07 12:22",
+    "yon": "SHORT",
+    "giris": 36.818951,
+    "cikis": 36.132284,
+    "pnl": 9.4956,
+    "not": "hedef"
+   },
+   {
+    "zaman": "2026-12-07 13:03",
+    "yon": "LONG",
+    "giris": 35.730716,
+    "cikis": 35.530572,
+    "pnl": -4.8529,
+    "not": "stop"
+   },
+   {
+    "zaman": "2026-12-07 13:38",
+    "yon": "LONG",
+    "giris": 35.430626,
+    "cikis": 36.013459,
+    "pnl": 12.8181,
+    "not": "hedef"
+   },
+   {
+    "zaman": "2026-12-07 14:39",
+    "yon": "SHORT",
+    "giris": 36.079173,
+    "cikis": 36.271767,
+    "pnl": -4.938,
+    "not": "stop"
+   },
+   {
+    "zaman": "2026-12-07 14:45",
+    "yon": "SHORT",
+    "giris": 36.299107,
+    "cikis": 35.684107,
+    "pnl": 13.8622,
+    "not": "hedef"
+   },
+   {
+    "zaman": "2026-12-07 15:14",
+    "yon": "LONG",
+    "giris": 35.220563,
+    "cikis": 34.964186,
+    "pnl": -4.7847,
+    "not": "stop"
+   },
+   {
+    "zaman": "2026-12-07 15:28",
+    "yon": "LONG",
+    "giris": 34.760425,
+    "cikis": 34.502603,
+    "pnl": -4.7469,
+    "not": "stop"
+   },
+   {
+    "zaman": "2026-12-07 16:40",
+    "yon": "LONG",
+    "giris": 33.780131,
+    "cikis": 33.57424,
+    "pnl": -4.8276,
+    "not": "stop"
+   },
+   {
+    "zaman": "2026-12-07 17:31",
+    "yon": "LONG",
+    "giris": 32.90987,
+    "cikis": 32.574763,
+    "pnl": -4.5573,
+    "not": "stop"
+   },
+   {
+    "zaman": "2026-12-07 17:32",
+    "yon": "LONG",
+    "giris": 32.269678,
+    "cikis": 31.879803,
+    "pnl": -4.4768,
+    "not": "stop"
+   },
+   {
+    "zaman": "2026-12-07 17:35",
+    "yon": "LONG",
+    "giris": 32.319693,
+    "cikis": 31.86025,
+    "pnl": -4.4086,
+    "not": "stop"
+   },
+   {
+    "zaman": "2026-12-07 17:38",
+    "yon": "LONG",
+    "giris": 31.999597,
+    "cikis": 33.736097,
+    "pnl": 13.8749,
+    "not": "hedef"
+   },
+   {
+    "zaman": "2026-12-07 19:57",
+    "yon": "SHORT",
+    "giris": 33.499947,
+    "cikis": 32.899447,
+    "pnl": 10.1154,
+    "not": "hedef"
+   },
+   {
+    "zaman": "2026-12-07 21:19",
+    "yon": "SHORT",
+    "giris": 33.369986,
+    "cikis": 33.581598,
+    "pnl": -4.8388,
+    "not": "stop"
+   },
+   {
+    "zaman": "2026-12-07 22:31",
+    "yon": "LONG",
+    "giris": 33.089924,
+    "cikis": 32.946148,
+    "pnl": -5.0762,
+    "not": "stop"
+   },
+   {
+    "zaman": "2026-12-07 22:41",
+    "yon": "LONG",
+    "giris": 32.939879,
+    "cikis": 32.788269,
+    "pnl": -4.9928,
+    "not": "stop"
+   },
+   {
+    "zaman": "2026-12-08 00:09",
+    "yon": "SHORT",
+    "giris": 33.629908,
+    "cikis": 33.268908,
+    "pnl": 8.6041,
+    "not": "hedef"
+   },
+   {
+    "zaman": "2026-12-08 00:39",
+    "yon": "LONG",
+    "giris": 33.089924,
+    "cikis": 33.386091,
+    "pnl": 8.9272,
+    "not": "hedef"
+   },
+   {
+    "zaman": "2026-12-08 01:25",
+    "yon": "SHORT",
+    "giris": 33.679893,
+    "cikis": 33.824797,
+    "pnl": -5.1288,
+    "not": "stop"
+   },
+   {
+    "zaman": "2026-12-08 01:33",
+    "yon": "SHORT",
+    "giris": 33.859839,
+    "cikis": 34.005518,
+    "pnl": -5.0947,
+    "not": "stop"
+   },
+   {
+    "zaman": "2026-12-08 02:32",
+    "yon": "LONG",
+    "giris": 33.360005,
+    "cikis": 33.20965,
+    "pnl": -5.0094,
+    "not": "stop"
+   },
+   {
+    "zaman": "2026-12-08 02:37",
+    "yon": "LONG",
+    "giris": 33.039909,
+    "cikis": 32.877672,
+    "pnl": -4.9071,
+    "not": "stop"
+   },
+   {
+    "zaman": "2026-12-08 02:48",
+    "yon": "LONG",
+    "giris": 32.899867,
+    "cikis": 32.745836,
+    "pnl": -4.9133,
+    "not": "stop"
+   },
+   {
+    "zaman": "2026-12-08 02:50",
+    "yon": "LONG",
+    "giris": 32.789834,
+    "cikis": 33.483501,
+    "pnl": 18.9054,
+    "not": "hedef"
+   },
+   {
+    "zaman": "2026-12-08 04:06",
+    "yon": "LONG",
+    "giris": 32.919873,
+    "cikis": 33.453873,
+    "pnl": 10.7243,
+    "not": "hedef"
+   },
+   {
+    "zaman": "2026-12-08 05:07",
+    "yon": "SHORT",
+    "giris": 34.179743,
+    "cikis": 34.380189,
+    "pnl": -4.8963,
+    "not": "stop"
+   },
+   {
+    "zaman": "2026-12-08 05:08",
+    "yon": "SHORT",
+    "giris": 34.479653,
+    "cikis": 34.699828,
+    "pnl": -4.8137,
+    "not": "stop"
+   },
+   {
+    "zaman": "2026-12-08 05:10",
+    "yon": "SHORT",
+    "giris": 34.799557,
+    "cikis": 34.670398,
+    "pnl": 2.0536,
+    "not": "dönem sonu kapanış"
+   }
+  ],
+  "3) Kaldıraçlı trend takibi (5x)": [
+   {
+    "zaman": "2026-12-05 16:06",
+    "yon": "SHORT",
+    "giris": 36.948912,
+    "cikis": 36.928891,
+    "pnl": 0.2106,
+    "not": "iz süren stop"
+   },
+   {
+    "zaman": "2026-12-05 17:08",
+    "yon": "LONG",
+    "giris": 37.771328,
+    "cikis": 38.038608,
+    "pnl": 32.7881,
+    "not": "iz süren stop"
+   },
+   {
+    "zaman": "2026-12-05 18:09",
+    "yon": "SHORT",
+    "giris": 37.328798,
+    "cikis": 37.416932,
+    "pnl": -14.7112,
+    "not": "iz süren stop"
+   },
+   {
+    "zaman": "2026-12-05 18:41",
+    "yon": "SHORT",
+    "giris": 37.128858,
+    "cikis": 37.131058,
+    "pnl": -2.8263,
+    "not": "iz süren stop"
+   },
+   {
+    "zaman": "2026-12-05 20:35",
+    "yon": "LONG",
+    "giris": 38.231466,
+    "cikis": 38.098567,
+    "pnl": -19.9775,
+    "not": "iz süren stop"
+   },
+   {
+    "zaman": "2026-12-05 21:07",
+    "yon": "LONG",
+    "giris": 38.321493,
+    "cikis": 38.287234,
+    "pnl": -6.8477,
+    "not": "iz süren stop"
+   },
+   {
+    "zaman": "2026-12-05 22:35",
+    "yon": "SHORT",
+    "giris": 37.498747,
+    "cikis": 37.66602,
+    "pnl": -24.1567,
+    "not": "iz süren stop"
+   },
+   {
+    "zaman": "2026-12-06 01:32",
+    "yon": "LONG",
+    "giris": 38.21146,
+    "cikis": 38.086637,
+    "pnl": -17.8246,
+    "not": "iz süren stop"
+   },
+   {
+    "zaman": "2026-12-06 02:04",
+    "yon": "SHORT",
+    "giris": 37.608714,
+    "cikis": 37.661295,
+    "pnl": -8.7978,
+    "not": "iz süren stop"
+   },
+   {
+    "zaman": "2026-12-06 02:23",
+    "yon": "SHORT",
+    "giris": 37.408774,
+    "cikis": 37.391214,
+    "pnl": -0.139,
+    "not": "iz süren stop"
+   },
+   {
+    "zaman": "2026-12-06 09:13",
+    "yon": "SHORT",
+    "giris": 37.538735,
+    "cikis": 37.541259,
+    "pnl": -2.5899,
+    "not": "iz süren stop"
+   },
+   {
+    "zaman": "2026-12-06 11:15",
+    "yon": "SHORT",
+    "giris": 37.318801,
+    "cikis": 37.328936,
+    "pnl": -3.5044,
+    "not": "iz süren stop"
+   },
+   {
+    "zaman": "2026-12-06 14:02",
+    "yon": "LONG",
+    "giris": 37.741319,
+    "cikis": 37.642326,
+    "pnl": -14.0854,
+    "not": "iz süren stop"
+   },
+   {
+    "zaman": "2026-12-06 15:53",
+    "yon": "LONG",
+    "giris": 38.221463,
+    "cikis": 38.030283,
+    "pnl": -24.3649,
+    "not": "iz süren stop"
+   },
+   {
+    "zaman": "2026-12-06 17:37",
+    "yon": "LONG",
+    "giris": 38.891664,
+    "cikis": 38.636914,
+    "pnl": -30.2847,
+    "not": "iz süren stop"
+   },
+   {
+    "zaman": "2026-12-06 21:37",
+    "yon": "LONG",
+    "giris": 39.541859,
+    "cikis": 39.830265,
+    "pnl": 28.0792,
+    "not": "iz süren stop"
+   },
+   {
+    "zaman": "2026-12-06 22:49",
+    "yon": "LONG",
+    "giris": 40.102027,
+    "cikis": 40.127958,
+    "pnl": 0.624,
+    "not": "iz süren stop"
+   },
+   {
+    "zaman": "2026-12-06 23:07",
+    "yon": "LONG",
+    "giris": 40.402117,
+    "cikis": 40.45284,
+    "pnl": 3.2139,
+    "not": "iz süren stop"
+   },
+   {
+    "zaman": "2026-12-07 04:01",
+    "yon": "SHORT",
+    "giris": 37.198837,
+    "cikis": 36.359096,
+    "pnl": 94.1548,
+    "not": "iz süren stop"
+   },
+   {
+    "zaman": "2026-12-07 08:57",
+    "yon": "SHORT",
+    "giris": 35.069476,
+    "cikis": 35.374675,
+    "pnl": -43.4871,
+    "not": "iz süren stop"
+   },
+   {
+    "zaman": "2026-12-07 13:35",
+    "yon": "SHORT",
+    "giris": 35.58932,
+    "cikis": 35.740325,
+    "pnl": -21.3244,
+    "not": "iz süren stop"
+   },
+   {
+    "zaman": "2026-12-07 15:29",
+    "yon": "SHORT",
+    "giris": 34.58962,
+    "cikis": 33.946478,
+    "pnl": 79.2185,
+    "not": "iz süren stop"
+   },
+   {
+    "zaman": "2026-12-07 17:31",
+    "yon": "SHORT",
+    "giris": 32.89013,
+    "cikis": 32.522274,
+    "pnl": 50.8934,
+    "not": "iz süren stop"
+   },
+   {
+    "zaman": "2026-12-07 17:39",
+    "yon": "SHORT",
+    "giris": 31.660499,
+    "cikis": 32.432691,
+    "pnl": -124.5942,
+    "not": "iz süren stop"
+   }
+  ],
+  "4) Straddle sıkışma kırılımı (≤3x)": [
+   {
+    "zaman": "2026-12-05 10:30",
+    "yon": "LONG",
+    "giris": 38.389854,
+    "cikis": 38.208534,
+    "pnl": -15.6622,
+    "not": "stop"
+   },
+   {
+    "zaman": "2026-12-05 10:49",
+    "yon": "SHORT",
+    "giris": 38.130377,
+    "cikis": 38.31149,
+    "pnl": -15.4861,
+    "not": "stop"
+   },
+   {
+    "zaman": "2026-12-05 11:35",
+    "yon": "LONG",
+    "giris": 38.349801,
+    "cikis": 38.183542,
+    "pnl": -14.0045,
+    "not": "stop"
+   },
+   {
+    "zaman": "2026-12-05 13:19",
+    "yon": "SHORT",
+    "giris": 37.980572,
+    "cikis": 37.555572,
+    "pnl": 30.4946,
+    "not": "hedef"
+   },
+   {
+    "zaman": "2026-12-05 15:29",
+    "yon": "SHORT",
+    "giris": 37.651001,
+    "cikis": 37.866357,
+    "pnl": -18.2842,
+    "not": "stop"
+   },
+   {
+    "zaman": "2026-12-05 19:18",
+    "yon": "SHORT",
+    "giris": 36.842054,
+    "cikis": 37.04611,
+    "pnl": -17.3938,
+    "not": "stop"
+   },
+   {
+    "zaman": "2026-12-05 19:39",
+    "yon": "LONG",
+    "giris": 37.228345,
+    "cikis": 37.254394,
+    "pnl": 0.5627,
+    "not": "başa baş stop"
+   },
+   {
+    "zaman": "2026-12-05 19:57",
+    "yon": "LONG",
+    "giris": 37.588813,
+    "cikis": 37.615114,
+    "pnl": 0.5622,
+    "not": "başa baş stop"
+   },
+   {
+    "zaman": "2026-12-05 22:58",
+    "yon": "LONG",
+    "giris": 37.799086,
+    "cikis": 37.825534,
+    "pnl": 0.5616,
+    "not": "başa baş stop"
+   },
+   {
+    "zaman": "2026-12-05 23:51",
+    "yon": "SHORT",
+    "giris": 37.740884,
+    "cikis": 37.921373,
+    "pnl": -14.8742,
+    "not": "stop"
+   },
+   {
+    "zaman": "2026-12-06 01:04",
+    "yon": "LONG",
+    "giris": 38.129515,
+    "cikis": 37.983601,
+    "pnl": -11.9613,
+    "not": "stop"
+   },
+   {
+    "zaman": "2026-12-06 03:46",
+    "yon": "SHORT",
+    "giris": 37.52117,
+    "cikis": 37.651292,
+    "pnl": -10.8197,
+    "not": "stop"
+   },
+   {
+    "zaman": "2026-12-06 03:55",
+    "yon": "LONG",
+    "giris": 37.759034,
+    "cikis": 37.785454,
+    "pnl": 0.5361,
+    "not": "başa baş stop"
+   },
+   {
+    "zaman": "2026-12-06 06:23",
+    "yon": "LONG",
+    "giris": 38.089463,
+    "cikis": 37.843644,
+    "pnl": -18.6726,
+    "not": "stop"
+   },
+   {
+    "zaman": "2026-12-06 07:32",
+    "yon": "SHORT",
+    "giris": 37.800806,
+    "cikis": 37.774334,
+    "pnl": 0.527,
+    "not": "başa baş stop"
+   },
+   {
+    "zaman": "2026-12-06 08:47",
+    "yon": "SHORT",
+    "giris": 37.670975,
+    "cikis": 37.651292,
+    "pnl": 0.0597,
+    "not": "başa baş stop"
+   },
+   {
+    "zaman": "2026-12-06 10:17",
+    "yon": "LONG",
+    "giris": 37.71131,
+    "cikis": 37.573725,
+    "pnl": -10.8648,
+    "not": "stop"
+   },
+   {
+    "zaman": "2026-12-06 12:03",
+    "yon": "SHORT",
+    "giris": 37.251521,
+    "cikis": 37.381211,
+    "pnl": -10.291,
+    "not": "stop"
+   },
+   {
+    "zaman": "2026-12-06 12:16",
+    "yon": "LONG",
+    "giris": 37.47867,
+    "cikis": 37.318801,
+    "pnl": -12.1414,
+    "not": "stop"
+   },
+   {
+    "zaman": "2026-12-06 13:51",
+    "yon": "LONG",
+    "giris": 37.548761,
+    "cikis": 37.575034,
+    "pnl": 0.5001,
+    "not": "başa baş stop"
+   },
+   {
+    "zaman": "2026-12-06 14:51",
+    "yon": "SHORT",
+    "giris": 37.511183,
+    "cikis": 37.686302,
+    "pnl": -12.9593,
+    "not": "stop"
+   },
+   {
+    "zaman": "2026-12-06 18:58",
+    "yon": "SHORT",
+    "giris": 38.539845,
+    "cikis": 38.776629,
+    "pnl": -16.3752,
+    "not": "stop"
+   },
+   {
+    "zaman": "2026-12-06 20:28",
+    "yon": "LONG",
+    "giris": 38.930556,
+    "cikis": 38.748372,
+    "pnl": -12.4813,
+    "not": "stop"
+   },
+   {
+    "zaman": "2026-12-06 21:05",
+    "yon": "LONG",
+    "giris": 38.980621,
+    "cikis": 39.480621,
+    "pnl": 29.1953,
+    "not": "hedef"
+   },
+   {
+    "zaman": "2026-12-06 22:48",
+    "yon": "LONG",
+    "giris": 40.041999,
+    "cikis": 40.070016,
+    "pnl": 0.4891,
+    "not": "başa baş stop"
+   },
+   {
+    "zaman": "2026-12-07 01:00",
+    "yon": "SHORT",
+    "giris": 39.58848,
+    "cikis": 39.560756,
+    "pnl": 0.4919,
+    "not": "başa baş stop"
+   },
+   {
+    "zaman": "2026-12-07 06:44",
+    "yon": "SHORT",
+    "giris": 36.662288,
+    "cikis": 36.636613,
+    "pnl": 0.3665,
+    "not": "başa baş stop"
+   },
+   {
+    "zaman": "2026-12-07 08:29",
+    "yon": "SHORT",
+    "giris": 35.933237,
+    "cikis": 35.908073,
+    "pnl": 0.4573,
+    "not": "başa baş stop"
+   },
+   {
+    "zaman": "2026-12-07 10:27",
+    "yon": "LONG",
+    "giris": 36.307149,
+    "cikis": 35.894229,
+    "pnl": -26.9195,
+    "not": "stop"
+   },
+   {
+    "zaman": "2026-12-07 11:40",
+    "yon": "SHORT",
+    "giris": 35.883302,
+    "cikis": 36.160845,
+    "pnl": -19.4513,
+    "not": "stop"
+   },
+   {
+    "zaman": "2026-12-07 13:35",
+    "yon": "SHORT",
+    "giris": 35.583692,
+    "cikis": 35.885762,
+    "pnl": -20.6766,
+    "not": "stop"
+   },
+   {
+    "zaman": "2026-12-07 14:38",
+    "yon": "LONG",
+    "giris": 35.926655,
+    "cikis": 35.951793,
+    "pnl": 0.4453,
+    "not": "başa baş stop"
+   },
+   {
+    "zaman": "2026-12-07 16:28",
+    "yon": "SHORT",
+    "giris": 34.045693,
+    "cikis": 34.021851,
+    "pnl": 0.4478,
+    "not": "başa baş stop"
+   },
+   {
+    "zaman": "2026-12-07 17:23",
+    "yon": "LONG",
+    "giris": 34.264496,
+    "cikis": 33.879833,
+    "pnl": -24.576,
+    "not": "stop"
+   },
+   {
+    "zaman": "2026-12-07 17:30",
+    "yon": "SHORT",
+    "giris": 33.536356,
+    "cikis": 33.930176,
+    "pnl": -23.6772,
+    "not": "stop"
+   },
+   {
+    "zaman": "2026-12-07 19:22",
+    "yon": "SHORT",
+    "giris": 32.667487,
+    "cikis": 33.214961,
+    "pnl": -22.2264,
+    "not": "stop"
+   },
+   {
+    "zaman": "2026-12-07 21:06",
+    "yon": "LONG",
+    "giris": 33.052923,
+    "cikis": 33.07605,
+    "pnl": 0.4007,
+    "not": "başa baş stop"
+   },
+   {
+    "zaman": "2026-12-07 22:37",
+    "yon": "SHORT",
+    "giris": 32.977084,
+    "cikis": 33.37501,
+    "pnl": -22.032,
+    "not": "stop"
+   },
+   {
+    "zaman": "2026-12-07 23:52",
+    "yon": "LONG",
+    "giris": 33.54356,
+    "cikis": 33.185042,
+    "pnl": -21.4849,
+    "not": "stop"
+   },
+   {
+    "zaman": "2026-12-08 00:09",
+    "yon": "LONG",
+    "giris": 33.703768,
+    "cikis": 33.364987,
+    "pnl": -19.7438,
+    "not": "stop"
+   },
+   {
+    "zaman": "2026-12-08 00:31",
+    "yon": "SHORT",
+    "giris": 33.266707,
+    "cikis": 33.535058,
+    "pnl": -15.5128,
+    "not": "stop"
+   },
+   {
+    "zaman": "2026-12-08 01:24",
+    "yon": "LONG",
+    "giris": 33.653703,
+    "cikis": 33.677251,
+    "pnl": 0.351,
+    "not": "başa baş stop"
+   },
+   {
+    "zaman": "2026-12-08 02:12",
+    "yon": "SHORT",
+    "giris": 33.496408,
+    "cikis": 33.472951,
+    "pnl": 0.353,
+    "not": "başa baş stop"
+   }
+  ],
+  "5) Yüzdelik geometrik grid (spot)": [
+   {
+    "zaman": "2026-12-05 05:19",
+    "yon": "GRID",
+    "giris": 36.97,
+    "cikis": 37.15485,
+    "pnl": 0.0841,
+    "not": "kademe 16"
+   },
+   {
+    "zaman": "2026-12-05 05:23",
+    "yon": "GRID",
+    "giris": 37.15485,
+    "cikis": 37.340624,
+    "pnl": 0.2407,
+    "not": "kademe 17"
+   },
+   {
+    "zaman": "2026-12-05 05:24",
+    "yon": "GRID",
+    "giris": 37.15485,
+    "cikis": 37.340624,
+    "pnl": 0.0942,
+    "not": "kademe 17"
+   },
+   {
+    "zaman": "2026-12-05 05:26",
+    "yon": "GRID",
+    "giris": 37.340624,
+    "cikis": 37.527327,
+    "pnl": 0.3982,
+    "not": "kademe 18"
+   },
+   {
+    "zaman": "2026-12-05 05:27",
+    "yon": "GRID",
+    "giris": 37.527327,
+    "cikis": 37.714964,
+    "pnl": 0.5564,
+    "not": "kademe 19"
+   },
+   {
+    "zaman": "2026-12-05 05:37",
+    "yon": "GRID",
+    "giris": 37.340624,
+    "cikis": 37.527327,
+    "pnl": 0.0947,
+    "not": "kademe 18"
+   },
+   {
+    "zaman": "2026-12-05 05:42",
+    "yon": "GRID",
+    "giris": 37.340624,
+    "cikis": 37.527327,
+    "pnl": 0.0949,
+    "not": "kademe 18"
+   },
+   {
+    "zaman": "2026-12-05 05:45",
+    "yon": "GRID",
+    "giris": 37.527327,
+    "cikis": 37.714964,
+    "pnl": 0.0951,
+    "not": "kademe 19"
+   },
+   {
+    "zaman": "2026-12-05 05:48",
+    "yon": "GRID",
+    "giris": 37.714964,
+    "cikis": 37.903539,
+    "pnl": 0.7155,
+    "not": "kademe 20"
+   },
+   {
+    "zaman": "2026-12-05 05:56",
+    "yon": "GRID",
+    "giris": 37.714964,
+    "cikis": 37.903539,
+    "pnl": 0.0956,
+    "not": "kademe 20"
+   },
+   {
+    "zaman": "2026-12-05 06:02",
+    "yon": "GRID",
+    "giris": 37.714964,
+    "cikis": 37.903539,
+    "pnl": 0.0959,
+    "not": "kademe 20"
+   },
+   {
+    "zaman": "2026-12-05 06:12",
+    "yon": "GRID",
+    "giris": 37.714964,
+    "cikis": 37.903539,
+    "pnl": 0.0962,
+    "not": "kademe 20"
+   },
+   {
+    "zaman": "2026-12-05 06:13",
+    "yon": "GRID",
+    "giris": 37.903539,
+    "cikis": 38.093057,
+    "pnl": 0.8753,
+    "not": "kademe 21"
+   },
+   {
+    "zaman": "2026-12-05 06:23",
+    "yon": "GRID",
+    "giris": 38.093057,
+    "cikis": 38.283522,
+    "pnl": 1.0359,
+    "not": "kademe 22"
+   },
+   {
+    "zaman": "2026-12-05 06:29",
+    "yon": "GRID",
+    "giris": 38.283522,
+    "cikis": 38.474939,
+    "pnl": 1.1973,
+    "not": "kademe 23"
+   },
+   {
+    "zaman": "2026-12-05 06:37",
+    "yon": "GRID",
+    "giris": 38.283522,
+    "cikis": 38.474939,
+    "pnl": 0.0971,
+    "not": "kademe 23"
+   },
+   {
+    "zaman": "2026-12-05 06:40",
+    "yon": "GRID",
+    "giris": 38.474939,
+    "cikis": 38.667314,
+    "pnl": 1.3596,
+    "not": "kademe 24"
+   },
+   {
+    "zaman": "2026-12-05 06:45",
+    "yon": "GRID",
+    "giris": 38.667314,
+    "cikis": 38.860651,
+    "pnl": 1.5226,
+    "not": "kademe 25"
+   },
+   {
+    "zaman": "2026-12-05 07:07",
+    "yon": "GRID",
+    "giris": 38.093057,
+    "cikis": 38.283522,
+    "pnl": 0.0966,
+    "not": "kademe 22"
+   },
+   {
+    "zaman": "2026-12-05 08:01",
+    "yon": "GRID",
+    "giris": 38.093057,
+    "cikis": 38.283522,
+    "pnl": 0.0969,
+    "not": "kademe 22"
+   },
+   {
+    "zaman": "2026-12-05 08:21",
+    "yon": "GRID",
+    "giris": 38.093057,
+    "cikis": 38.283522,
+    "pnl": 0.0971,
+    "not": "kademe 22"
+   },
+   {
+    "zaman": "2026-12-05 09:07",
+    "yon": "GRID",
+    "giris": 37.903539,
+    "cikis": 38.093057,
+    "pnl": 0.0961,
+    "not": "kademe 21"
+   },
+   {
+    "zaman": "2026-12-05 09:23",
+    "yon": "GRID",
+    "giris": 38.093057,
+    "cikis": 38.283522,
+    "pnl": 0.0974,
+    "not": "kademe 22"
+   },
+   {
+    "zaman": "2026-12-05 10:16",
+    "yon": "GRID",
+    "giris": 38.093057,
+    "cikis": 38.283522,
+    "pnl": 0.0977,
+    "not": "kademe 22"
+   },
+   {
+    "zaman": "2026-12-05 11:17",
+    "yon": "GRID",
+    "giris": 38.093057,
+    "cikis": 38.283522,
+    "pnl": 0.098,
+    "not": "kademe 22"
+   },
+   {
+    "zaman": "2026-12-05 12:27",
+    "yon": "GRID",
+    "giris": 37.903539,
+    "cikis": 38.093057,
+    "pnl": 0.0964,
+    "not": "kademe 21"
+   },
+   {
+    "zaman": "2026-12-05 13:35",
+    "yon": "GRID",
+    "giris": 37.340624,
+    "cikis": 37.527327,
+    "pnl": 0.0952,
+    "not": "kademe 18"
+   },
+   {
+    "zaman": "2026-12-05 13:36",
+    "yon": "GRID",
+    "giris": 37.527327,
+    "cikis": 37.714964,
+    "pnl": 0.0954,
+    "not": "kademe 19"
+   },
+   {
+    "zaman": "2026-12-05 13:36",
+    "yon": "GRID",
+    "giris": 37.714964,
+    "cikis": 37.903539,
+    "pnl": 0.0965,
+    "not": "kademe 20"
+   },
+   {
+    "zaman": "2026-12-05 14:13",
+    "yon": "GRID",
+    "giris": 37.903539,
+    "cikis": 38.093057,
+    "pnl": 0.0967,
+    "not": "kademe 21"
+   },
+   {
+    "zaman": "2026-12-05 14:30",
+    "yon": "GRID",
+    "giris": 37.903539,
+    "cikis": 38.093057,
+    "pnl": 0.097,
+    "not": "kademe 21"
+   },
+   {
+    "zaman": "2026-12-05 14:56",
+    "yon": "GRID",
+    "giris": 37.714964,
+    "cikis": 37.903539,
+    "pnl": 0.0968,
+    "not": "kademe 20"
+   },
+   {
+    "zaman": "2026-12-05 15:51",
+    "yon": "GRID",
+    "giris": 37.340624,
+    "cikis": 37.527327,
+    "pnl": 0.0955,
+    "not": "kademe 18"
+   },
+   {
+    "zaman": "2026-12-05 16:01",
+    "yon": "GRID",
+    "giris": 37.15485,
+    "cikis": 37.340624,
+    "pnl": 0.0945,
+    "not": "kademe 17"
+   },
+   {
+    "zaman": "2026-12-05 16:09",
+    "yon": "GRID",
+    "giris": 36.603054,
+    "cikis": 36.78607,
+    "pnl": 0.0935,
+    "not": "kademe 14"
+   },
+   {
+    "zaman": "2026-12-05 16:11",
+    "yon": "GRID",
+    "giris": 36.603054,
+    "cikis": 36.78607,
+    "pnl": 0.0937,
+    "not": "kademe 14"
+   },
+   {
+    "zaman": "2026-12-05 16:24",
+    "yon": "GRID",
+    "giris": 36.603054,
+    "cikis": 36.78607,
+    "pnl": 0.094,
+    "not": "kademe 14"
+   },
+   {
+    "zaman": "2026-12-05 16:25",
+    "yon": "GRID",
+    "giris": 36.78607,
+    "cikis": 36.97,
+    "pnl": 0.0935,
+    "not": "kademe 15"
+   },
+   {
+    "zaman": "2026-12-05 16:38",
+    "yon": "GRID",
+    "giris": 36.78607,
+    "cikis": 36.97,
+    "pnl": 0.0937,
+    "not": "kademe 15"
+   },
+   {
+    "zaman": "2026-12-05 16:42",
+    "yon": "GRID",
+    "giris": 36.97,
+    "cikis": 37.15485,
+    "pnl": 0.0937,
+    "not": "kademe 16"
+   },
+   {
+    "zaman": "2026-12-05 16:53",
+    "yon": "GRID",
+    "giris": 37.15485,
+    "cikis": 37.340624,
+    "pnl": 0.0948,
+    "not": "kademe 17"
+   },
+   {
+    "zaman": "2026-12-05 16:55",
+    "yon": "GRID",
+    "giris": 37.340624,
+    "cikis": 37.527327,
+    "pnl": 0.0958,
+    "not": "kademe 18"
+   },
+   {
+    "zaman": "2026-12-05 17:07",
+    "yon": "GRID",
+    "giris": 37.527327,
+    "cikis": 37.714964,
+    "pnl": 0.0957,
+    "not": "kademe 19"
+   },
+   {
+    "zaman": "2026-12-05 17:15",
+    "yon": "GRID",
+    "giris": 37.714964,
+    "cikis": 37.903539,
+    "pnl": 0.097,
+    "not": "kademe 20"
+   },
+   {
+    "zaman": "2026-12-05 17:27",
+    "yon": "GRID",
+    "giris": 37.903539,
+    "cikis": 38.093057,
+    "pnl": 0.0972,
+    "not": "kademe 21"
+   },
+   {
+    "zaman": "2026-12-05 17:32",
+    "yon": "GRID",
+    "giris": 38.093057,
+    "cikis": 38.283522,
+    "pnl": 0.0983,
+    "not": "kademe 22"
+   },
+   {
+    "zaman": "2026-12-05 18:15",
+    "yon": "GRID",
+    "giris": 37.340624,
+    "cikis": 37.527327,
+    "pnl": 0.0961,
+    "not": "kademe 18"
+   },
+   {
+    "zaman": "2026-12-05 19:15",
+    "yon": "GRID",
+    "giris": 36.97,
+    "cikis": 37.15485,
+    "pnl": 0.094,
+    "not": "kademe 16"
+   },
+   {
+    "zaman": "2026-12-05 19:39",
+    "yon": "GRID",
+    "giris": 36.97,
+    "cikis": 37.15485,
+    "pnl": 0.0943,
+    "not": "kademe 16"
+   },
+   {
+    "zaman": "2026-12-05 19:40",
+    "yon": "GRID",
+    "giris": 37.15485,
+    "cikis": 37.340624,
+    "pnl": 0.095,
+    "not": "kademe 17"
+   },
+   {
+    "zaman": "2026-12-05 19:40",
+    "yon": "GRID",
+    "giris": 37.340624,
+    "cikis": 37.527327,
+    "pnl": 0.0964,
+    "not": "kademe 18"
+   },
+   {
+    "zaman": "2026-12-05 19:57",
+    "yon": "GRID",
+    "giris": 37.340624,
+    "cikis": 37.527327,
+    "pnl": 0.0967,
+    "not": "kademe 18"
+   },
+   {
+    "zaman": "2026-12-05 20:21",
+    "yon": "GRID",
+    "giris": 37.527327,
+    "cikis": 37.714964,
+    "pnl": 0.096,
+    "not": "kademe 19"
+   },
+   {
+    "zaman": "2026-12-05 20:22",
+    "yon": "GRID",
+    "giris": 37.714964,
+    "cikis": 37.903539,
+    "pnl": 0.0973,
+    "not": "kademe 20"
+   },
+   {
+    "zaman": "2026-12-05 20:22",
+    "yon": "GRID",
+    "giris": 37.903539,
+    "cikis": 38.093057,
+    "pnl": 0.0975,
+    "not": "kademe 21"
+   },
+   {
+    "zaman": "2026-12-05 20:38",
+    "yon": "GRID",
+    "giris": 38.093057,
+    "cikis": 38.283522,
+    "pnl": 0.0986,
+    "not": "kademe 22"
+   },
+   {
+    "zaman": "2026-12-05 21:15",
+    "yon": "GRID",
+    "giris": 38.283522,
+    "cikis": 38.474939,
+    "pnl": 0.0973,
+    "not": "kademe 23"
+   },
+   {
+    "zaman": "2026-12-05 22:15",
+    "yon": "GRID",
+    "giris": 37.714964,
+    "cikis": 37.903539,
+    "pnl": 0.0976,
+    "not": "kademe 20"
+   },
+   {
+    "zaman": "2026-12-05 22:55",
+    "yon": "GRID",
+    "giris": 37.527327,
+    "cikis": 37.714964,
+    "pnl": 0.0963,
+    "not": "kademe 19"
+   },
+   {
+    "zaman": "2026-12-05 23:07",
+    "yon": "GRID",
+    "giris": 37.714964,
+    "cikis": 37.903539,
+    "pnl": 0.0979,
+    "not": "kademe 20"
+   },
+   {
+    "zaman": "2026-12-06 00:23",
+    "yon": "GRID",
+    "giris": 37.714964,
+    "cikis": 37.903539,
+    "pnl": 0.0982,
+    "not": "kademe 20"
+   },
+   {
+    "zaman": "2026-12-06 01:04",
+    "yon": "GRID",
+    "giris": 37.903539,
+    "cikis": 38.093057,
+    "pnl": 0.0978,
+    "not": "kademe 21"
+   },
+   {
+    "zaman": "2026-12-06 02:10",
+    "yon": "GRID",
+    "giris": 37.527327,
+    "cikis": 37.714964,
+    "pnl": 0.0966,
+    "not": "kademe 19"
+   },
+   {
+    "zaman": "2026-12-06 02:42",
+    "yon": "GRID",
+    "giris": 37.340624,
+    "cikis": 37.527327,
+    "pnl": 0.0969,
+    "not": "kademe 18"
+   },
+   {
+    "zaman": "2026-12-06 02:47",
+    "yon": "GRID",
+    "giris": 37.527327,
+    "cikis": 37.714964,
+    "pnl": 0.0969,
+    "not": "kademe 19"
+   },
+   {
+    "zaman": "2026-12-06 04:07",
+    "yon": "GRID",
+    "giris": 37.714964,
+    "cikis": 37.903539,
+    "pnl": 0.0985,
+    "not": "kademe 20"
+   },
+   {
+    "zaman": "2026-12-06 04:11",
+    "yon": "GRID",
+    "giris": 37.903539,
+    "cikis": 38.093057,
+    "pnl": 0.0981,
+    "not": "kademe 21"
+   },
+   {
+    "zaman": "2026-12-06 05:01",
+    "yon": "GRID",
+    "giris": 37.527327,
+    "cikis": 37.714964,
+    "pnl": 0.0971,
+    "not": "kademe 19"
+   },
+   {
+    "zaman": "2026-12-06 05:03",
+    "yon": "GRID",
+    "giris": 37.714964,
+    "cikis": 37.903539,
+    "pnl": 0.0988,
+    "not": "kademe 20"
+   },
+   {
+    "zaman": "2026-12-06 05:25",
+    "yon": "GRID",
+    "giris": 37.527327,
+    "cikis": 37.714964,
+    "pnl": 0.0974,
+    "not": "kademe 19"
+   },
+   {
+    "zaman": "2026-12-06 05:34",
+    "yon": "GRID",
+    "giris": 37.714964,
+    "cikis": 37.903539,
+    "pnl": 0.0991,
+    "not": "kademe 20"
+   },
+   {
+    "zaman": "2026-12-06 06:07",
+    "yon": "GRID",
+    "giris": 37.714964,
+    "cikis": 37.903539,
+    "pnl": 0.0994,
+    "not": "kademe 20"
+   },
+   {
+    "zaman": "2026-12-06 06:23",
+    "yon": "GRID",
+    "giris": 37.903539,
+    "cikis": 38.093057,
+    "pnl": 0.0984,
+    "not": "kademe 21"
+   },
+   {
+    "zaman": "2026-12-06 09:31",
+    "yon": "GRID",
+    "giris": 37.527327,
+    "cikis": 37.714964,
+    "pnl": 0.0977,
+    "not": "kademe 19"
+   },
+   {
+    "zaman": "2026-12-06 10:17",
+    "yon": "GRID",
+    "giris": 37.527327,
+    "cikis": 37.714964,
+    "pnl": 0.098,
+    "not": "kademe 19"
+   },
+   {
+    "zaman": "2026-12-06 13:06",
+    "yon": "GRID",
+    "giris": 37.340624,
+    "cikis": 37.527327,
+    "pnl": 0.0972,
+    "not": "kademe 18"
+   },
+   {
+    "zaman": "2026-12-06 13:17",
+    "yon": "GRID",
+    "giris": 37.15485,
+    "cikis": 37.340624,
+    "pnl": 0.0953,
+    "not": "kademe 17"
+   },
+   {
+    "zaman": "2026-12-06 13:54",
+    "yon": "GRID",
+    "giris": 37.527327,
+    "cikis": 37.714964,
+    "pnl": 0.0983,
+    "not": "kademe 19"
+   },
+   {
+    "zaman": "2026-12-06 15:31",
+    "yon": "GRID",
+    "giris": 37.527327,
+    "cikis": 37.714964,
+    "pnl": 0.0986,
+    "not": "kademe 19"
+   },
+   {
+    "zaman": "2026-12-06 15:31",
+    "yon": "GRID",
+    "giris": 37.714964,
+    "cikis": 37.903539,
+    "pnl": 0.0997,
+    "not": "kademe 20"
+   },
+   {
+    "zaman": "2026-12-06 15:36",
+    "yon": "GRID",
+    "giris": 37.903539,
+    "cikis": 38.093057,
+    "pnl": 0.0987,
+    "not": "kademe 21"
+   },
+   {
+    "zaman": "2026-12-06 15:52",
+    "yon": "GRID",
+    "giris": 38.093057,
+    "cikis": 38.283522,
+    "pnl": 0.0989,
+    "not": "kademe 22"
+   },
+   {
+    "zaman": "2026-12-06 16:37",
+    "yon": "GRID",
+    "giris": 37.340624,
+    "cikis": 37.527327,
+    "pnl": 0.0975,
+    "not": "kademe 18"
+   },
+   {
+    "zaman": "2026-12-06 16:51",
+    "yon": "GRID",
+    "giris": 37.340624,
+    "cikis": 37.527327,
+    "pnl": 0.0978,
+    "not": "kademe 18"
+   },
+   {
+    "zaman": "2026-12-06 17:05",
+    "yon": "GRID",
+    "giris": 37.527327,
+    "cikis": 37.714964,
+    "pnl": 0.0989,
+    "not": "kademe 19"
+   },
+   {
+    "zaman": "2026-12-06 17:10",
+    "yon": "GRID",
+    "giris": 37.714964,
+    "cikis": 37.903539,
+    "pnl": 0.1,
+    "not": "kademe 20"
+   },
+   {
+    "zaman": "2026-12-06 17:20",
+    "yon": "GRID",
+    "giris": 37.903539,
+    "cikis": 38.093057,
+    "pnl": 0.099,
+    "not": "kademe 21"
+   },
+   {
+    "zaman": "2026-12-06 17:21",
+    "yon": "GRID",
+    "giris": 38.093057,
+    "cikis": 38.283522,
+    "pnl": 0.0992,
+    "not": "kademe 22"
+   },
+   {
+    "zaman": "2026-12-06 17:21",
+    "yon": "GRID",
+    "giris": 38.283522,
+    "cikis": 38.474939,
+    "pnl": 0.0976,
+    "not": "kademe 23"
+   },
+   {
+    "zaman": "2026-12-06 17:25",
+    "yon": "GRID",
+    "giris": 38.283522,
+    "cikis": 38.474939,
+    "pnl": 0.0979,
+    "not": "kademe 23"
+   },
+   {
+    "zaman": "2026-12-06 17:26",
+    "yon": "GRID",
+    "giris": 38.474939,
+    "cikis": 38.667314,
+    "pnl": 0.0975,
+    "not": "kademe 24"
+   },
+   {
+    "zaman": "2026-12-06 17:33",
+    "yon": "GRID",
+    "giris": 38.474939,
+    "cikis": 38.667314,
+    "pnl": 0.0978,
+    "not": "kademe 24"
+   },
+   {
+    "zaman": "2026-12-06 17:36",
+    "yon": "GRID",
+    "giris": 38.667314,
+    "cikis": 38.860651,
+    "pnl": 0.098,
+    "not": "kademe 25"
+   },
+   {
+    "zaman": "2026-12-06 17:52",
+    "yon": "GRID",
+    "giris": 38.667314,
+    "cikis": 38.860651,
+    "pnl": 0.0983,
+    "not": "kademe 25"
+   },
+   {
+    "zaman": "2026-12-06 18:09",
+    "yon": "GRID",
+    "giris": 38.667314,
+    "cikis": 38.860651,
+    "pnl": 0.0986,
+    "not": "kademe 25"
+   },
+   {
+    "zaman": "2026-12-06 18:16",
+    "yon": "GRID",
+    "giris": 38.860651,
+    "cikis": 39.054954,
+    "pnl": 1.6865,
+    "not": "kademe 26"
+   },
+   {
+    "zaman": "2026-12-06 18:32",
+    "yon": "GRID",
+    "giris": 38.667314,
+    "cikis": 38.860651,
+    "pnl": 0.0989,
+    "not": "kademe 25"
+   },
+   {
+    "zaman": "2026-12-06 19:12",
+    "yon": "GRID",
+    "giris": 38.667314,
+    "cikis": 38.860651,
+    "pnl": 0.0992,
+    "not": "kademe 25"
+   },
+   {
+    "zaman": "2026-12-06 19:19",
+    "yon": "GRID",
+    "giris": 38.860651,
+    "cikis": 39.054954,
+    "pnl": 0.0985,
+    "not": "kademe 26"
+   },
+   {
+    "zaman": "2026-12-06 20:26",
+    "yon": "GRID",
+    "giris": 38.667314,
+    "cikis": 38.860651,
+    "pnl": 0.0995,
+    "not": "kademe 25"
+   },
+   {
+    "zaman": "2026-12-06 21:07",
+    "yon": "GRID",
+    "giris": 38.860651,
+    "cikis": 39.054954,
+    "pnl": 0.0988,
+    "not": "kademe 26"
+   },
+   {
+    "zaman": "2026-12-06 21:33",
+    "yon": "GRID",
+    "giris": 39.054954,
+    "cikis": 39.250229,
+    "pnl": 1.8512,
+    "not": "kademe 27"
+   },
+   {
+    "zaman": "2026-12-06 21:35",
+    "yon": "GRID",
+    "giris": 39.250229,
+    "cikis": 39.44648,
+    "pnl": 2.0167,
+    "not": "kademe 28"
+   },
+   {
+    "zaman": "2026-12-06 21:38",
+    "yon": "GRID",
+    "giris": 39.44648,
+    "cikis": 39.643712,
+    "pnl": 2.183,
+    "not": "kademe 29"
+   },
+   {
+    "zaman": "2026-12-06 21:38",
+    "yon": "GRID",
+    "giris": 39.643712,
+    "cikis": 39.841931,
+    "pnl": 2.3502,
+    "not": "kademe 30"
+   },
+   {
+    "zaman": "2026-12-06 22:10",
+    "yon": "GRID",
+    "giris": 39.643712,
+    "cikis": 39.841931,
+    "pnl": 0.1005,
+    "not": "kademe 30"
+   },
+   {
+    "zaman": "2026-12-06 22:44",
+    "yon": "GRID",
+    "giris": 39.643712,
+    "cikis": 39.841931,
+    "pnl": 0.1008,
+    "not": "kademe 30"
+   },
+   {
+    "zaman": "2026-12-06 22:48",
+    "yon": "GRID",
+    "giris": 39.841931,
+    "cikis": 40.04114,
+    "pnl": 2.5182,
+    "not": "kademe 31"
+   },
+   {
+    "zaman": "2026-12-06 23:17",
+    "yon": "RESET",
+    "giris": 34.134415,
+    "cikis": 40.04114,
+    "pnl": 0.0,
+    "not": "grid yeniden kuruldu"
+   },
+   {
+    "zaman": "2026-12-06 23:45",
+    "yon": "GRID",
+    "giris": 39.987188,
+    "cikis": 40.187124,
+    "pnl": 0.0962,
+    "not": "kademe 13"
+   },
+   {
+    "zaman": "2026-12-07 00:25",
+    "yon": "GRID",
+    "giris": 39.590295,
+    "cikis": 39.788247,
+    "pnl": 0.0962,
+    "not": "kademe 11"
+   },
+   {
+    "zaman": "2026-12-07 00:32",
+    "yon": "GRID",
+    "giris": 39.788247,
+    "cikis": 39.987188,
+    "pnl": 0.0962,
+    "not": "kademe 12"
+   },
+   {
+    "zaman": "2026-12-07 01:10",
+    "yon": "GRID",
+    "giris": 39.590295,
+    "cikis": 39.788247,
+    "pnl": 0.0965,
+    "not": "kademe 11"
+   },
+   {
+    "zaman": "2026-12-07 02:02",
+    "yon": "GRID",
+    "giris": 39.197342,
+    "cikis": 39.393329,
+    "pnl": 0.0962,
+    "not": "kademe 9"
+   },
+   {
+    "zaman": "2026-12-07 02:04",
+    "yon": "GRID",
+    "giris": 39.197342,
+    "cikis": 39.393329,
+    "pnl": 0.0965,
+    "not": "kademe 9"
+   },
+   {
+    "zaman": "2026-12-07 02:06",
+    "yon": "GRID",
+    "giris": 39.197342,
+    "cikis": 39.393329,
+    "pnl": 0.0968,
+    "not": "kademe 9"
+   },
+   {
+    "zaman": "2026-12-07 02:15",
+    "yon": "GRID",
+    "giris": 39.393329,
+    "cikis": 39.590295,
+    "pnl": 0.0962,
+    "not": "kademe 10"
+   },
+   {
+    "zaman": "2026-12-07 02:19",
+    "yon": "GRID",
+    "giris": 39.590295,
+    "cikis": 39.788247,
+    "pnl": 0.0968,
+    "not": "kademe 11"
+   },
+   {
+    "zaman": "2026-12-07 02:26",
+    "yon": "GRID",
+    "giris": 39.590295,
+    "cikis": 39.788247,
+    "pnl": 0.0971,
+    "not": "kademe 11"
+   },
+   {
+    "zaman": "2026-12-07 02:48",
+    "yon": "GRID",
+    "giris": 39.590295,
+    "cikis": 39.788247,
+    "pnl": 0.0974,
+    "not": "kademe 11"
+   },
+   {
+    "zaman": "2026-12-07 02:50",
+    "yon": "GRID",
+    "giris": 39.788247,
+    "cikis": 39.987188,
+    "pnl": 0.0965,
+    "not": "kademe 12"
+   },
+   {
+    "zaman": "2026-12-07 03:04",
+    "yon": "GRID",
+    "giris": 39.590295,
+    "cikis": 39.788247,
+    "pnl": 0.0977,
+    "not": "kademe 11"
+   },
+   {
+    "zaman": "2026-12-07 03:50",
+    "yon": "GRID",
+    "giris": 38.423097,
+    "cikis": 38.615213,
+    "pnl": 0.0962,
+    "not": "kademe 5"
+   },
+   {
+    "zaman": "2026-12-07 03:52",
+    "yon": "GRID",
+    "giris": 38.615213,
+    "cikis": 38.808289,
+    "pnl": 0.0962,
+    "not": "kademe 6"
+   },
+   {
+    "zaman": "2026-12-07 04:29",
+    "yon": "RESET",
+    "giris": 37.476762,
+    "cikis": 43.961858,
+    "pnl": -1.253,
+    "not": "grid yeniden kuruldu"
+   },
+   {
+    "zaman": "2026-12-07 04:30",
+    "yon": "GRID",
+    "giris": 37.004975,
+    "cikis": 37.19,
+    "pnl": 0.09,
+    "not": "kademe 15"
+   },
+   {
+    "zaman": "2026-12-07 04:31",
+    "yon": "GRID",
+    "giris": 37.19,
+    "cikis": 37.37595,
+    "pnl": 0.0809,
+    "not": "kademe 16"
+   },
+   {
+    "zaman": "2026-12-07 04:31",
+    "yon": "GRID",
+    "giris": 37.37595,
+    "cikis": 37.56283,
+    "pnl": 0.2318,
+    "not": "kademe 17"
+   },
+   {
+    "zaman": "2026-12-07 04:32",
+    "yon": "GRID",
+    "giris": 37.56283,
+    "cikis": 37.750644,
+    "pnl": 0.3834,
+    "not": "kademe 18"
+   },
+   {
+    "zaman": "2026-12-07 04:33",
+    "yon": "GRID",
+    "giris": 37.750644,
+    "cikis": 37.939397,
+    "pnl": 0.5358,
+    "not": "kademe 19"
+   },
+   {
+    "zaman": "2026-12-07 04:37",
+    "yon": "GRID",
+    "giris": 37.750644,
+    "cikis": 37.939397,
+    "pnl": 0.0916,
+    "not": "kademe 19"
+   },
+   {
+    "zaman": "2026-12-07 04:37",
+    "yon": "GRID",
+    "giris": 37.939397,
+    "cikis": 38.129094,
+    "pnl": 0.6889,
+    "not": "kademe 20"
+   },
+   {
+    "zaman": "2026-12-07 04:45",
+    "yon": "GRID",
+    "giris": 37.19,
+    "cikis": 37.37595,
+    "pnl": 0.0902,
+    "not": "kademe 16"
+   },
+   {
+    "zaman": "2026-12-07 04:47",
+    "yon": "GRID",
+    "giris": 37.37595,
+    "cikis": 37.56283,
+    "pnl": 0.0907,
+    "not": "kademe 17"
+   },
+   {
+    "zaman": "2026-12-07 04:48",
+    "yon": "GRID",
+    "giris": 37.56283,
+    "cikis": 37.750644,
+    "pnl": 0.0911,
+    "not": "kademe 18"
+   },
+   {
+    "zaman": "2026-12-07 04:55",
+    "yon": "GRID",
+    "giris": 37.56283,
+    "cikis": 37.750644,
+    "pnl": 0.0914,
+    "not": "kademe 18"
+   },
+   {
+    "zaman": "2026-12-07 04:56",
+    "yon": "GRID",
+    "giris": 37.750644,
+    "cikis": 37.939397,
+    "pnl": 0.0919,
+    "not": "kademe 19"
+   },
+   {
+    "zaman": "2026-12-07 05:00",
+    "yon": "GRID",
+    "giris": 37.939397,
+    "cikis": 38.129094,
+    "pnl": 0.0921,
+    "not": "kademe 20"
+   },
+   {
+    "zaman": "2026-12-07 05:02",
+    "yon": "GRID",
+    "giris": 38.129094,
+    "cikis": 38.31974,
+    "pnl": 0.8428,
+    "not": "kademe 21"
+   },
+   {
+    "zaman": "2026-12-07 05:09",
+    "yon": "GRID",
+    "giris": 37.56283,
+    "cikis": 37.750644,
+    "pnl": 0.0917,
+    "not": "kademe 18"
+   },
+   {
+    "zaman": "2026-12-07 05:10",
+    "yon": "GRID",
+    "giris": 37.750644,
+    "cikis": 37.939397,
+    "pnl": 0.0921,
+    "not": "kademe 19"
+   },
+   {
+    "zaman": "2026-12-07 05:11",
+    "yon": "GRID",
+    "giris": 37.939397,
+    "cikis": 38.129094,
+    "pnl": 0.0923,
+    "not": "kademe 20"
+   },
+   {
+    "zaman": "2026-12-07 05:13",
+    "yon": "GRID",
+    "giris": 38.129094,
+    "cikis": 38.31974,
+    "pnl": 0.0925,
+    "not": "kademe 21"
+   },
+   {
+    "zaman": "2026-12-07 05:19",
+    "yon": "GRID",
+    "giris": 37.750644,
+    "cikis": 37.939397,
+    "pnl": 0.0924,
+    "not": "kademe 19"
+   },
+   {
+    "zaman": "2026-12-07 05:47",
+    "yon": "GRID",
+    "giris": 36.820871,
+    "cikis": 37.004975,
+    "pnl": 0.09,
+    "not": "kademe 14"
+   },
+   {
+    "zaman": "2026-12-07 05:49",
+    "yon": "GRID",
+    "giris": 37.004975,
+    "cikis": 37.19,
+    "pnl": 0.0903,
+    "not": "kademe 15"
+   },
+   {
+    "zaman": "2026-12-07 05:56",
+    "yon": "GRID",
+    "giris": 37.004975,
+    "cikis": 37.19,
+    "pnl": 0.0905,
+    "not": "kademe 15"
+   },
+   {
+    "zaman": "2026-12-07 05:57",
+    "yon": "GRID",
+    "giris": 37.19,
+    "cikis": 37.37595,
+    "pnl": 0.0905,
+    "not": "kademe 16"
+   },
+   {
+    "zaman": "2026-12-07 06:00",
+    "yon": "GRID",
+    "giris": 37.37595,
+    "cikis": 37.56283,
+    "pnl": 0.091,
+    "not": "kademe 17"
+   },
+   {
+    "zaman": "2026-12-07 06:01",
+    "yon": "GRID",
+    "giris": 37.56283,
+    "cikis": 37.750644,
+    "pnl": 0.092,
+    "not": "kademe 18"
+   },
+   {
+    "zaman": "2026-12-07 06:02",
+    "yon": "GRID",
+    "giris": 37.56283,
+    "cikis": 37.750644,
+    "pnl": 0.0922,
+    "not": "kademe 18"
+   },
+   {
+    "zaman": "2026-12-07 06:15",
+    "yon": "GRID",
+    "giris": 37.004975,
+    "cikis": 37.19,
+    "pnl": 0.0908,
+    "not": "kademe 15"
+   },
+   {
+    "zaman": "2026-12-07 06:16",
+    "yon": "GRID",
+    "giris": 37.19,
+    "cikis": 37.37595,
+    "pnl": 0.0908,
+    "not": "kademe 16"
+   },
+   {
+    "zaman": "2026-12-07 06:18",
+    "yon": "GRID",
+    "giris": 37.37595,
+    "cikis": 37.56283,
+    "pnl": 0.0912,
+    "not": "kademe 17"
+   },
+   {
+    "zaman": "2026-12-07 06:25",
+    "yon": "GRID",
+    "giris": 37.004975,
+    "cikis": 37.19,
+    "pnl": 0.0911,
+    "not": "kademe 15"
+   },
+   {
+    "zaman": "2026-12-07 06:30",
+    "yon": "GRID",
+    "giris": 36.820871,
+    "cikis": 37.004975,
+    "pnl": 0.0903,
+    "not": "kademe 14"
+   },
+   {
+    "zaman": "2026-12-07 06:57",
+    "yon": "GRID",
+    "giris": 36.637682,
+    "cikis": 36.820871,
+    "pnl": 0.09,
+    "not": "kademe 13"
+   },
+   {
+    "zaman": "2026-12-07 07:33",
+    "yon": "GRID",
+    "giris": 36.093567,
+    "cikis": 36.274035,
+    "pnl": 0.09,
+    "not": "kademe 10"
+   },
+   {
+    "zaman": "2026-12-07 07:36",
+    "yon": "GRID",
+    "giris": 36.093567,
+    "cikis": 36.274035,
+    "pnl": 0.0903,
+    "not": "kademe 10"
+   },
+   {
+    "zaman": "2026-12-07 07:45",
+    "yon": "GRID",
+    "giris": 36.093567,
+    "cikis": 36.274035,
+    "pnl": 0.0905,
+    "not": "kademe 10"
+   },
+   {
+    "zaman": "2026-12-07 07:50",
+    "yon": "GRID",
+    "giris": 36.274035,
+    "cikis": 36.455405,
+    "pnl": 0.09,
+    "not": "kademe 11"
+   },
+   {
+    "zaman": "2026-12-07 07:57",
+    "yon": "GRID",
+    "giris": 36.455405,
+    "cikis": 36.637682,
+    "pnl": 0.09,
+    "not": "kademe 12"
+   },
+   {
+    "zaman": "2026-12-07 08:11",
+    "yon": "GRID",
+    "giris": 36.274035,
+    "cikis": 36.455405,
+    "pnl": 0.0903,
+    "not": "kademe 11"
+   },
+   {
+    "zaman": "2026-12-07 08:19",
+    "yon": "GRID",
+    "giris": 36.093567,
+    "cikis": 36.274035,
+    "pnl": 0.0908,
+    "not": "kademe 10"
+   },
+   {
+    "zaman": "2026-12-07 08:47",
+    "yon": "GRID",
+    "giris": 35.38063,
+    "cikis": 35.557533,
+    "pnl": 0.09,
+    "not": "kademe 6"
+   },
+   {
+    "zaman": "2026-12-07 09:04",
+    "yon": "GRID",
+    "giris": 35.02946,
+    "cikis": 35.204607,
+    "pnl": 0.09,
+    "not": "kademe 4"
+   },
+   {
+    "zaman": "2026-12-07 09:06",
+    "yon": "GRID",
+    "giris": 35.204607,
+    "cikis": 35.38063,
+    "pnl": 0.09,
+    "not": "kademe 5"
+   },
+   {
+    "zaman": "2026-12-07 09:10",
+    "yon": "GRID",
+    "giris": 35.38063,
+    "cikis": 35.557533,
+    "pnl": 0.0903,
+    "not": "kademe 6"
+   },
+   {
+    "zaman": "2026-12-07 09:12",
+    "yon": "GRID",
+    "giris": 35.557533,
+    "cikis": 35.735321,
+    "pnl": 0.09,
+    "not": "kademe 7"
+   },
+   {
+    "zaman": "2026-12-07 09:14",
+    "yon": "GRID",
+    "giris": 35.557533,
+    "cikis": 35.735321,
+    "pnl": 0.0903,
+    "not": "kademe 7"
+   },
+   {
+    "zaman": "2026-12-07 09:30",
+    "yon": "GRID",
+    "giris": 35.204607,
+    "cikis": 35.38063,
+    "pnl": 0.0903,
+    "not": "kademe 5"
+   },
+   {
+    "zaman": "2026-12-07 09:34",
+    "yon": "GRID",
+    "giris": 35.204607,
+    "cikis": 35.38063,
+    "pnl": 0.0905,
+    "not": "kademe 5"
+   },
+   {
+    "zaman": "2026-12-07 09:37",
+    "yon": "GRID",
+    "giris": 35.38063,
+    "cikis": 35.557533,
+    "pnl": 0.0905,
+    "not": "kademe 6"
+   },
+   {
+    "zaman": "2026-12-07 09:49",
+    "yon": "GRID",
+    "giris": 35.557533,
+    "cikis": 35.735321,
+    "pnl": 0.0905,
+    "not": "kademe 7"
+   },
+   {
+    "zaman": "2026-12-07 09:50",
+    "yon": "GRID",
+    "giris": 35.735321,
+    "cikis": 35.913997,
+    "pnl": 0.09,
+    "not": "kademe 8"
+   },
+   {
+    "zaman": "2026-12-07 09:59",
+    "yon": "GRID",
+    "giris": 35.557533,
+    "cikis": 35.735321,
+    "pnl": 0.0908,
+    "not": "kademe 7"
+   },
+   {
+    "zaman": "2026-12-07 10:00",
+    "yon": "GRID",
+    "giris": 35.735321,
+    "cikis": 35.913997,
+    "pnl": 0.0903,
+    "not": "kademe 8"
+   },
+   {
+    "zaman": "2026-12-07 10:01",
+    "yon": "GRID",
+    "giris": 35.913997,
+    "cikis": 36.093567,
+    "pnl": 0.09,
+    "not": "kademe 9"
+   },
+   {
+    "zaman": "2026-12-07 10:08",
+    "yon": "GRID",
+    "giris": 35.913997,
+    "cikis": 36.093567,
+    "pnl": 0.0903,
+    "not": "kademe 9"
+   },
+   {
+    "zaman": "2026-12-07 10:25",
+    "yon": "GRID",
+    "giris": 35.913997,
+    "cikis": 36.093567,
+    "pnl": 0.0905,
+    "not": "kademe 9"
+   },
+   {
+    "zaman": "2026-12-07 10:27",
+    "yon": "GRID",
+    "giris": 36.093567,
+    "cikis": 36.274035,
+    "pnl": 0.0911,
+    "not": "kademe 10"
+   },
+   {
+    "zaman": "2026-12-07 10:44",
+    "yon": "GRID",
+    "giris": 36.093567,
+    "cikis": 36.274035,
+    "pnl": 0.0914,
+    "not": "kademe 10"
+   },
+   {
+    "zaman": "2026-12-07 11:00",
+    "yon": "GRID",
+    "giris": 35.913997,
+    "cikis": 36.093567,
+    "pnl": 0.0908,
+    "not": "kademe 9"
+   },
+   {
+    "zaman": "2026-12-07 11:00",
+    "yon": "GRID",
+    "giris": 36.093567,
+    "cikis": 36.274035,
+    "pnl": 0.0916,
+    "not": "kademe 10"
+   },
+   {
+    "zaman": "2026-12-07 11:08",
+    "yon": "GRID",
+    "giris": 36.093567,
+    "cikis": 36.274035,
+    "pnl": 0.0919,
+    "not": "kademe 10"
+   },
+   {
+    "zaman": "2026-12-07 11:36",
+    "yon": "GRID",
+    "giris": 36.093567,
+    "cikis": 36.274035,
+    "pnl": 0.0922,
+    "not": "kademe 10"
+   },
+   {
+    "zaman": "2026-12-07 11:45",
+    "yon": "GRID",
+    "giris": 35.735321,
+    "cikis": 35.913997,
+    "pnl": 0.0905,
+    "not": "kademe 8"
+   },
+   {
+    "zaman": "2026-12-07 11:51",
+    "yon": "GRID",
+    "giris": 35.913997,
+    "cikis": 36.093567,
+    "pnl": 0.0911,
+    "not": "kademe 9"
+   },
+   {
+    "zaman": "2026-12-07 11:54",
+    "yon": "GRID",
+    "giris": 36.093567,
+    "cikis": 36.274035,
+    "pnl": 0.0924,
+    "not": "kademe 10"
+   },
+   {
+    "zaman": "2026-12-07 11:56",
+    "yon": "GRID",
+    "giris": 36.274035,
+    "cikis": 36.455405,
+    "pnl": 0.0905,
+    "not": "kademe 11"
+   },
+   {
+    "zaman": "2026-12-07 11:56",
+    "yon": "GRID",
+    "giris": 36.455405,
+    "cikis": 36.637682,
+    "pnl": 0.0903,
+    "not": "kademe 12"
+   },
+   {
+    "zaman": "2026-12-07 12:01",
+    "yon": "GRID",
+    "giris": 35.735321,
+    "cikis": 35.913997,
+    "pnl": 0.0908,
+    "not": "kademe 8"
+   },
+   {
+    "zaman": "2026-12-07 12:01",
+    "yon": "GRID",
+    "giris": 35.913997,
+    "cikis": 36.093567,
+    "pnl": 0.0914,
+    "not": "kademe 9"
+   },
+   {
+    "zaman": "2026-12-07 12:02",
+    "yon": "GRID",
+    "giris": 36.093567,
+    "cikis": 36.274035,
+    "pnl": 0.0927,
+    "not": "kademe 10"
+   },
+   {
+    "zaman": "2026-12-07 12:03",
+    "yon": "GRID",
+    "giris": 36.274035,
+    "cikis": 36.455405,
+    "pnl": 0.0908,
+    "not": "kademe 11"
+   },
+   {
+    "zaman": "2026-12-07 12:06",
+    "yon": "GRID",
+    "giris": 35.913997,
+    "cikis": 36.093567,
+    "pnl": 0.0916,
+    "not": "kademe 9"
+   },
+   {
+    "zaman": "2026-12-07 12:09",
+    "yon": "GRID",
+    "giris": 36.093567,
+    "cikis": 36.274035,
+    "pnl": 0.093,
+    "not": "kademe 10"
+   },
+   {
+    "zaman": "2026-12-07 12:16",
+    "yon": "GRID",
+    "giris": 36.274035,
+    "cikis": 36.455405,
+    "pnl": 0.0911,
+    "not": "kademe 11"
+   },
+   {
+    "zaman": "2026-12-07 12:19",
+    "yon": "GRID",
+    "giris": 36.455405,
+    "cikis": 36.637682,
+    "pnl": 0.0905,
+    "not": "kademe 12"
+   },
+   {
+    "zaman": "2026-12-07 12:24",
+    "yon": "GRID",
+    "giris": 36.820871,
+    "cikis": 37.004975,
+    "pnl": 0.0905,
+    "not": "kademe 14"
+   },
+   {
+    "zaman": "2026-12-07 12:30",
+    "yon": "GRID",
+    "giris": 36.637682,
+    "cikis": 36.820871,
+    "pnl": 0.0903,
+    "not": "kademe 13"
+   },
+   {
+    "zaman": "2026-12-07 13:13",
+    "yon": "GRID",
+    "giris": 35.735321,
+    "cikis": 35.913997,
+    "pnl": 0.0911,
+    "not": "kademe 8"
+   },
+   {
+    "zaman": "2026-12-07 13:16",
+    "yon": "GRID",
+    "giris": 35.913997,
+    "cikis": 36.093567,
+    "pnl": 0.0919,
+    "not": "kademe 9"
+   },
+   {
+    "zaman": "2026-12-07 13:40",
+    "yon": "GRID",
+    "giris": 35.38063,
+    "cikis": 35.557533,
+    "pnl": 0.0908,
+    "not": "kademe 6"
+   },
+   {
+    "zaman": "2026-12-07 13:48",
+    "yon": "GRID",
+    "giris": 35.557533,
+    "cikis": 35.735321,
+    "pnl": 0.0911,
+    "not": "kademe 7"
+   },
+   {
+    "zaman": "2026-12-07 14:01",
+    "yon": "GRID",
+    "giris": 35.38063,
+    "cikis": 35.557533,
+    "pnl": 0.0911,
+    "not": "kademe 6"
+   },
+   {
+    "zaman": "2026-12-07 14:04",
+    "yon": "GRID",
+    "giris": 35.557533,
+    "cikis": 35.735321,
+    "pnl": 0.0914,
+    "not": "kademe 7"
+   },
+   {
+    "zaman": "2026-12-07 14:23",
+    "yon": "GRID",
+    "giris": 35.557533,
+    "cikis": 35.735321,
+    "pnl": 0.0916,
+    "not": "kademe 7"
+   },
+   {
+    "zaman": "2026-12-07 14:31",
+    "yon": "GRID",
+    "giris": 35.557533,
+    "cikis": 35.735321,
+    "pnl": 0.0919,
+    "not": "kademe 7"
+   },
+   {
+    "zaman": "2026-12-07 14:38",
+    "yon": "GRID",
+    "giris": 35.735321,
+    "cikis": 35.913997,
+    "pnl": 0.0914,
+    "not": "kademe 8"
+   },
+   {
+    "zaman": "2026-12-07 14:38",
+    "yon": "GRID",
+    "giris": 35.913997,
+    "cikis": 36.093567,
+    "pnl": 0.0922,
+    "not": "kademe 9"
+   },
+   {
+    "zaman": "2026-12-07 14:44",
+    "yon": "GRID",
+    "giris": 36.093567,
+    "cikis": 36.274035,
+    "pnl": 0.0933,
+    "not": "kademe 10"
+   },
+   {
+    "zaman": "2026-12-07 14:47",
+    "yon": "GRID",
+    "giris": 35.557533,
+    "cikis": 35.735321,
+    "pnl": 0.0922,
+    "not": "kademe 7"
+   },
+   {
+    "zaman": "2026-12-07 14:47",
+    "yon": "GRID",
+    "giris": 35.735321,
+    "cikis": 35.913997,
+    "pnl": 0.0916,
+    "not": "kademe 8"
+   },
+   {
+    "zaman": "2026-12-07 14:48",
+    "yon": "GRID",
+    "giris": 35.913997,
+    "cikis": 36.093567,
+    "pnl": 0.0924,
+    "not": "kademe 9"
+   },
+   {
+    "zaman": "2026-12-07 14:48",
+    "yon": "GRID",
+    "giris": 36.093567,
+    "cikis": 36.274035,
+    "pnl": 0.0936,
+    "not": "kademe 10"
+   },
+   {
+    "zaman": "2026-12-07 14:49",
+    "yon": "GRID",
+    "giris": 36.274035,
+    "cikis": 36.455405,
+    "pnl": 0.0914,
+    "not": "kademe 11"
+   },
+   {
+    "zaman": "2026-12-07 14:57",
+    "yon": "GRID",
+    "giris": 36.093567,
+    "cikis": 36.274035,
+    "pnl": 0.0938,
+    "not": "kademe 10"
+   },
+   {
+    "zaman": "2026-12-07 15:15",
+    "yon": "GRID",
+    "giris": 35.204607,
+    "cikis": 35.38063,
+    "pnl": 0.0908,
+    "not": "kademe 5"
+   },
+   {
+    "zaman": "2026-12-07 15:21",
+    "yon": "GRID",
+    "giris": 35.02946,
+    "cikis": 35.204607,
+    "pnl": 0.0903,
+    "not": "kademe 4"
+   },
+   {
+    "zaman": "2026-12-07 15:31",
+    "yon": "GRID",
+    "giris": 34.681775,
+    "cikis": 34.855184,
+    "pnl": 0.09,
+    "not": "kademe 2"
+   },
+   {
+    "zaman": "2026-12-07 15:33",
+    "yon": "GRID",
+    "giris": 34.681775,
+    "cikis": 34.855184,
+    "pnl": 0.0903,
+    "not": "kademe 2"
+   },
+   {
+    "zaman": "2026-12-07 15:56",
+    "yon": "GRID",
+    "giris": 34.337541,
+    "cikis": 34.509229,
+    "pnl": 0.09,
+    "not": "kademe 0"
+   },
+   {
+    "zaman": "2026-12-07 16:51",
+    "yon": "RESET",
+    "giris": 34.337541,
+    "cikis": 40.279416,
+    "pnl": -1.1716,
+    "not": "grid yeniden kuruldu"
+   },
+   {
+    "zaman": "2026-12-07 17:00",
+    "yon": "GRID",
+    "giris": 33.631841,
+    "cikis": 33.8,
+    "pnl": 0.0841,
+    "not": "kademe 15"
+   },
+   {
+    "zaman": "2026-12-07 17:01",
+    "yon": "GRID",
+    "giris": 33.8,
+    "cikis": 33.969,
+    "pnl": 0.0757,
+    "not": "kademe 16"
+   },
+   {
+    "zaman": "2026-12-07 17:07",
+    "yon": "GRID",
+    "giris": 33.969,
+    "cikis": 34.138845,
+    "pnl": 0.2167,
+    "not": "kademe 17"
+   },
+   {
+    "zaman": "2026-12-07 17:22",
+    "yon": "GRID",
+    "giris": 33.969,
+    "cikis": 34.138845,
+    "pnl": 0.0848,
+    "not": "kademe 17"
+   },
+   {
+    "zaman": "2026-12-07 17:28",
+    "yon": "GRID",
+    "giris": 33.631841,
+    "cikis": 33.8,
+    "pnl": 0.0844,
+    "not": "kademe 15"
+   },
+   {
+    "zaman": "2026-12-07 17:32",
+    "yon": "GRID",
+    "giris": 32.316338,
+    "cikis": 32.47792,
+    "pnl": 0.0841,
+    "not": "kademe 7"
+   },
+   {
+    "zaman": "2026-12-07 17:32",
+    "yon": "GRID",
+    "giris": 32.47792,
+    "cikis": 32.640309,
+    "pnl": 0.0841,
+    "not": "kademe 8"
+   },
+   {
+    "zaman": "2026-12-07 17:34",
+    "yon": "GRID",
+    "giris": 31.995582,
+    "cikis": 32.15556,
+    "pnl": 0.0841,
+    "not": "kademe 5"
+   },
+   {
+    "zaman": "2026-12-07 17:34",
+    "yon": "GRID",
+    "giris": 32.15556,
+    "cikis": 32.316338,
+    "pnl": 0.0841,
+    "not": "kademe 6"
+   },
+   {
+    "zaman": "2026-12-07 17:35",
+    "yon": "GRID",
+    "giris": 32.316338,
+    "cikis": 32.47792,
+    "pnl": 0.0844,
+    "not": "kademe 7"
+   },
+   {
+    "zaman": "2026-12-07 17:35",
+    "yon": "GRID",
+    "giris": 32.47792,
+    "cikis": 32.640309,
+    "pnl": 0.0844,
+    "not": "kademe 8"
+   },
+   {
+    "zaman": "2026-12-07 17:35",
+    "yon": "GRID",
+    "giris": 32.640309,
+    "cikis": 32.803511,
+    "pnl": 0.0841,
+    "not": "kademe 9"
+   },
+   {
+    "zaman": "2026-12-07 17:38",
+    "yon": "GRID",
+    "giris": 31.8364,
+    "cikis": 31.995582,
+    "pnl": 0.0841,
+    "not": "kademe 4"
+   },
+   {
+    "zaman": "2026-12-07 17:39",
+    "yon": "GRID",
+    "giris": 31.67801,
+    "cikis": 31.8364,
+    "pnl": 0.0841,
+    "not": "kademe 3"
+   },
+   {
+    "zaman": "2026-12-07 17:39",
+    "yon": "GRID",
+    "giris": 31.8364,
+    "cikis": 31.995582,
+    "pnl": 0.0844,
+    "not": "kademe 4"
+   },
+   {
+    "zaman": "2026-12-07 17:39",
+    "yon": "GRID",
+    "giris": 31.995582,
+    "cikis": 32.15556,
+    "pnl": 0.0844,
+    "not": "kademe 5"
+   },
+   {
+    "zaman": "2026-12-07 17:40",
+    "yon": "GRID",
+    "giris": 31.995582,
+    "cikis": 32.15556,
+    "pnl": 0.0846,
+    "not": "kademe 5"
+   },
+   {
+    "zaman": "2026-12-07 17:40",
+    "yon": "GRID",
+    "giris": 32.15556,
+    "cikis": 32.316338,
+    "pnl": 0.0844,
+    "not": "kademe 6"
+   },
+   {
+    "zaman": "2026-12-07 17:41",
+    "yon": "GRID",
+    "giris": 32.316338,
+    "cikis": 32.47792,
+    "pnl": 0.0846,
+    "not": "kademe 7"
+   },
+   {
+    "zaman": "2026-12-07 17:41",
+    "yon": "GRID",
+    "giris": 32.47792,
+    "cikis": 32.640309,
+    "pnl": 0.0846,
+    "not": "kademe 8"
+   },
+   {
+    "zaman": "2026-12-07 17:42",
+    "yon": "GRID",
+    "giris": 32.640309,
+    "cikis": 32.803511,
+    "pnl": 0.0844,
+    "not": "kademe 9"
+   },
+   {
+    "zaman": "2026-12-07 17:44",
+    "yon": "GRID",
+    "giris": 32.640309,
+    "cikis": 32.803511,
+    "pnl": 0.0846,
+    "not": "kademe 9"
+   },
+   {
+    "zaman": "2026-12-07 17:45",
+    "yon": "GRID",
+    "giris": 32.803511,
+    "cikis": 32.967529,
+    "pnl": 0.0841,
+    "not": "kademe 10"
+   },
+   {
+    "zaman": "2026-12-07 17:45",
+    "yon": "GRID",
+    "giris": 32.967529,
+    "cikis": 33.132366,
+    "pnl": 0.0841,
+    "not": "kademe 11"
+   },
+   {
+    "zaman": "2026-12-07 17:45",
+    "yon": "GRID",
+    "giris": 33.132366,
+    "cikis": 33.298028,
+    "pnl": 0.0841,
+    "not": "kademe 12"
+   },
+   {
+    "zaman": "2026-12-07 17:46",
+    "yon": "GRID",
+    "giris": 33.298028,
+    "cikis": 33.464518,
+    "pnl": 0.0841,
+    "not": "kademe 13"
+   },
+   {
+    "zaman": "2026-12-07 17:48",
+    "yon": "GRID",
+    "giris": 32.803511,
+    "cikis": 32.967529,
+    "pnl": 0.0844,
+    "not": "kademe 10"
+   },
+   {
+    "zaman": "2026-12-07 17:50",
+    "yon": "GRID",
+    "giris": 32.803511,
+    "cikis": 32.967529,
+    "pnl": 0.0846,
+    "not": "kademe 10"
+   },
+   {
+    "zaman": "2026-12-07 17:51",
+    "yon": "GRID",
+    "giris": 32.803511,
+    "cikis": 32.967529,
+    "pnl": 0.0849,
+    "not": "kademe 10"
+   },
+   {
+    "zaman": "2026-12-07 17:53",
+    "yon": "GRID",
+    "giris": 32.316338,
+    "cikis": 32.47792,
+    "pnl": 0.0849,
+    "not": "kademe 7"
+   },
+   {
+    "zaman": "2026-12-07 17:53",
+    "yon": "GRID",
+    "giris": 32.47792,
+    "cikis": 32.640309,
+    "pnl": 0.0849,
+    "not": "kademe 8"
+   },
+   {
+    "zaman": "2026-12-07 17:54",
+    "yon": "GRID",
+    "giris": 32.316338,
+    "cikis": 32.47792,
+    "pnl": 0.0852,
+    "not": "kademe 7"
+   },
+   {
+    "zaman": "2026-12-07 17:55",
+    "yon": "GRID",
+    "giris": 32.47792,
+    "cikis": 32.640309,
+    "pnl": 0.0852,
+    "not": "kademe 8"
+   },
+   {
+    "zaman": "2026-12-07 17:57",
+    "yon": "GRID",
+    "giris": 32.15556,
+    "cikis": 32.316338,
+    "pnl": 0.0846,
+    "not": "kademe 6"
+   },
+   {
+    "zaman": "2026-12-07 17:57",
+    "yon": "GRID",
+    "giris": 32.316338,
+    "cikis": 32.47792,
+    "pnl": 0.0854,
+    "not": "kademe 7"
+   },
+   {
+    "zaman": "2026-12-07 17:58",
+    "yon": "GRID",
+    "giris": 32.47792,
+    "cikis": 32.640309,
+    "pnl": 0.0854,
+    "not": "kademe 8"
+   },
+   {
+    "zaman": "2026-12-07 17:58",
+    "yon": "GRID",
+    "giris": 32.640309,
+    "cikis": 32.803511,
+    "pnl": 0.0849,
+    "not": "kademe 9"
+   },
+   {
+    "zaman": "2026-12-07 17:58",
+    "yon": "GRID",
+    "giris": 32.803511,
+    "cikis": 32.967529,
+    "pnl": 0.0852,
+    "not": "kademe 10"
+   },
+   {
+    "zaman": "2026-12-07 18:00",
+    "yon": "GRID",
+    "giris": 32.15556,
+    "cikis": 32.316338,
+    "pnl": 0.0849,
+    "not": "kademe 6"
+   },
+   {
+    "zaman": "2026-12-07 18:00",
+    "yon": "GRID",
+    "giris": 32.316338,
+    "cikis": 32.47792,
+    "pnl": 0.0857,
+    "not": "kademe 7"
+   },
+   {
+    "zaman": "2026-12-07 18:01",
+    "yon": "GRID",
+    "giris": 32.47792,
+    "cikis": 32.640309,
+    "pnl": 0.0857,
+    "not": "kademe 8"
+   },
+   {
+    "zaman": "2026-12-07 18:01",
+    "yon": "GRID",
+    "giris": 32.640309,
+    "cikis": 32.803511,
+    "pnl": 0.0852,
+    "not": "kademe 9"
+   },
+   {
+    "zaman": "2026-12-07 18:03",
+    "yon": "GRID",
+    "giris": 32.803511,
+    "cikis": 32.967529,
+    "pnl": 0.0854,
+    "not": "kademe 10"
+   },
+   {
+    "zaman": "2026-12-07 18:05",
+    "yon": "GRID",
+    "giris": 32.803511,
+    "cikis": 32.967529,
+    "pnl": 0.0857,
+    "not": "kademe 10"
+   },
+   {
+    "zaman": "2026-12-07 18:06",
+    "yon": "GRID",
+    "giris": 32.967529,
+    "cikis": 33.132366,
+    "pnl": 0.0844,
+    "not": "kademe 11"
+   },
+   {
+    "zaman": "2026-12-07 18:06",
+    "yon": "GRID",
+    "giris": 33.132366,
+    "cikis": 33.298028,
+    "pnl": 0.0844,
+    "not": "kademe 12"
+   },
+   {
+    "zaman": "2026-12-07 18:10",
+    "yon": "GRID",
+    "giris": 32.803511,
+    "cikis": 32.967529,
+    "pnl": 0.0859,
+    "not": "kademe 10"
+   },
+   {
+    "zaman": "2026-12-07 18:10",
+    "yon": "GRID",
+    "giris": 32.967529,
+    "cikis": 33.132366,
+    "pnl": 0.0846,
+    "not": "kademe 11"
+   },
+   {
+    "zaman": "2026-12-07 18:11",
+    "yon": "GRID",
+    "giris": 33.132366,
+    "cikis": 33.298028,
+    "pnl": 0.0846,
+    "not": "kademe 12"
+   },
+   {
+    "zaman": "2026-12-07 18:11",
+    "yon": "GRID",
+    "giris": 33.298028,
+    "cikis": 33.464518,
+    "pnl": 0.0844,
+    "not": "kademe 13"
+   },
+   {
+    "zaman": "2026-12-07 18:11",
+    "yon": "GRID",
+    "giris": 33.464518,
+    "cikis": 33.631841,
+    "pnl": 0.0841,
+    "not": "kademe 14"
+   },
+   {
+    "zaman": "2026-12-07 18:11",
+    "yon": "GRID",
+    "giris": 33.631841,
+    "cikis": 33.8,
+    "pnl": 0.0846,
+    "not": "kademe 15"
+   },
+   {
+    "zaman": "2026-12-07 18:15",
+    "yon": "GRID",
+    "giris": 33.132366,
+    "cikis": 33.298028,
+    "pnl": 0.0849,
+    "not": "kademe 12"
+   },
+   {
+    "zaman": "2026-12-07 18:17",
+    "yon": "GRID",
+    "giris": 33.298028,
+    "cikis": 33.464518,
+    "pnl": 0.0846,
+    "not": "kademe 13"
+   },
+   {
+    "zaman": "2026-12-07 18:18",
+    "yon": "GRID",
+    "giris": 33.132366,
+    "cikis": 33.298028,
+    "pnl": 0.0852,
+    "not": "kademe 12"
+   },
+   {
+    "zaman": "2026-12-07 18:18",
+    "yon": "GRID",
+    "giris": 33.298028,
+    "cikis": 33.464518,
+    "pnl": 0.0849,
+    "not": "kademe 13"
+   },
+   {
+    "zaman": "2026-12-07 18:21",
+    "yon": "GRID",
+    "giris": 33.298028,
+    "cikis": 33.464518,
+    "pnl": 0.0852,
+    "not": "kademe 13"
+   },
+   {
+    "zaman": "2026-12-07 18:21",
+    "yon": "GRID",
+    "giris": 33.464518,
+    "cikis": 33.631841,
+    "pnl": 0.0844,
+    "not": "kademe 14"
+   },
+   {
+    "zaman": "2026-12-07 18:21",
+    "yon": "GRID",
+    "giris": 33.631841,
+    "cikis": 33.8,
+    "pnl": 0.0849,
+    "not": "kademe 15"
+   },
+   {
+    "zaman": "2026-12-07 18:23",
+    "yon": "GRID",
+    "giris": 33.631841,
+    "cikis": 33.8,
+    "pnl": 0.0852,
+    "not": "kademe 15"
+   },
+   {
+    "zaman": "2026-12-07 18:25",
+    "yon": "GRID",
+    "giris": 33.8,
+    "cikis": 33.969,
+    "pnl": 0.0844,
+    "not": "kademe 16"
+   },
+   {
+    "zaman": "2026-12-07 18:26",
+    "yon": "GRID",
+    "giris": 33.969,
+    "cikis": 34.138845,
+    "pnl": 0.085,
+    "not": "kademe 17"
+   },
+   {
+    "zaman": "2026-12-07 18:31",
+    "yon": "GRID",
+    "giris": 33.298028,
+    "cikis": 33.464518,
+    "pnl": 0.0854,
+    "not": "kademe 13"
+   },
+   {
+    "zaman": "2026-12-07 18:33",
+    "yon": "GRID",
+    "giris": 33.464518,
+    "cikis": 33.631841,
+    "pnl": 0.0846,
+    "not": "kademe 14"
+   },
+   {
+    "zaman": "2026-12-07 18:35",
+    "yon": "GRID",
+    "giris": 33.464518,
+    "cikis": 33.631841,
+    "pnl": 0.0849,
+    "not": "kademe 14"
+   },
+   {
+    "zaman": "2026-12-07 18:35",
+    "yon": "GRID",
+    "giris": 33.631841,
+    "cikis": 33.8,
+    "pnl": 0.0854,
+    "not": "kademe 15"
+   },
+   {
+    "zaman": "2026-12-07 18:37",
+    "yon": "GRID",
+    "giris": 33.8,
+    "cikis": 33.969,
+    "pnl": 0.0846,
+    "not": "kademe 16"
+   },
+   {
+    "zaman": "2026-12-07 18:38",
+    "yon": "GRID",
+    "giris": 33.8,
+    "cikis": 33.969,
+    "pnl": 0.0849,
+    "not": "kademe 16"
+   },
+   {
+    "zaman": "2026-12-07 18:41",
+    "yon": "GRID",
+    "giris": 33.631841,
+    "cikis": 33.8,
+    "pnl": 0.0857,
+    "not": "kademe 15"
+   },
+   {
+    "zaman": "2026-12-07 18:45",
+    "yon": "GRID",
+    "giris": 33.298028,
+    "cikis": 33.464518,
+    "pnl": 0.0857,
+    "not": "kademe 13"
+   },
+   {
+    "zaman": "2026-12-07 18:53",
+    "yon": "GRID",
+    "giris": 32.967529,
+    "cikis": 33.132366,
+    "pnl": 0.0849,
+    "not": "kademe 11"
+   },
+   {
+    "zaman": "2026-12-07 18:54",
+    "yon": "GRID",
+    "giris": 33.132366,
+    "cikis": 33.298028,
+    "pnl": 0.0854,
+    "not": "kademe 12"
+   },
+   {
+    "zaman": "2026-12-07 18:55",
+    "yon": "GRID",
+    "giris": 33.298028,
+    "cikis": 33.464518,
+    "pnl": 0.0859,
+    "not": "kademe 13"
+   },
+   {
+    "zaman": "2026-12-07 18:56",
+    "yon": "GRID",
+    "giris": 33.298028,
+    "cikis": 33.464518,
+    "pnl": 0.0862,
+    "not": "kademe 13"
+   },
+   {
+    "zaman": "2026-12-07 18:57",
+    "yon": "GRID",
+    "giris": 33.464518,
+    "cikis": 33.631841,
+    "pnl": 0.0852,
+    "not": "kademe 14"
+   },
+   {
+    "zaman": "2026-12-07 19:00",
+    "yon": "GRID",
+    "giris": 32.967529,
+    "cikis": 33.132366,
+    "pnl": 0.0852,
+    "not": "kademe 11"
+   },
+   {
+    "zaman": "2026-12-07 19:09",
+    "yon": "GRID",
+    "giris": 32.803511,
+    "cikis": 32.967529,
+    "pnl": 0.0862,
+    "not": "kademe 10"
+   },
+   {
+    "zaman": "2026-12-07 19:09",
+    "yon": "GRID",
+    "giris": 32.967529,
+    "cikis": 33.132366,
+    "pnl": 0.0854,
+    "not": "kademe 11"
+   },
+   {
+    "zaman": "2026-12-07 19:12",
+    "yon": "GRID",
+    "giris": 32.803511,
+    "cikis": 32.967529,
+    "pnl": 0.0864,
+    "not": "kademe 10"
+   },
+   {
+    "zaman": "2026-12-07 19:24",
+    "yon": "GRID",
+    "giris": 32.640309,
+    "cikis": 32.803511,
+    "pnl": 0.0854,
+    "not": "kademe 9"
+   },
+   {
+    "zaman": "2026-12-07 19:31",
+    "yon": "GRID",
+    "giris": 32.47792,
+    "cikis": 32.640309,
+    "pnl": 0.0859,
+    "not": "kademe 8"
+   },
+   {
+    "zaman": "2026-12-07 19:32",
+    "yon": "GRID",
+    "giris": 32.640309,
+    "cikis": 32.803511,
+    "pnl": 0.0857,
+    "not": "kademe 9"
+   },
+   {
+    "zaman": "2026-12-07 19:42",
+    "yon": "GRID",
+    "giris": 32.640309,
+    "cikis": 32.803511,
+    "pnl": 0.0859,
+    "not": "kademe 9"
+   },
+   {
+    "zaman": "2026-12-07 19:42",
+    "yon": "GRID",
+    "giris": 32.803511,
+    "cikis": 32.967529,
+    "pnl": 0.0867,
+    "not": "kademe 10"
+   },
+   {
+    "zaman": "2026-12-07 19:48",
+    "yon": "GRID",
+    "giris": 32.803511,
+    "cikis": 32.967529,
+    "pnl": 0.087,
+    "not": "kademe 10"
+   },
+   {
+    "zaman": "2026-12-07 19:53",
+    "yon": "GRID",
+    "giris": 32.967529,
+    "cikis": 33.132366,
+    "pnl": 0.0857,
+    "not": "kademe 11"
+   },
+   {
+    "zaman": "2026-12-07 19:54",
+    "yon": "GRID",
+    "giris": 33.132366,
+    "cikis": 33.298028,
+    "pnl": 0.0857,
+    "not": "kademe 12"
+   },
+   {
+    "zaman": "2026-12-07 19:55",
+    "yon": "GRID",
+    "giris": 33.298028,
+    "cikis": 33.464518,
+    "pnl": 0.0864,
+    "not": "kademe 13"
+   },
+   {
+    "zaman": "2026-12-07 20:06",
+    "yon": "GRID",
+    "giris": 32.967529,
+    "cikis": 33.132366,
+    "pnl": 0.0859,
+    "not": "kademe 11"
+   },
+   {
+    "zaman": "2026-12-07 20:06",
+    "yon": "GRID",
+    "giris": 33.132366,
+    "cikis": 33.298028,
+    "pnl": 0.0859,
+    "not": "kademe 12"
+   },
+   {
+    "zaman": "2026-12-07 20:12",
+    "yon": "GRID",
+    "giris": 33.298028,
+    "cikis": 33.464518,
+    "pnl": 0.0867,
+    "not": "kademe 13"
+   },
+   {
+    "zaman": "2026-12-07 20:14",
+    "yon": "GRID",
+    "giris": 33.464518,
+    "cikis": 33.631841,
+    "pnl": 0.0854,
+    "not": "kademe 14"
+   },
+   {
+    "zaman": "2026-12-07 20:35",
+    "yon": "GRID",
+    "giris": 32.640309,
+    "cikis": 32.803511,
+    "pnl": 0.0862,
+    "not": "kademe 9"
+   },
+   {
+    "zaman": "2026-12-07 20:41",
+    "yon": "GRID",
+    "giris": 32.640309,
+    "cikis": 32.803511,
+    "pnl": 0.0864,
+    "not": "kademe 9"
+   },
+   {
+    "zaman": "2026-12-07 20:44",
+    "yon": "GRID",
+    "giris": 32.803511,
+    "cikis": 32.967529,
+    "pnl": 0.0872,
+    "not": "kademe 10"
+   },
+   {
+    "zaman": "2026-12-07 21:03",
+    "yon": "GRID",
+    "giris": 32.640309,
+    "cikis": 32.803511,
+    "pnl": 0.0867,
+    "not": "kademe 9"
+   },
+   {
+    "zaman": "2026-12-07 21:06",
+    "yon": "GRID",
+    "giris": 32.803511,
+    "cikis": 32.967529,
+    "pnl": 0.0875,
+    "not": "kademe 10"
+   },
+   {
+    "zaman": "2026-12-07 21:13",
+    "yon": "GRID",
+    "giris": 32.967529,
+    "cikis": 33.132366,
+    "pnl": 0.0862,
+    "not": "kademe 11"
+   },
+   {
+    "zaman": "2026-12-07 21:13",
+    "yon": "GRID",
+    "giris": 33.132366,
+    "cikis": 33.298028,
+    "pnl": 0.0862,
+    "not": "kademe 12"
+   },
+   {
+    "zaman": "2026-12-07 21:17",
+    "yon": "GRID",
+    "giris": 33.132366,
+    "cikis": 33.298028,
+    "pnl": 0.0864,
+    "not": "kademe 12"
+   },
+   {
+    "zaman": "2026-12-07 21:18",
+    "yon": "GRID",
+    "giris": 33.298028,
+    "cikis": 33.464518,
+    "pnl": 0.087,
+    "not": "kademe 13"
+   },
+   {
+    "zaman": "2026-12-07 21:24",
+    "yon": "GRID",
+    "giris": 33.298028,
+    "cikis": 33.464518,
+    "pnl": 0.0872,
+    "not": "kademe 13"
+   },
+   {
+    "zaman": "2026-12-07 21:26",
+    "yon": "GRID",
+    "giris": 33.464518,
+    "cikis": 33.631841,
+    "pnl": 0.0857,
+    "not": "kademe 14"
+   },
+   {
+    "zaman": "2026-12-07 21:31",
+    "yon": "GRID",
+    "giris": 33.298028,
+    "cikis": 33.464518,
+    "pnl": 0.0875,
+    "not": "kademe 13"
+   },
+   {
+    "zaman": "2026-12-07 21:34",
+    "yon": "GRID",
+    "giris": 33.464518,
+    "cikis": 33.631841,
+    "pnl": 0.0859,
+    "not": "kademe 14"
+   },
+   {
+    "zaman": "2026-12-07 21:53",
+    "yon": "GRID",
+    "giris": 33.298028,
+    "cikis": 33.464518,
+    "pnl": 0.0877,
+    "not": "kademe 13"
+   },
+   {
+    "zaman": "2026-12-07 22:06",
+    "yon": "GRID",
+    "giris": 33.298028,
+    "cikis": 33.464518,
+    "pnl": 0.088,
+    "not": "kademe 13"
+   },
+   {
+    "zaman": "2026-12-07 22:09",
+    "yon": "GRID",
+    "giris": 33.464518,
+    "cikis": 33.631841,
+    "pnl": 0.0862,
+    "not": "kademe 14"
+   },
+   {
+    "zaman": "2026-12-07 23:03",
+    "yon": "GRID",
+    "giris": 32.803511,
+    "cikis": 32.967529,
+    "pnl": 0.0877,
+    "not": "kademe 10"
+   },
+   {
+    "zaman": "2026-12-07 23:09",
+    "yon": "GRID",
+    "giris": 32.967529,
+    "cikis": 33.132366,
+    "pnl": 0.0864,
+    "not": "kademe 11"
+   },
+   {
+    "zaman": "2026-12-07 23:13",
+    "yon": "GRID",
+    "giris": 33.132366,
+    "cikis": 33.298028,
+    "pnl": 0.0867,
+    "not": "kademe 12"
+   },
+   {
+    "zaman": "2026-12-07 23:15",
+    "yon": "GRID",
+    "giris": 33.298028,
+    "cikis": 33.464518,
+    "pnl": 0.0883,
+    "not": "kademe 13"
+   },
+   {
+    "zaman": "2026-12-07 23:29",
+    "yon": "GRID",
+    "giris": 33.132366,
+    "cikis": 33.298028,
+    "pnl": 0.087,
+    "not": "kademe 12"
+   },
+   {
+    "zaman": "2026-12-07 23:39",
+    "yon": "GRID",
+    "giris": 32.967529,
+    "cikis": 33.132366,
+    "pnl": 0.0867,
+    "not": "kademe 11"
+   },
+   {
+    "zaman": "2026-12-07 23:45",
+    "yon": "GRID",
+    "giris": 33.132366,
+    "cikis": 33.298028,
+    "pnl": 0.0872,
+    "not": "kademe 12"
+   },
+   {
+    "zaman": "2026-12-07 23:50",
+    "yon": "GRID",
+    "giris": 33.298028,
+    "cikis": 33.464518,
+    "pnl": 0.0885,
+    "not": "kademe 13"
+   },
+   {
+    "zaman": "2026-12-07 23:52",
+    "yon": "GRID",
+    "giris": 33.464518,
+    "cikis": 33.631841,
+    "pnl": 0.0864,
+    "not": "kademe 14"
+   },
+   {
+    "zaman": "2026-12-07 23:58",
+    "yon": "GRID",
+    "giris": 33.298028,
+    "cikis": 33.464518,
+    "pnl": 0.0888,
+    "not": "kademe 13"
+   },
+   {
+    "zaman": "2026-12-08 00:08",
+    "yon": "GRID",
+    "giris": 33.464518,
+    "cikis": 33.631841,
+    "pnl": 0.0867,
+    "not": "kademe 14"
+   },
+   {
+    "zaman": "2026-12-08 00:54",
+    "yon": "GRID",
+    "giris": 33.132366,
+    "cikis": 33.298028,
+    "pnl": 0.0875,
+    "not": "kademe 12"
+   },
+   {
+    "zaman": "2026-12-08 00:59",
+    "yon": "GRID",
+    "giris": 33.298028,
+    "cikis": 33.464518,
+    "pnl": 0.0891,
+    "not": "kademe 13"
+   },
+   {
+    "zaman": "2026-12-08 01:17",
+    "yon": "GRID",
+    "giris": 33.298028,
+    "cikis": 33.464518,
+    "pnl": 0.0893,
+    "not": "kademe 13"
+   },
+   {
+    "zaman": "2026-12-08 01:24",
+    "yon": "GRID",
+    "giris": 33.464518,
+    "cikis": 33.631841,
+    "pnl": 0.087,
+    "not": "kademe 14"
+   },
+   {
+    "zaman": "2026-12-08 01:30",
+    "yon": "GRID",
+    "giris": 33.631841,
+    "cikis": 33.8,
+    "pnl": 0.0859,
+    "not": "kademe 15"
+   },
+   {
+    "zaman": "2026-12-08 01:34",
+    "yon": "GRID",
+    "giris": 33.8,
+    "cikis": 33.969,
+    "pnl": 0.0851,
+    "not": "kademe 16"
+   },
+   {
+    "zaman": "2026-12-08 02:00",
+    "yon": "GRID",
+    "giris": 33.631841,
+    "cikis": 33.8,
+    "pnl": 0.0862,
+    "not": "kademe 15"
+   },
+   {
+    "zaman": "2026-12-08 02:08",
+    "yon": "GRID",
+    "giris": 33.631841,
+    "cikis": 33.8,
+    "pnl": 0.0864,
+    "not": "kademe 15"
+   },
+   {
+    "zaman": "2026-12-08 02:20",
+    "yon": "GRID",
+    "giris": 33.464518,
+    "cikis": 33.631841,
+    "pnl": 0.0872,
+    "not": "kademe 14"
+   },
+   {
+    "zaman": "2026-12-08 02:56",
+    "yon": "GRID",
+    "giris": 32.803511,
+    "cikis": 32.967529,
+    "pnl": 0.088,
+    "not": "kademe 10"
+   },
+   {
+    "zaman": "2026-12-08 03:02",
+    "yon": "GRID",
+    "giris": 32.803511,
+    "cikis": 32.967529,
+    "pnl": 0.0883,
+    "not": "kademe 10"
+   },
+   {
+    "zaman": "2026-12-08 03:06",
+    "yon": "GRID",
+    "giris": 32.967529,
+    "cikis": 33.132366,
+    "pnl": 0.087,
+    "not": "kademe 11"
+   },
+   {
+    "zaman": "2026-12-08 03:09",
+    "yon": "GRID",
+    "giris": 32.967529,
+    "cikis": 33.132366,
+    "pnl": 0.0872,
+    "not": "kademe 11"
+   },
+   {
+    "zaman": "2026-12-08 03:09",
+    "yon": "GRID",
+    "giris": 33.132366,
+    "cikis": 33.298028,
+    "pnl": 0.0877,
+    "not": "kademe 12"
+   },
+   {
+    "zaman": "2026-12-08 03:10",
+    "yon": "GRID",
+    "giris": 33.298028,
+    "cikis": 33.464518,
+    "pnl": 0.0896,
+    "not": "kademe 13"
+   },
+   {
+    "zaman": "2026-12-08 03:14",
+    "yon": "GRID",
+    "giris": 33.298028,
+    "cikis": 33.464518,
+    "pnl": 0.0899,
+    "not": "kademe 13"
+   },
+   {
+    "zaman": "2026-12-08 03:15",
+    "yon": "GRID",
+    "giris": 33.464518,
+    "cikis": 33.631841,
+    "pnl": 0.0875,
+    "not": "kademe 14"
+   },
+   {
+    "zaman": "2026-12-08 03:20",
+    "yon": "GRID",
+    "giris": 33.464518,
+    "cikis": 33.631841,
+    "pnl": 0.0877,
+    "not": "kademe 14"
+   },
+   {
+    "zaman": "2026-12-08 03:26",
+    "yon": "GRID",
+    "giris": 33.298028,
+    "cikis": 33.464518,
+    "pnl": 0.0901,
+    "not": "kademe 13"
+   },
+   {
+    "zaman": "2026-12-08 03:28",
+    "yon": "GRID",
+    "giris": 33.464518,
+    "cikis": 33.631841,
+    "pnl": 0.088,
+    "not": "kademe 14"
+   },
+   {
+    "zaman": "2026-12-08 03:31",
+    "yon": "GRID",
+    "giris": 33.631841,
+    "cikis": 33.8,
+    "pnl": 0.0867,
+    "not": "kademe 15"
+   },
+   {
+    "zaman": "2026-12-08 03:37",
+    "yon": "GRID",
+    "giris": 33.631841,
+    "cikis": 33.8,
+    "pnl": 0.087,
+    "not": "kademe 15"
+   },
+   {
+    "zaman": "2026-12-08 03:38",
+    "yon": "GRID",
+    "giris": 33.8,
+    "cikis": 33.969,
+    "pnl": 0.0854,
+    "not": "kademe 16"
+   },
+   {
+    "zaman": "2026-12-08 04:00",
+    "yon": "GRID",
+    "giris": 33.132366,
+    "cikis": 33.298028,
+    "pnl": 0.088,
+    "not": "kademe 12"
+   },
+   {
+    "zaman": "2026-12-08 04:07",
+    "yon": "GRID",
+    "giris": 32.803511,
+    "cikis": 32.967529,
+    "pnl": 0.0885,
+    "not": "kademe 10"
+   },
+   {
+    "zaman": "2026-12-08 04:11",
+    "yon": "GRID",
+    "giris": 32.967529,
+    "cikis": 33.132366,
+    "pnl": 0.0875,
+    "not": "kademe 11"
+   },
+   {
+    "zaman": "2026-12-08 04:12",
+    "yon": "GRID",
+    "giris": 33.132366,
+    "cikis": 33.298028,
+    "pnl": 0.0883,
+    "not": "kademe 12"
+   },
+   {
+    "zaman": "2026-12-08 04:12",
+    "yon": "GRID",
+    "giris": 33.298028,
+    "cikis": 33.464518,
+    "pnl": 0.0904,
+    "not": "kademe 13"
+   },
+   {
+    "zaman": "2026-12-08 04:14",
+    "yon": "GRID",
+    "giris": 33.464518,
+    "cikis": 33.631841,
+    "pnl": 0.0883,
+    "not": "kademe 14"
+   },
+   {
+    "zaman": "2026-12-08 04:17",
+    "yon": "GRID",
+    "giris": 33.298028,
+    "cikis": 33.464518,
+    "pnl": 0.0907,
+    "not": "kademe 13"
+   },
+   {
+    "zaman": "2026-12-08 04:17",
+    "yon": "GRID",
+    "giris": 33.464518,
+    "cikis": 33.631841,
+    "pnl": 0.0885,
+    "not": "kademe 14"
+   },
+   {
+    "zaman": "2026-12-08 04:24",
+    "yon": "GRID",
+    "giris": 33.132366,
+    "cikis": 33.298028,
+    "pnl": 0.0885,
+    "not": "kademe 12"
+   },
+   {
+    "zaman": "2026-12-08 04:25",
+    "yon": "GRID",
+    "giris": 33.298028,
+    "cikis": 33.464518,
+    "pnl": 0.0909,
+    "not": "kademe 13"
+   },
+   {
+    "zaman": "2026-12-08 04:36",
+    "yon": "GRID",
+    "giris": 33.132366,
+    "cikis": 33.298028,
+    "pnl": 0.0888,
+    "not": "kademe 12"
+   },
+   {
+    "zaman": "2026-12-08 04:40",
+    "yon": "GRID",
+    "giris": 33.298028,
+    "cikis": 33.464518,
+    "pnl": 0.0912,
+    "not": "kademe 13"
+   },
+   {
+    "zaman": "2026-12-08 04:45",
+    "yon": "GRID",
+    "giris": 33.464518,
+    "cikis": 33.631841,
+    "pnl": 0.0888,
+    "not": "kademe 14"
+   },
+   {
+    "zaman": "2026-12-08 04:50",
+    "yon": "GRID",
+    "giris": 33.464518,
+    "cikis": 33.631841,
+    "pnl": 0.0891,
+    "not": "kademe 14"
+   },
+   {
+    "zaman": "2026-12-08 04:52",
+    "yon": "GRID",
+    "giris": 33.631841,
+    "cikis": 33.8,
+    "pnl": 0.0872,
+    "not": "kademe 15"
+   },
+   {
+    "zaman": "2026-12-08 05:00",
+    "yon": "GRID",
+    "giris": 33.8,
+    "cikis": 33.969,
+    "pnl": 0.0856,
+    "not": "kademe 16"
+   },
+   {
+    "zaman": "2026-12-08 05:06",
+    "yon": "GRID",
+    "giris": 33.969,
+    "cikis": 34.138845,
+    "pnl": 0.0853,
+    "not": "kademe 17"
+   },
+   {
+    "zaman": "2026-12-08 05:07",
+    "yon": "GRID",
+    "giris": 34.138845,
+    "cikis": 34.309539,
+    "pnl": 0.3585,
+    "not": "kademe 18"
+   },
+   {
+    "zaman": "2026-12-08 05:07",
+    "yon": "GRID",
+    "giris": 34.309539,
+    "cikis": 34.481087,
+    "pnl": 0.5009,
+    "not": "kademe 19"
+   },
+   {
+    "zaman": "2026-12-08 05:09",
+    "yon": "GRID",
+    "giris": 34.481087,
+    "cikis": 34.653492,
+    "pnl": 0.6441,
+    "not": "kademe 20"
+   },
+   {
+    "zaman": "2026-12-08 05:09",
+    "yon": "GRID",
+    "giris": 34.653492,
+    "cikis": 34.82676,
+    "pnl": 0.788,
+    "not": "kademe 21"
+   }
+  ]
+ }
+}
