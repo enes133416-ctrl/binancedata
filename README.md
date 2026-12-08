@@ -210,6 +210,11 @@ karşılaştırmak için: `python -m binance_mcp.strategies soxlb` → `backtest
 (REPORT.md, results.json, işlem CSV'leri, equity_all.png). Rapor ilk/son dönem ayrımı ve ileriye dönük
 ayar seçimi içerir.
 
+Strateji laboratuvarı: `python -m binance_mcp.lab soxlb --test-days 2 --train-days 28` 5 aileyi (Supertrend,
+Bollinger, Donchian, ABD açılış aralığı, gitgel v2) yön x saat (ABD seansı / seans dışı) x kaldıraç / yarım Kelly /
+martingale kombinasyonlarıyla eğitim döneminde tarar, her aileden en iyisini seçip son N günde (görmediği
+dönemde) 1000 $ ile test eder → `backtest/results/<SEMBOL>/lab/`.
+
 ## Ayarlar (ortam değişkenleri)
 
 | Değişken | Varsayılan | Açıklama |

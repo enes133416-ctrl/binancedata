@@ -20,11 +20,13 @@ içinde kontrol edilir (yeşil mum önce dip, kırmızı mum önce tepe), boşlu
 from __future__ import annotations
 
 import argparse
+import calendar
 import csv
 import json
 import os
 import statistics
 import sys
+import time
 from dataclasses import asdict, dataclass, field
 from typing import Any, Callable
 
@@ -67,6 +69,12 @@ class Sim:
     maker_fee: float = 0.02   # %
     slippage: float = 0.02    # % (piyasa/stop emirleri)
     mmr: float = 0.5          # bakım teminatı %
+    sizing: str = "fixed"     # fixed | martingale (kayıptan sonra teminat x mart_mult, kazançta sıfırla)
+    mart_mult: float = 2.0
+    mart_steps: int = 4
+    direction: str = "both"   # both | long | short: izin verilen yön
+    hours: str = "all"        # all | us (ABD seansı, hafta içi) | off (seans dışı)
+    trade_from: int = 0       # bu zamandan (ms) önce pozisyon açılmaz (ısınma bölümü)
 
     def label(self) -> str:
         return "1x" if self.alloc == 1 and self.leverage == 1 else f"{self.alloc:g}x{self.leverage:g}"
@@ -97,6 +105,23 @@ class Decision:
     order_ttl: int = 0
 
 
+def us_session(t: int) -> tuple[int, int] | None:
+    """(open_ms, close_ms) of the US regular session on the UTC day of `t`, None on weekends (DST aware)."""
+    tm = time.gmtime(t / 1000)
+    if tm.tm_wday >= 5:
+        return None
+    y = tm.tm_year
+
+    def nth_sunday(month: int, nth: int) -> int:
+        first = time.gmtime(calendar.timegm((y, month, 1, 0, 0, 0)))
+        return 1 + (6 - first.tm_wday) % 7 + 7 * (nth - 1)
+
+    dst = (tm.tm_mon, tm.tm_mday) >= (3, nth_sunday(3, 2)) and (tm.tm_mon, tm.tm_mday) < (11, nth_sunday(11, 1))
+    day0 = calendar.timegm((y, tm.tm_mon, tm.tm_mday, 0, 0, 0)) * 1000
+    open_ms = day0 + ((13 if dst else 14) * 60 + 30) * MINUTE
+    return open_ms, open_ms + 390 * MINUTE
+
+
 class Engine:
     def __init__(self, bars: list[Candle], sim: Sim) -> None:
         self.b = bars
@@ -107,12 +132,29 @@ class Engine:
         self.curve: list[tuple[int, float]] = []
         self.orders: list[tuple[str, float, float | None, float | None]] = []
         self.orders_exp = -1
+        self.streak = 0
+
+    def allowed(self, side: str | None, t: int) -> bool:
+        s = self.s
+        if side is None or t < s.trade_from:
+            return False
+        if s.direction != "both" and side != s.direction:
+            return False
+        if s.hours != "all":
+            ses = us_session(t)
+            inside = ses is not None and ses[0] <= t < ses[1]
+            if inside != (s.hours == "us"):
+                return False
+        return True
 
     def _open(self, side: str, price: float, i: int, stop, tp) -> None:
         s = self.s
         slip = price * s.slippage / 100
         price = price + slip if side == "long" else price - slip
         margin = self.cash * s.alloc
+        if s.sizing == "martingale":
+            margin *= s.mart_mult ** self.streak
+        margin = min(margin, self.cash)
         if margin <= 0:
             return
         qty = margin * s.leverage / price
@@ -135,6 +177,7 @@ class Engine:
             fee_out = p.qty * price * (s.maker_fee if reason == "tp" else s.taker_fee) / 100
         pnl = gross - p.fee_in - fee_out
         self.cash += pnl
+        self.streak = min(self.streak + 1, s.mart_steps) if pnl < 0 else 0
         self.trades.append({
             "side": p.side, "entry_time": p.open_t, "entry": round(p.entry, 6),
             "exit_time": self.b[i][0], "exit": round(price, 6), "reason": reason,
@@ -192,7 +235,7 @@ class Engine:
                 if d.target != "keep":
                     if self.pos and self.pos.side != d.target:
                         self._close(o, i, "signal")
-                    if d.target and self.pos is None:
+                    if d.target and self.pos is None and self.allowed(d.target, t):
                         self._open(d.target, o, i, d.stop, d.tp)
                     elif d.target and self.pos is not None:
                         if d.stop is not None:
@@ -200,7 +243,7 @@ class Engine:
                         if d.tp is not None:
                             self.pos.tp = d.tp
                 if d.orders and self.pos is None:
-                    self.orders = list(d.orders)
+                    self.orders = [x for x in d.orders if self.allowed(x[0], t)]
                     self.orders_exp = i + d.order_ttl - 1
             self._intrabar(i)
             d = decide(i, self.pos)
@@ -226,6 +269,7 @@ class Strategy:
 
     def __init__(self, **kw: Any) -> None:
         self.p = {**self.defaults(), **kw}
+        self.tf = int(self.p.get("tf", type(self).tf))
 
     def defaults(self) -> dict[str, Any]:
         return {}
@@ -238,6 +282,9 @@ class Strategy:
 
     def prepare(self, bars: list[Candle]) -> None:
         self.b = bars
+
+    def reset(self) -> None:
+        """Clear per-run state so one prepared instance can be run again."""
 
     def decide(self, i: int, pos: Pos | None) -> Decision | None:
         raise NotImplementedError
@@ -395,6 +442,42 @@ class GitgelV2(Strategy):
     def prepare(self, bars):
         super().prepare(bars)
         self.cool = -1
+        p, w, n = self.p, self.p["window"], len(bars)
+        # aralık adayları pozisyondan bağımsızdır: bir kez hesapla (kayan max/min ile)
+        from collections import deque
+        self.cand: list[tuple[float, float] | None] = [None] * n
+        qh: deque = deque()
+        ql: deque = deque()
+        flat = 0
+        for i, x in enumerate(bars):
+            while qh and bars[qh[-1]][2] <= x[2]:
+                qh.pop()
+            qh.append(i)
+            while ql and bars[ql[-1]][3] >= x[3]:
+                ql.pop()
+            ql.append(i)
+            flat += x[2] == x[3]
+            if i >= w:
+                y = bars[i - w]
+                flat -= y[2] == y[3]
+            while qh[0] <= i - w:
+                qh.popleft()
+            while ql[0] <= i - w:
+                ql.popleft()
+            if i < w:
+                continue
+            top, bot = bars[qh[0]][2], bars[ql[0]][3]
+            if bot <= 0 or top == bot or (top - bot) / bot * 100 > p["range_pct"] or flat / w > p["max_flat"]:
+                continue
+            band = (top - bot) * 0.15
+            win = bars[i - w + 1 : i + 1]
+            if (sum(1 for z in win if z[2] >= top - band) < p["touches"]
+                    or sum(1 for z in win if z[3] <= bot + band) < p["touches"]):
+                continue
+            self.cand[i] = (top, bot)
+
+    def reset(self) -> None:
+        self.cool = -1
 
     def decide(self, i, pos):
         p = self.p
@@ -402,19 +485,9 @@ class GitgelV2(Strategy):
             self.cool = i
             return None
         w = p["window"]
-        if i - w + 1 <= self.cool or i < w:
+        if i - w + 1 <= self.cool or self.cand[i] is None:
             return None
-        win = self.b[i - w + 1 : i + 1]
-        top, bot = max(x[2] for x in win), min(x[3] for x in win)
-        if bot <= 0 or (top - bot) / bot * 100 > p["range_pct"] or top == bot:
-            return None
-        flat = sum(1 for x in win if x[2] == x[3]) / w
-        if flat > p["max_flat"]:
-            return None
-        band = (top - bot) * 0.15
-        if (sum(1 for x in win if x[2] >= top - band) < p["touches"]
-                or sum(1 for x in win if x[3] <= bot + band) < p["touches"]):
-            return None
+        top, bot = self.cand[i]
         lt, st = top + p["offset"], bot - p["offset"]
         risk = lt - st
         self.cool = i  # aynı aralık için tekrar emir koyma
@@ -517,7 +590,7 @@ def render_curves(c1m: list[Candle], curves: dict[str, list[tuple[int, float]]],
     cv.text(left, 12, title, TITLE, 2)
     for k in range(5):
         t = t0 + (t1 - t0) * k // 4
-        lab = _fmt(t)[:10]
+        lab = _fmt(t)[5:16] if t1 - t0 < 5 * 1440 * MINUTE else _fmt(t)[:10]
         x = min(max(left, xs(t) - Canvas.text_width(lab) // 2), W - right - Canvas.text_width(lab))
         cv.text(x, H - bottom + 12, lab, AXIS_TEXT, 2)
     return cv.png()

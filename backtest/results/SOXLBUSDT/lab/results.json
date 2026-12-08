@@ -1,0 +1,581 @@
+{
+ "meta": {
+  "symbol": "SOXLBUSDT",
+  "train_from": "2026-11-08 05:12",
+  "test_from": "2026-12-06 05:12",
+  "test_to": "2026-12-08 05:11",
+  "combinations": 2736,
+  "max_dd_rule": 35.0,
+  "test_price_change_pct": -8.01
+ },
+ "chosen": [
+  {
+   "family": "supertrend",
+   "title": "Trend takibi: Supertrend",
+   "desc": "ATR bantlı Supertrend yönü yukarıysa long, aşağıysa short; yön dönünce ters çevir.",
+   "setup": "tf=5,period=10,mult=3.0; yalnız short; tüm saatler; martingale 0.1x3 (x2, 4 adım)",
+   "train": {
+    "family": "supertrend",
+    "params": {
+     "tf": 5,
+     "period": 10,
+     "mult": 3.0
+    },
+    "direction": "short",
+    "hours": "all",
+    "risk": [
+     "martingale",
+     0.1,
+     3
+    ],
+    "kelly": null,
+    "key": "supertrend|{\"mult\": 3.0, \"period\": 10, \"tf\": 5}|short|all",
+    "final": 1921.08,
+    "return_pct": 92.11,
+    "max_dd_pct": 29.51,
+    "trades": 111,
+    "win_rate_pct": 37.8,
+    "liquidations": 0,
+    "open_at_end": true
+   },
+   "test": {
+    "family": "supertrend",
+    "params": {
+     "tf": 5,
+     "period": 10,
+     "mult": 3.0
+    },
+    "direction": "short",
+    "hours": "all",
+    "risk": [
+     "martingale",
+     0.1,
+     3
+    ],
+    "kelly": null,
+    "key": "supertrend|{\"mult\": 3.0, \"period\": 10, \"tf\": 5}|short|all",
+    "final": 1062.96,
+    "return_pct": 6.3,
+    "max_dd_pct": 11.27,
+    "trades": 9,
+    "win_rate_pct": 33.3,
+    "liquidations": 0,
+    "open_at_end": false
+   },
+   "test_trades": [
+    {
+     "side": "short",
+     "entry_time": 1796523300000,
+     "entry": 37.682462,
+     "exit_time": 1796526600000,
+     "exit": 37.977594,
+     "reason": "signal",
+     "pnl": -2.6508,
+     "roi_pct": -2.651,
+     "bars": 11,
+     "equity_after": 997.3492
+    },
+    {
+     "side": "short",
+     "entry_time": 1796537100000,
+     "entry": 37.582482,
+     "exit_time": 1796554500000,
+     "exit": 37.737546,
+     "reason": "signal",
+     "pnl": -3.0687,
+     "roi_pct": -1.538,
+     "bars": 58,
+     "equity_after": 994.2805
+    },
+    {
+     "side": "short",
+     "entry_time": 1796564400000,
+     "entry": 37.14257,
+     "exit_time": 1796566200000,
+     "exit": 37.877574,
+     "reason": "signal",
+     "pnl": -24.8156,
+     "roi_pct": -6.24,
+     "bars": 6,
+     "equity_after": 969.4649
+    },
+    {
+     "side": "short",
+     "entry_time": 1796589000000,
+     "entry": 39.89202,
+     "exit_time": 1796601000000,
+     "exit": 39.937986,
+     "reason": "signal",
+     "pnl": -5.009,
+     "roi_pct": -0.646,
+     "bars": 40,
+     "equity_after": 964.4559
+    },
+    {
+     "side": "short",
+     "entry_time": 1796603400000,
+     "entry": 39.182162,
+     "exit_time": 1796607300000,
+     "exit": 37.95759,
+     "reason": "signal",
+     "pnl": 87.5791,
+     "roi_pct": 9.081,
+     "bars": 13,
+     "equity_after": 1052.0351
+    },
+    {
+     "side": "short",
+     "entry_time": 1796617200000,
+     "entry": 36.262746,
+     "exit_time": 1796627400000,
+     "exit": 36.117222,
+     "reason": "signal",
+     "pnl": 0.9516,
+     "roi_pct": 0.905,
+     "bars": 34,
+     "equity_after": 1052.9866
+    },
+    {
+     "side": "short",
+     "entry_time": 1796639700000,
+     "entry": 35.59288,
+     "exit_time": 1796644200000,
+     "exit": 36.427284,
+     "reason": "signal",
+     "pnl": -7.7251,
+     "roi_pct": -7.336,
+     "bars": 15,
+     "equity_after": 1045.2615
+    },
+    {
+     "side": "short",
+     "entry_time": 1796645700000,
+     "entry": 35.232952,
+     "exit_time": 1796658000000,
+     "exit": 34.016802,
+     "reason": "signal",
+     "pnl": 21.0315,
+     "roi_pct": 10.06,
+     "bars": 41,
+     "equity_after": 1066.293
+    },
+    {
+     "side": "short",
+     "entry_time": 1796686500000,
+     "entry": 33.283342,
+     "exit_time": 1796688900000,
+     "exit": 33.596718,
+     "reason": "signal",
+     "pnl": -3.3333,
+     "roi_pct": -3.126,
+     "bars": 8,
+     "equity_after": 1062.9597
+    }
+   ],
+   "hindsight": {
+    "family": "supertrend",
+    "params": {
+     "tf": 15,
+     "period": 20,
+     "mult": 4.0
+    },
+    "direction": "both",
+    "hours": "all",
+    "risk": [
+     "fixed",
+     1,
+     10
+    ],
+    "kelly": null,
+    "key": "supertrend|{\"mult\": 4.0, \"period\": 20, \"tf\": 15}|both|all",
+    "final": 2402.98,
+    "return_pct": 140.3,
+    "max_dd_pct": 30.55,
+    "trades": 1,
+    "win_rate_pct": 100.0,
+    "liquidations": 0,
+    "open_at_end": true
+   },
+   "hindsight_setup": "tf=15,period=20,mult=4.0; long+short; tüm saatler; sabit 1x10"
+  },
+  {
+   "family": "bb_revert",
+   "title": "Ortalamaya dönüş: Bollinger + EMA200",
+   "desc": "Fiyat EMA200 altındayken (düşüş trendi) üst Bollinger bandının üstünde kapanırsa short, üstündeyken alt bandın altında kapanırsa long. TP: orta bant, stop: 1.5 ATR, zaman stopu.",
+   "setup": "tf=5,k=2.0,atr_stop=1.5; yalnız long; ABD seansı; sabit 1x5",
+   "train": {
+    "family": "bb_revert",
+    "params": {
+     "tf": 5,
+     "k": 2.0,
+     "atr_stop": 1.5
+    },
+    "direction": "long",
+    "hours": "us",
+    "risk": [
+     "fixed",
+     1,
+     5
+    ],
+    "kelly": null,
+    "key": "bb_revert|{\"atr_stop\": 1.5, \"k\": 2.0, \"tf\": 5}|long|us",
+    "final": 1343.35,
+    "return_pct": 34.33,
+    "max_dd_pct": 33.13,
+    "trades": 17,
+    "win_rate_pct": 58.8,
+    "liquidations": 0,
+    "open_at_end": false
+   },
+   "test": {
+    "family": "bb_revert",
+    "params": {
+     "tf": 5,
+     "k": 2.0,
+     "atr_stop": 1.5
+    },
+    "direction": "long",
+    "hours": "us",
+    "risk": [
+     "fixed",
+     1,
+     5
+    ],
+    "kelly": null,
+    "key": "bb_revert|{\"atr_stop\": 1.5, \"k\": 2.0, \"tf\": 5}|long|us",
+    "final": 1000.0,
+    "return_pct": 0.0,
+    "max_dd_pct": 0.0,
+    "trades": 0,
+    "win_rate_pct": null,
+    "liquidations": 0,
+    "open_at_end": false
+   },
+   "test_trades": [],
+   "hindsight": {
+    "family": "bb_revert",
+    "params": {
+     "tf": 5,
+     "k": 2.0,
+     "atr_stop": 2.5
+    },
+    "direction": "short",
+    "hours": "all",
+    "risk": [
+     "fixed",
+     1,
+     10
+    ],
+    "kelly": null,
+    "key": "bb_revert|{\"atr_stop\": 2.5, \"k\": 2.0, \"tf\": 5}|short|all",
+    "final": 1839.3,
+    "return_pct": 83.93,
+    "max_dd_pct": 27.33,
+    "trades": 8,
+    "win_rate_pct": 87.5,
+    "liquidations": 0,
+    "open_at_end": false
+   },
+   "hindsight_setup": "tf=5,k=2.0,atr_stop=2.5; yalnız short; tüm saatler; sabit 1x10"
+  },
+  {
+   "family": "donchian",
+   "title": "Kanal kırılımı: Donchian",
+   "desc": "Kapanış önceki N mumun en yükseğini aşınca long, en düşüğünün altına inince short. Stop: giriş ± 2 ATR, sonra M mumluk karşı kanalla takip.",
+   "setup": "tf=60,entry=20,exit=10; long+short; tüm saatler; martingale 0.1x3 (x2, 4 adım)",
+   "train": {
+    "family": "donchian",
+    "params": {
+     "tf": 60,
+     "entry": 20,
+     "exit": 10
+    },
+    "direction": "both",
+    "hours": "all",
+    "risk": [
+     "martingale",
+     0.1,
+     3
+    ],
+    "kelly": null,
+    "key": "donchian|{\"entry\": 20, \"exit\": 10, \"tf\": 60}|both|all",
+    "final": 1863.07,
+    "return_pct": 86.31,
+    "max_dd_pct": 25.15,
+    "trades": 27,
+    "win_rate_pct": 37.0,
+    "liquidations": 0,
+    "open_at_end": false
+   },
+   "test": {
+    "family": "donchian",
+    "params": {
+     "tf": 60,
+     "entry": 20,
+     "exit": 10
+    },
+    "direction": "both",
+    "hours": "all",
+    "risk": [
+     "martingale",
+     0.1,
+     3
+    ],
+    "kelly": null,
+    "key": "donchian|{\"entry\": 20, \"exit\": 10, \"tf\": 60}|both|all",
+    "final": 1014.79,
+    "return_pct": 1.48,
+    "max_dd_pct": 3.16,
+    "trades": 2,
+    "win_rate_pct": 50.0,
+    "liquidations": 0,
+    "open_at_end": false
+   },
+   "test_trades": [
+    {
+     "side": "long",
+     "entry_time": 1796569200000,
+     "entry": 38.747748,
+     "exit_time": 1796605200000,
+     "exit": 38.172364,
+     "reason": "stop",
+     "pnl": -4.7526,
+     "roi_pct": -4.753,
+     "bars": 10,
+     "equity_after": 995.2474
+    },
+    {
+     "side": "short",
+     "entry_time": 1796623200000,
+     "entry": 35.19296,
+     "exit_time": 1796695200000,
+     "exit": 34.0068,
+     "reason": "stop",
+     "pnl": 19.5395,
+     "roi_pct": 9.816,
+     "bars": 20,
+     "equity_after": 1014.7869
+    }
+   ],
+   "hindsight": {
+    "family": "donchian",
+    "params": {
+     "tf": 5,
+     "entry": 55,
+     "exit": 20
+    },
+    "direction": "short",
+    "hours": "all",
+    "risk": [
+     "fixed",
+     1,
+     10
+    ],
+    "kelly": null,
+    "key": "donchian|{\"entry\": 55, \"exit\": 20, \"tf\": 5}|short|all",
+    "final": 2338.07,
+    "return_pct": 133.81,
+    "max_dd_pct": 30.15,
+    "trades": 3,
+    "win_rate_pct": 66.7,
+    "liquidations": 0,
+    "open_at_end": false
+   },
+   "hindsight_setup": "tf=5,entry=55,exit=20; yalnız short; tüm saatler; sabit 1x10"
+  },
+  {
+   "family": "orb",
+   "title": "Seans: ABD açılış aralığı kırılımı",
+   "desc": "ABD seansının ilk N dakikasının tepe/dibi = açılış aralığı. Tepeye long, dibe short stop emri (OCO); stop karşı kenar ya da orta, TP = rr x risk; seans kapanmadan 5 dk önce kapat.",
+   "setup": "orb_min=60,rr=1.0,stop=mid; yalnız long; tüm saatler; sabit 1x5",
+   "train": {
+    "family": "orb",
+    "params": {
+     "orb_min": 60,
+     "rr": 1.0,
+     "stop": "mid"
+    },
+    "direction": "long",
+    "hours": "all",
+    "risk": [
+     "fixed",
+     1,
+     5
+    ],
+    "kelly": null,
+    "key": "orb|{\"orb_min\": 60, \"rr\": 1.0, \"stop\": \"mid\"}|long|all",
+    "final": 3363.79,
+    "return_pct": 236.38,
+    "max_dd_pct": 23.23,
+    "trades": 10,
+    "win_rate_pct": 90.0,
+    "liquidations": 0,
+    "open_at_end": false
+   },
+   "test": {
+    "family": "orb",
+    "params": {
+     "orb_min": 60,
+     "rr": 1.0,
+     "stop": "mid"
+    },
+    "direction": "long",
+    "hours": "all",
+    "risk": [
+     "fixed",
+     1,
+     5
+    ],
+    "kelly": null,
+    "key": "orb|{\"orb_min\": 60, \"rr\": 1.0, \"stop\": \"mid\"}|long|all",
+    "final": 1000.0,
+    "return_pct": 0.0,
+    "max_dd_pct": 0.0,
+    "trades": 0,
+    "win_rate_pct": null,
+    "liquidations": 0,
+    "open_at_end": false
+   },
+   "test_trades": [],
+   "hindsight": {
+    "family": "orb",
+    "params": {
+     "orb_min": 15,
+     "rr": 1.0,
+     "stop": "opp"
+    },
+    "direction": "both",
+    "hours": "all",
+    "risk": [
+     "half_kelly",
+     null,
+     null
+    ],
+    "kelly": 0.0,
+    "key": "orb|{\"orb_min\": 15, \"rr\": 1.0, \"stop\": \"opp\"}|both|all",
+    "final": 1000.0,
+    "return_pct": 0.0,
+    "max_dd_pct": 0.0,
+    "trades": 0,
+    "win_rate_pct": null,
+    "liquidations": 0,
+    "open_at_end": false
+   },
+   "hindsight_setup": "orb_min=15,rr=1.0,stop=opp; long+short; tüm saatler; yarım Kelly (0x)"
+  },
+  {
+   "family": "gitgel_v2",
+   "title": "Dar aralık kırılımı: gitgel v2",
+   "desc": "Kullanıcının stratejisi düzeltilmiş hali: 30 dk %0.5'lik aralık (ölü/sabit mumlar <%30), tepe+0.02 long / dip-0.02 short stop emri (OCO, 60 dk geçerli), stop = aralığın karşı kenarı, TP = 3 x risk.",
+   "setup": "window=30,rr=4.0; yalnız long; tüm saatler; sabit 1x10",
+   "train": {
+    "family": "gitgel_v2",
+    "params": {
+     "window": 30,
+     "rr": 4.0
+    },
+    "direction": "long",
+    "hours": "all",
+    "risk": [
+     "fixed",
+     1,
+     10
+    ],
+    "kelly": null,
+    "key": "gitgel_v2|{\"rr\": 4.0, \"window\": 30}|long|all",
+    "final": 1734.36,
+    "return_pct": 73.44,
+    "max_dd_pct": 30.22,
+    "trades": 27,
+    "win_rate_pct": 37.0,
+    "liquidations": 0,
+    "open_at_end": false
+   },
+   "test": {
+    "family": "gitgel_v2",
+    "params": {
+     "window": 30,
+     "rr": 4.0
+    },
+    "direction": "long",
+    "hours": "all",
+    "risk": [
+     "fixed",
+     1,
+     10
+    ],
+    "kelly": null,
+    "key": "gitgel_v2|{\"rr\": 4.0, \"window\": 30}|long|all",
+    "final": 1041.74,
+    "return_pct": 4.17,
+    "max_dd_pct": 21.47,
+    "trades": 3,
+    "win_rate_pct": 33.3,
+    "liquidations": 0,
+    "open_at_end": false
+   },
+   "test_trades": [
+    {
+     "side": "long",
+     "entry_time": 1796550840000,
+     "entry": 37.5075,
+     "exit_time": 1796551800000,
+     "exit": 37.272544,
+     "reason": "stop",
+     "pnl": -72.6111,
+     "roi_pct": -7.261,
+     "bars": 16,
+     "equity_after": 927.3889
+    },
+    {
+     "side": "long",
+     "entry_time": 1796560260000,
+     "entry": 37.817562,
+     "exit_time": 1796564100000,
+     "exit": 37.59248,
+     "reason": "stop",
+     "pnl": -64.4425,
+     "roi_pct": -6.949,
+     "bars": 64,
+     "equity_after": 862.9464
+    },
+    {
+     "side": "long",
+     "entry_time": 1796576460000,
+     "entry": 38.847768,
+     "exit_time": 1796582280000,
+     "exit": 39.68,
+     "reason": "tp",
+     "pnl": 178.7906,
+     "roi_pct": 20.719,
+     "bars": 97,
+     "equity_after": 1041.737
+    }
+   ],
+   "hindsight": {
+    "family": "gitgel_v2",
+    "params": {
+     "window": 30,
+     "rr": 2.0
+    },
+    "direction": "both",
+    "hours": "all",
+    "risk": [
+     "fixed",
+     1,
+     10
+    ],
+    "kelly": null,
+    "key": "gitgel_v2|{\"rr\": 2.0, \"window\": 30}|both|all",
+    "final": 1132.61,
+    "return_pct": 13.26,
+    "max_dd_pct": 16.64,
+    "trades": 3,
+    "win_rate_pct": 66.7,
+    "liquidations": 0,
+    "open_at_end": false
+   },
+   "hindsight_setup": "window=30,rr=2.0; long+short; tüm saatler; sabit 1x10"
+  }
+ ]
+}
