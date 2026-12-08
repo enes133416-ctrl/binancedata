@@ -7,3 +7,7 @@ dist/
 venv/
 *.png
 !docs/*.png
+
+# backtest: ham mum önbelleği yeniden indirilebilir, sonuç grafikleri saklanır
+backtest/data/
+!backtest/results/**/*.png

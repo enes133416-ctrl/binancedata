@@ -192,6 +192,19 @@ python -m binance_mcp.cli chart eth 4h --limit 150 -o eth.png
 Diğer komutlar: `ticker`, `tops`, `klines`, `ta`, `trades`, `movers`, `overview`, `search`, `futures`, `status`.
 Vadeli piyasa için komuttan önce `-m futures` ekleyin.
 
+## Backtest: gitgel (aralık kırılımı) stratejisi
+
+```bash
+python -m binance_mcp.backtest soxlb                       # 1 dk geçmişi indir, oco + both, duyarlılık tablosu
+python -m binance_mcp.backtest soxlb --mode both --window 60 --offset 0.02 --offset-mode pct --no-grid
+```
+
+Fiyat `--window` mum boyunca en fazla %0.5'lik aralıkta gidip gelince tepenin `--offset` üstüne LONG,
+dibinin altına SHORT stop emri konur (anaparanın 1/4'ü, 10x), teminata göre %25 kârda TP alınır,
+yeni anaparayla devam edilir. Sonuçlar `backtest/results/<SEMBOL>/` altına kaydedilir:
+`REPORT.md`, işlem listesi `trades_*.csv`, `summary_*.json`, anapara grafiği `equity_*.png`, `grid.json`.
+Ham mumlar `backtest/data/` altında önbelleklenir (git'e girmez).
+
 ## Ayarlar (ortam değişkenleri)
 
 | Değişken | Varsayılan | Açıklama |

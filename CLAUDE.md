@@ -26,5 +26,8 @@ The project's `.mcp.json` registers it as the `binance` server.
 ## Development
 - Pure standard library + `mcp` (works with mcp 1.x and 2.x). No API key needed.
 - Tests (offline, mocked): `python3 -m unittest discover -s tests -v` and `node --test tests/test_engine.js`
+- `binance_mcp/backtest.py` is the range-breakout ("gitgel") backtest:
+  `python3 -m binance_mcp.backtest soxlb` writes `backtest/results/<SYMBOL>/` (REPORT.md, trades CSV, summary
+  JSON, equity PNG, grid.json); raw 1m candles are cached in `backtest/data/` (gitignored).
 - `web/` is the live signal panel (static HTML/JS, GitHub Pages). `web/engine.js` and
   `binance_mcp/signals.py` implement the same scoring: change both together (a parity test checks it).
