@@ -99,6 +99,42 @@ Motor testleri: `node --test tests/test_engine.js`.
 
 ---
 
+## Emir Defteri Etki Modeli (Tampermonkey, Binance sayfasında)
+
+`web/userscripts/binance-orderbook-impact.user.js`, Binance'in işlem sayfasında (`/trade/BTC_USDT`,
+`/futures/SOXLUSDT` vb.) sağ altta açılan sürüklenebilir bir paneldir. Sorduğu soru şu: **"Defterdeki bu
+alım/satım duvarları gerçekleşirse fiyat nereye gider, alım-satım akışı fiyatı ne kadar oynatıyor?"**
+
+- **Duvarlar ve senaryolar:** fiyata yakın büyük emir kümeleri (ör. 44.65'te $100K satış, 44.60'ta $25K
+  satış). Her biri için fiyatı oraya getirmek için gereken piyasa alımı ("Ulaşmak için"), duvarı da yemek
+  için gereken tutar ("Yemek için") ve duvar bitince görünen fiyat. Her duvarın yaşı, ne kadarının
+  işlemle yendiği ve ne kadarının **işlemsiz iptal edildiği** (spoof şüphesi) izlenir.
+- **Derinlik:** fiyatı ±%0,25 / 0,5 / 1 / 2 / 5 oynatmak için gereken alım/satım. "Ne olur?" kutusuna
+  kendi tutarınızı yazıp ($) defterin anlık tepkisini görürsünüz.
+- **Öğrenilen etki:** son ~1000 adet 1 dk mumdan net alım akışı ile fiyat değişimi arasındaki ilişki
+  (karekök/doğrusal etki modeli, R²), akış kalıcılığı ρ ve volatilite σ. "$100K net alım ≈ +%x" ve
+  defterin söylediğiyle gerçekleşenin oranı gösterilir.
+- **Tahminler (1 / 5 / 10 / 30 dk):** son 60 sn akış + defter dengesi + trend; yol üstünde akışın
+  yiyemeyeceği bir duvar varsa hedef o duvarda kesilir. Her tahmin kaydedilir (tarayıcıda, GM depolama).
+- **Sonuçlar:** süre dolunca tahmin gerçek fiyatla karşılaştırılır: tuttu / kısmen / tutmadı, yön isabeti,
+  ortalama hata. Tutmayanlar için **neden** yazılır: akış tersine döndü, duvar çekildi/yendi, iceberg,
+  yeni duvar, BTC hareketi, volatilite, fitil, veri kesintisi vb. Modelin katsayıları sonuçlara göre
+  kendini ayarlar (coin başına).
+- **Hata günlüğü:** panelin altındaki metni **Kopyala** ile alıp Claude'a yapıştırın; hatalar birlikte
+  incelenip model düzeltilir. İsterseniz TXT olarak indirilebilir.
+
+**Kurulum:** tarayıcıya [Tampermonkey](https://www.tampermonkey.net/) kurun → *Yeni betik oluştur* →
+içeriği silip `web/userscripts/binance-orderbook-impact.user.js` dosyasını yapıştırın → kaydedin →
+Binance işlem sayfasını yenileyin. (`main`'e birleştirildikten sonra
+`https://enes133416-ctrl.github.io/binancedata/userscripts/binance-orderbook-impact.user.js` adresini
+açmak da Tampermonkey kurulum ekranını getirir.)
+
+> Vadeli (futures) verisi Türkiye'den çalışır; ABD'den HTTP 451 döner, panel bunu açıkça yazar. Duvarlar
+> her an iptal edilebilir ve kısa vadeli tahminler zayıftır: en az 30-50 sonuç birikmeden güvenmeyin.
+> Analiz aracıdır, yatırım tavsiyesi değildir; emir göndermez. Motor testleri: `node --test tests/test_obi.js`.
+
+---
+
 ## Kurulum: 3 yol
 
 > **Önemli:** Binance, ABD'deki sunuculara erişimi engelliyor (HTTP 451). Kendi bilgisayarınızda
@@ -236,6 +272,7 @@ Vadeli piyasa için komuttan önce `-m futures` ekleyin.
 
 ```bash
 python -m unittest discover -s tests -v
+node --test tests/test_engine.js tests/test_obi.js
 ```
 
 Testler çevrimdışıdır (Binance yanıtları taklit edilir).
