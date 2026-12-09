@@ -28,3 +28,6 @@ The project's `.mcp.json` registers it as the `binance` server.
 - Tests (offline, mocked): `python3 -m unittest discover -s tests -v` and `node --test tests/test_engine.js`
 - `web/` is the live signal panel (static HTML/JS, GitHub Pages). `web/engine.js` and
   `binance_mcp/signals.py` implement the same scoring: change both together (a parity test checks it).
+- `backtest/` is an offline backtester for SOXL/SOXS TradFi perpetuals (1m candles, stdlib only):
+  `python3 -m backtest.run`, report in `backtest/README.md`. Large data files (30d/120d) are
+  gitignored and re-downloaded automatically.

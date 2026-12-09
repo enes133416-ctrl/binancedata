@@ -7,3 +7,5 @@ dist/
 venv/
 *.png
 !docs/*.png
+backtest/data/*_30d.csv
+backtest/data/*_120d.csv

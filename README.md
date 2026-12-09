@@ -71,6 +71,15 @@ Motor testleri: `node --test tests/test_engine.js`.
 
 ---
 
+## Backtest: SOXL / SOXS mesai dışı kırılım (backtest/)
+
+Binance TradFi perpetual `SOXLUSDT` / `SOXSUSDT` için 1 dakikalık mumlarla çevrimdışı backtest motoru.
+Sonuçlar, bulunan eksiklikler ve yeni yöntem: [backtest/README.md](backtest/README.md).
+
+```bash
+python3 -m backtest.run --trades
+```
+
 ## Kurulum: 3 yol
 
 > **Önemli:** Binance, ABD'deki sunuculara erişimi engelliyor (HTTP 451). Kendi bilgisayarınızda
