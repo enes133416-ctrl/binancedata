@@ -208,5 +208,39 @@ class ChartTests(unittest.TestCase):
         self.assertTrue(png.startswith(b"\x89PNG"))
 
 
+class LeverageTests(unittest.TestCase):
+    INFO = {"symbols": [
+        {"symbol": s, "status": "TRADING", "quoteAsset": q, "contractType": "PERPETUAL"}
+        for s, q in (("BTCUSDT", "USDT"), ("ETHUSDT", "USDT"), ("SOLUSDT", "USDT"), ("BTCUSDC", "USDC"))
+    ] + [{"symbol": "OLDUSDT", "status": "SETTLING", "quoteAsset": "USDT", "contractType": "PERPETUAL"}]}
+    BRACKETS = [
+        {"symbol": "SOLUSDT", "brackets": [{"initialLeverage": 75, "notionalCap": 50000}, {"initialLeverage": 50, "notionalCap": 1e6}]},
+        {"symbol": "ETHUSDT", "brackets": [{"initialLeverage": 125, "notionalCap": 80000}]},
+        {"symbol": "BTCUSDT", "brackets": [{"initialLeverage": 125, "notionalCap": 300000}, {"initialLeverage": 100, "notionalCap": 8e5}]},
+        {"symbol": "BTCUSDC", "brackets": [{"initialLeverage": 125, "notionalCap": 1e5}]},
+        {"symbol": "OLDUSDT", "brackets": [{"initialLeverage": 200, "notionalCap": 1}]},
+    ]
+
+    def _get(self, market, path, params=None, cache_ttl=0):
+        if path.endswith("exchangeInfo"):
+            return self.INFO
+        return [tick("BTCUSDT", 1, 0, 9e9), tick("ETHUSDT", 1, 0, 5e9), tick("SOLUSDT", 1, 0, 1e9)]
+
+    def test_ranking(self):
+        with mock.patch("binance_mcp.market.client.get", side_effect=self._get), \
+                mock.patch("binance_mcp.market.client.signed_get", return_value=self.BRACKETS):
+            out = md.max_leverage_ranking(limit=50)
+            self.assertEqual([r[1] for r in out["rows"]], ["BTCUSDT", "ETHUSDT", "SOLUSDT"])
+            self.assertEqual(out["rows"][0][:4], [1, "BTCUSDT", 125, 300000])
+            self.assertEqual(len(md.max_leverage_ranking(limit=2)["rows"]), 2)
+            self.assertEqual(md.max_leverage_ranking(quote=None)["universe_size"], 4)
+
+    def test_signed_get_needs_key(self):
+        from binance_mcp.client import BinanceClient
+        with mock.patch.dict(os.environ, {"BINANCE_API_KEY": "", "BINANCE_API_SECRET": ""}):
+            with self.assertRaises(BinanceError):
+                BinanceClient().signed_get("futures", "/fapi/v1/leverageBracket")
+
+
 if __name__ == "__main__":
     unittest.main()

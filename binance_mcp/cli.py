@@ -10,6 +10,7 @@ Examples:
     binance-data futures btc
     binance-data scan                      # 10 coinlik izleme listesi, kısa vade sinyal
     binance-data scan hype night --threshold 50
+    binance-data leverage --limit 50       # en yüksek kaldıraçlı vadeli kontratlar (API anahtarı gerekir)
 """
 
 from __future__ import annotations
@@ -91,6 +92,11 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("--min-target", type=float, default=0.5)
     s.add_argument("--max-minutes", type=float, default=15)
 
+    s = sub.add_parser("leverage", help="en yüksek kaldıraçlı vadeli kontratlar (okuma izinli API anahtarı gerekir)")
+    s.add_argument("--limit", type=int, default=50)
+    s.add_argument("--quote", default="USDT", help="USDT, USDC ... veya ALL")
+    s.add_argument("--table", action="store_true", help="JSON yerine okunur tablo yazdır")
+
     sub.add_parser("status", help="bağlantı kontrolü")
 
     a = p.parse_args(argv)
@@ -126,6 +132,15 @@ def main(argv: list[str] | None = None) -> int:
             out = md.futures_metrics(a.symbol, a.period, a.history)
         elif a.cmd == "scan":
             out = sg.scan_watchlist(a.coins or None, a.market or "futures", a.threshold, a.min_target, a.max_minutes)
+        elif a.cmd == "leverage":
+            out = md.max_leverage_ranking(a.limit, None if a.quote.upper() == "ALL" else a.quote)
+            if a.table:
+                print(f"{out['time']} ({out['timezone']}), {out['universe_size']} kontrat, quote={out['quote']}")
+                print(f"{'#':>3}  {'Sembol':<18}{'Maks. kaldıraç':>15}{'Bu kaldıraçta maks. pozisyon':>30}{'24s hacim (USDT)':>20}")
+                for rank, sym, lev, cap, qv, _ in out["rows"]:
+                    print(f"{rank:>3}  {sym:<18}{str(lev) + 'x':>15}{cap:>30,.0f}{qv:>20,.0f}")
+                print(out["note"])
+                return 0
         else:
             out = md.status()
     except BinanceError as exc:

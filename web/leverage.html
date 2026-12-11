@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>En Yüksek Kaldıraçlı Vadeli Kontratlar</title>
+<style>
+  :root { --bg:#0b0e14; --panel:#121722; --line:#232a36; --text:#e6e9ef; --muted:#8a93a6; --up:#2ebd85; --dn:#f6465d; --acc:#f0b90b; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  header { display:flex; flex-wrap:wrap; align-items:center; gap:8px 16px; padding:10px 16px; border-bottom:1px solid var(--line); background:var(--panel); }
+  header h1 { font-size:16px; margin:0; }
+  header a { color:var(--acc); font-size:13px; margin-left:auto; }
+  main { padding:12px 16px 40px; max-width:1100px; margin:0 auto; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:12px; margin-bottom:12px; }
+  .card h2 { font-size:14px; margin:0 0 8px; }
+  .row { display:flex; flex-wrap:wrap; gap:8px 14px; align-items:center; }
+  label { color:var(--muted); font-size:13px; display:flex; align-items:center; gap:6px; }
+  input, select { background:#0e121a; color:var(--text); border:1px solid var(--line); border-radius:6px; padding:7px 8px; font:inherit; font-size:14px; }
+  input.key { width:100%; font-family:ui-monospace, monospace; font-size:12px; }
+  input[type=number] { width:70px; }
+  .btn { background:#1b2130; color:var(--text); border:1px solid var(--line); border-radius:6px; padding:7px 14px; cursor:pointer; font:inherit; }
+  .btn.pri { background:var(--acc); color:#111; border-color:var(--acc); font-weight:600; }
+  .muted { color:var(--muted); } .small { font-size:12px; } .up { color:var(--up); } .dn { color:var(--dn); }
+  .msg { padding:8px 10px; border-radius:6px; margin:8px 0; font-size:13px; }
+  .msg.err { background:#3a1418; color:#ffb3bd; } .msg.ok { background:#10291f; color:#9be3c3; } .msg.info { background:#1b2130; color:var(--muted); }
+  .wrap { overflow-x:auto; border:1px solid var(--line); border-radius:8px; }
+  table { width:100%; border-collapse:collapse; }
+  th { text-align:left; font-weight:500; color:var(--muted); font-size:12px; padding:8px; border-bottom:1px solid var(--line); background:var(--panel); white-space:nowrap; }
+  td { padding:7px 8px; border-bottom:1px solid #1a202b; white-space:nowrap; }
+  tbody tr.main { cursor:pointer; } tbody tr.main:hover { background:#151b27; }
+  .num { font-family:ui-monospace, SFMono-Regular, Menlo, monospace; font-size:13px; text-align:right; }
+  th.num { font-family:inherit; font-size:12px; }
+  .lev { font-weight:700; color:var(--acc); }
+  tr.tiers td { background:#0e121a; white-space:normal; }
+  tr.tiers table td, tr.tiers table th { padding:4px 8px; font-size:12px; }
+  details summary { cursor:pointer; color:var(--acc); }
+  ol { padding-left:20px; margin:6px 0; } li { margin:3px 0; }
+</style>
+</head>
+<body>
+<header>
+  <h1>En Yüksek Kaldıraçlı Vadeli Kontratlar <span class="muted" style="font-weight:400">· Binance USDⓈ-M</span></h1>
+  <a href="index.html">← Sinyal Paneli</a>
+</header>
+<main>
+  <div class="card">
+    <h2>1) Binance API anahtarı (sadece okuma)</h2>
+    <p class="small muted" style="margin:0 0 8px">Binance kontrat başına maksimum kaldıracı sadece API anahtarıyla veriyor.
+      Anahtar bu sitenin sunucusuna gitmez: sadece bu tarayıcıda durur ve istek doğrudan Binance'e gider.</p>
+    <details class="small" style="margin-bottom:8px">
+      <summary>Telefondan anahtar nasıl oluşturulur?</summary>
+      <ol class="muted">
+        <li>Binance uygulaması → Profil (sol üst) → <b>API Yönetimi</b> → <b>API Oluştur</b> → "Sistem tarafından oluşturulan".</li>
+        <li>Bir isim ver (ör. <i>kaldirac-liste</i>), güvenlik doğrulamasını yap.</li>
+        <li>İzinlerde <b>sadece "Okumayı Etkinleştir"</b> açık kalsın. <b>Vadeli/Spot işlem ve Çekim izinlerini açma.</b></li>
+        <li><b>API Key</b> ve <b>Secret Key</b>'i kopyalayıp aşağıya yapıştır. Secret Key bir kez gösterilir.</li>
+        <li>Vadeli hesabın hiç açılmamışsa önce Vadeli sekmesinden hesabı aç; yoksa Binance anahtarı reddedebilir.</li>
+      </ol>
+    </details>
+    <div style="display:grid; gap:8px">
+      <input id="apiKey" class="key" type="password" placeholder="API Key" autocomplete="off" spellcheck="false">
+      <input id="apiSecret" class="key" type="password" placeholder="Secret Key" autocomplete="off" spellcheck="false">
+    </div>
+    <div class="row" style="margin-top:8px">
+      <label><input id="remember" type="checkbox" style="width:auto"> Bu cihazda hatırla</label>
+      <label><input id="show" type="checkbox" style="width:auto"> Göster</label>
+      <button class="btn" id="forget">Anahtarı sil</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>2) Listele</h2>
+    <div class="row">
+      <label>Kaç kontrat <input id="limit" type="number" min="1" max="1000" value="50"></label>
+      <label>Teminat <select id="quote"><option>USDT</option><option>USDC</option><option value="ALL">Hepsi</option></select></label>
+      <label>Ara <input id="filter" type="text" placeholder="ör. SOL" style="width:110px"></label>
+      <button class="btn pri" id="go">Listeyi getir</button>
+    </div>
+    <div id="msg"></div>
+  </div>
+
+  <div id="meta" class="small muted" style="margin:0 0 6px"></div>
+  <div class="wrap" id="tableWrap" hidden>
+    <table>
+      <thead><tr>
+        <th>#</th><th>Kontrat</th><th class="num">Maks. kaldıraç</th><th class="num">Bu kaldıraçta maks. pozisyon</th>
+        <th class="num">Son fiyat</th><th class="num">24s %</th><th class="num">24s hacim</th>
+      </tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+  <p class="small muted">Maksimum kaldıraç sadece en küçük pozisyon diliminde geçerlidir; pozisyon büyüdükçe düşer.
+    Bir satıra dokununca tüm dilimler açılır. Eşit kaldıraçta sıralama 24 saatlik hacme göredir.
+    Yüksek kaldıraçta küçük bir ters hareket pozisyonu tasfiye eder. Yatırım tavsiyesi değildir.</p>
+</main>
+
+<script src="leverage.js"></script>
+<script>
+'use strict';
+const BASE = 'https://fapi.binance.com';
+const LS = 'lev.';
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const fmtUsd = (x) => !isFinite(x) ? '—' : x >= 1e9 ? (x / 1e9).toFixed(2) + ' Mr' : x >= 1e6 ? (x / 1e6).toFixed(1) + ' Mn' : Math.round(x).toLocaleString('tr-TR');
+const fmtPrice = (x) => x == null || !isFinite(x) ? '—' : x >= 100 ? x.toLocaleString('tr-TR', { maximumFractionDigits: 2 }) : String(+x.toPrecision(5));
+let rows = [];
+const open = new Set();
+
+function store() { return $('#remember').checked ? localStorage : sessionStorage; }
+function loadKeys() {
+  const remembered = localStorage.getItem(LS + 'key') != null;
+  $('#remember').checked = remembered;
+  const s = remembered ? localStorage : sessionStorage;
+  $('#apiKey').value = s.getItem(LS + 'key') || '';
+  $('#apiSecret').value = s.getItem(LS + 'secret') || '';
+}
+function saveKeys() {
+  for (const s of [localStorage, sessionStorage]) { s.removeItem(LS + 'key'); s.removeItem(LS + 'secret'); }
+  const k = $('#apiKey').value.trim(), sec = $('#apiSecret').value.trim();
+  if (k && sec) { store().setItem(LS + 'key', k); store().setItem(LS + 'secret', sec); }
+}
+function msg(text, kind = 'info') { $('#msg').innerHTML = text ? `<div class="msg ${kind}">${esc(text)}</div>` : ''; }
+
+async function hmacHex(secret, data) {
+  const enc = new TextEncoder();
+  const key = await crypto.subtle.importKey('raw', enc.encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  const sig = await crypto.subtle.sign('HMAC', key, enc.encode(data));
+  return Array.from(new Uint8Array(sig), (b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+async function call(path, headers) {
+  let r;
+  try { r = await fetch(BASE + path, { headers }); }
+  catch (e) { throw new Error('Binance\'e bağlanılamadı (internet, bölge engeli ya da tarayıcı engeli). VPN açıksa kapatıp tekrar deneyin.'); }
+  let body = null;
+  try { body = await r.json(); } catch { /* boş */ }
+  if (!r.ok) throw new Error(Leverage.errorText(r.status, body));
+  return body;
+}
+
+async function fetchList() {
+  const key = $('#apiKey').value.trim(), secret = $('#apiSecret').value.trim();
+  if (!key || !secret) { msg('Önce API Key ve Secret Key girin.', 'err'); return; }
+  if (!window.crypto || !crypto.subtle) { msg('Bu tarayıcı imza (WebCrypto) desteklemiyor; sayfayı https ile açın.', 'err'); return; }
+  saveKeys();
+  $('#go').disabled = true;
+  msg('Binance\'ten alınıyor…');
+  try {
+    const [time, info, tickers] = await Promise.all([
+      call('/fapi/v1/time'), call('/fapi/v1/exchangeInfo'), call('/fapi/v1/ticker/24hr').catch(() => []),
+    ]);
+    const offset = time.serverTime - Date.now();
+    const q = `recvWindow=10000&timestamp=${Date.now() + offset}`;
+    const sig = await hmacHex(secret, q);
+    const brackets = await call(`/fapi/v1/leverageBracket?${q}&signature=${sig}`, { 'X-MBX-APIKEY': key });
+    rows = Leverage.rank(brackets, info, tickers, $('#quote').value);
+    $('#meta').textContent = `Veri zamanı: ${new Date(time.serverTime).toLocaleString('tr-TR', { hour12: false })} · ${rows.length} aktif kontrat`;
+    msg('');
+    render();
+  } catch (e) {
+    msg(e.message, 'err');
+  } finally {
+    $('#go').disabled = false;
+  }
+}
+
+function render() {
+  const f = $('#filter').value.trim().toUpperCase();
+  const limit = Math.max(1, Math.min(1000, parseInt($('#limit').value, 10) || 50));
+  const list = rows.map((r, i) => ({ ...r, rank: i + 1 })).filter((r) => !f || r.symbol.includes(f)).slice(0, limit);
+  const html = [];
+  for (const r of list) {
+    const ch = r.change == null ? '—' : (r.change > 0 ? '+' : '') + r.change.toFixed(2) + '%';
+    html.push(`<tr class="main" data-s="${esc(r.symbol)}"><td class="muted">${r.rank}</td><td><b>${esc(r.symbol)}</b></td>
+      <td class="num lev">${r.maxLeverage}x</td><td class="num">${fmtUsd(r.capAtMax)} ${esc(r.quote)}</td>
+      <td class="num">${fmtPrice(r.last)}</td><td class="num ${r.change > 0 ? 'up' : r.change < 0 ? 'dn' : ''}">${ch}</td>
+      <td class="num">${fmtUsd(r.volume)}</td></tr>`);
+    if (open.has(r.symbol)) {
+      const t = r.tiers.map((x) => `<tr><td class="num">${x.leverage}x</td><td class="num">${fmtUsd(x.floor)} – ${fmtUsd(x.cap)}</td><td class="num">%${(x.mmr * 100).toFixed(2)}</td></tr>`).join('');
+      html.push(`<tr class="tiers"><td></td><td colspan="6"><table><thead><tr><th class="num">Kaldıraç</th><th class="num">Pozisyon aralığı (${esc(r.quote)})</th><th class="num">Bakım teminatı</th></tr></thead><tbody>${t}</tbody></table></td></tr>`);
+    }
+  }
+  $('#rows').innerHTML = html.join('') || '<tr><td colspan="7" class="muted">Sonuç yok.</td></tr>';
+  $('#tableWrap').hidden = false;
+}
+
+$('#rows').addEventListener('click', (e) => {
+  const tr = e.target.closest('tr.main');
+  if (!tr) return;
+  const s = tr.dataset.s;
+  open.has(s) ? open.delete(s) : open.add(s);
+  render();
+});
+$('#go').addEventListener('click', fetchList);
+$('#filter').addEventListener('input', () => rows.length && render());
+$('#limit').addEventListener('change', () => rows.length && render());
+$('#quote').addEventListener('change', () => rows.length && fetchList());
+$('#remember').addEventListener('change', saveKeys);
+$('#show').addEventListener('change', (e) => { for (const id of ['#apiKey', '#apiSecret']) $(id).type = e.target.checked ? 'text' : 'password'; });
+$('#forget').addEventListener('click', () => {
+  $('#apiKey').value = ''; $('#apiSecret').value = ''; $('#remember').checked = false; saveKeys();
+  msg('Anahtar bu cihazdan silindi.', 'ok');
+});
+loadKeys();
+</script>
+</body>
+</html>

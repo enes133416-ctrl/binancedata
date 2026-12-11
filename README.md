@@ -64,7 +64,7 @@ izleme listesi: SUN, TRX, JST, GENIUS, SC, KMNO, HYPE, LUNC, NIGHT, LISTA (Ayarl
 
 Aynı skor mantığı MCP tarafında `scan_watchlist` aracı ve `python3 -m binance_mcp.cli scan` komutudur
 (`binance_mcp/signals.py`; `tests/test_signals.py` iki motorun aynı skoru verdiğini kontrol eder).
-Motor testleri: `node --test tests/test_engine.js`.
+Motor testleri: `node --test tests/test_engine.js tests/test_leverage.js`.
 
 > Bu bir analiz aracıdır, yatırım tavsiyesi değildir ve emir açamaz. Önce “Sinyal kayıtları” sekmesinde
 > en az 30-50 sinyalin isabetini görün; 20x kaldıraçta %5 ters hareket pozisyonu tasfiye eder.
@@ -189,8 +189,32 @@ python -m binance_mcp.cli book btc --levels 20 --group 100
 python -m binance_mcp.cli chart eth 4h --limit 150 -o eth.png
 ```
 
-Diğer komutlar: `ticker`, `tops`, `klines`, `ta`, `trades`, `movers`, `overview`, `search`, `futures`, `status`.
+Diğer komutlar: `ticker`, `tops`, `klines`, `ta`, `trades`, `movers`, `overview`, `search`, `futures`, `scan`, `leverage`, `status`.
 Vadeli piyasa için komuttan önce `-m futures` ekleyin.
+
+### En yüksek kaldıraçlı 50 vadeli kontrat
+
+**Bilgisayar yoksa:** panelde sağ üstteki **"Kaldıraç listesi →"** bağlantısı ya da doğrudan
+`https://enes133416-ctrl.github.io/binancedata/leverage.html`. Telefonda açılır; okuma izinli API
+anahtarını girip "Listeyi getir"e basın. Anahtar sadece tarayıcıda durur, istek doğrudan Binance'e gider.
+Bir satıra dokununca kontratın tüm kaldıraç dilimleri açılır.
+
+Terminalden:
+
+Binance kontrat başına maksimum kaldıracı sadece API anahtarıyla veriyor. Binance > **API Yönetimi**'nden
+**sadece "Okumayı etkinleştir"** izinli bir anahtar oluşturun (işlem/çekim izni vermeyin, mümkünse IP
+kısıtlaması koyun). Komutu Türkiye'den çalıştırın; ABD sunucularında vadeli API engelli.
+
+```bash
+export BINANCE_API_KEY="..."
+export BINANCE_API_SECRET="..."
+python -m binance_mcp.cli leverage --limit 50 --table
+```
+
+Windows PowerShell'de: `$env:BINANCE_API_KEY="..."` ve `$env:BINANCE_API_SECRET="..."`.
+`--quote ALL` ile USDC kontratları da listelenir. Sıralama maksimum kaldıraca, eşitlikte 24 saatlik
+hacme göredir. "Bu kaldıraçta maks. pozisyon" sütunu, o kaldıracın geçerli olduğu en büyük pozisyon
+büyüklüğüdür (USDT).
 
 ## Ayarlar (ortam değişkenleri)
 
@@ -199,6 +223,7 @@ Vadeli piyasa için komuttan önce `-m futures` ekleyin.
 | `BINANCE_TZ_OFFSET` | `3` | Saatlerin gösterileceği UTC farkı (Türkiye = 3) |
 | `BINANCE_SPOT_BASE_URL` | api.binance.com, …, data-api.binance.vision | Virgülle ayrılmış spot adresleri (sırayla denenir) |
 | `BINANCE_FUTURES_BASE_URL` | `https://fapi.binance.com` | Vadeli adresi |
+| `BINANCE_API_KEY`, `BINANCE_API_SECRET` | (yok) | Sadece `leverage` komutu için, okuma izinli anahtar |
 | `BINANCE_TIMEOUT` | `10` | İstek zaman aşımı (saniye) |
 | `MCP_TRANSPORT` | `stdio` | `http` ile uzak sunucu modu |
 | `PORT`, `HOST`, `MCP_PATH` | `8000`, `0.0.0.0`, `/mcp` | HTTP modu ayarları |
