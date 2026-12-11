@@ -64,7 +64,7 @@ izleme listesi: SUN, TRX, JST, GENIUS, SC, KMNO, HYPE, LUNC, NIGHT, LISTA (Ayarl
 
 Aynı skor mantığı MCP tarafında `scan_watchlist` aracı ve `python3 -m binance_mcp.cli scan` komutudur
 (`binance_mcp/signals.py`; `tests/test_signals.py` iki motorun aynı skoru verdiğini kontrol eder).
-Motor testleri: `node --test tests/test_engine.js`.
+Motor testleri: `node --test tests/test_engine.js tests/test_leverage.js`.
 
 > Bu bir analiz aracıdır, yatırım tavsiyesi değildir ve emir açamaz. Önce “Sinyal kayıtları” sekmesinde
 > en az 30-50 sinyalin isabetini görün; 20x kaldıraçta %5 ters hareket pozisyonu tasfiye eder.
@@ -193,6 +193,13 @@ Diğer komutlar: `ticker`, `tops`, `klines`, `ta`, `trades`, `movers`, `overview
 Vadeli piyasa için komuttan önce `-m futures` ekleyin.
 
 ### En yüksek kaldıraçlı 50 vadeli kontrat
+
+**Bilgisayar yoksa:** panelde sağ üstteki **"Kaldıraç listesi →"** bağlantısı ya da doğrudan
+`https://enes133416-ctrl.github.io/binancedata/leverage.html`. Telefonda açılır; okuma izinli API
+anahtarını girip "Listeyi getir"e basın. Anahtar sadece tarayıcıda durur, istek doğrudan Binance'e gider.
+Bir satıra dokununca kontratın tüm kaldıraç dilimleri açılır.
+
+Terminalden:
 
 Binance kontrat başına maksimum kaldıracı sadece API anahtarıyla veriyor. Binance > **API Yönetimi**'nden
 **sadece "Okumayı etkinleştir"** izinli bir anahtar oluşturun (işlem/çekim izni vermeyin, mümkünse IP
