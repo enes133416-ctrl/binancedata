@@ -595,6 +595,46 @@ def futures_metrics(symbol: str, period: str = "1h", history: int = 12) -> dict[
     return out
 
 
+def max_leverage_ranking(limit: int = 50, quote: str | None = "USDT") -> dict[str, Any]:
+    """USDⓈ-M perpetuals ranked by maximum leverage (needs a read-only API key).
+
+    max_leverage is the first (smallest) bracket's initialLeverage; max_leverage_notional_cap is
+    the largest position size (USDT) at which that leverage is still allowed. Ties are broken by
+    24h quote volume.
+    """
+    brackets = client.signed_get("futures", "/fapi/v1/leverageBracket")
+    info = client.exchange_info("futures")
+    perps = {s["symbol"]: s for s in info.get("symbols", [])
+             if s.get("status") == "TRADING" and s.get("contractType") == "PERPETUAL"}
+    q = quote.upper() if quote else None
+    try:
+        vol = {t["symbol"]: float(t["quoteVolume"]) for t in client.get("futures", PATHS["futures"]["24hr"], cache_ttl=10)}
+    except BinanceError:
+        vol = {}
+    rows = []
+    for b in brackets:
+        sym = b.get("symbol")
+        s = perps.get(sym)
+        tiers = b.get("brackets") or []
+        if not s or not tiers or (q and s.get("quoteAsset") != q):
+            continue
+        top = max(tiers, key=lambda t: int(t["initialLeverage"]))
+        rows.append({
+            "symbol": sym, "max_leverage": int(top["initialLeverage"]),
+            "max_leverage_notional_cap": n(top["notionalCap"]),
+            "quote_volume_24h": n(vol.get(sym, 0), 6), "brackets": len(tiers),
+        })
+    rows.sort(key=lambda r: (-r["max_leverage"], -r["quote_volume_24h"]))
+    limit = max(1, min(int(limit), 1000))
+    cols = ["rank", "symbol", "max_leverage", "max_leverage_notional_cap", "quote_volume_24h", "brackets"]
+    return {
+        "market": "futures (USDⓈ-M perpetual)", "quote": q or "ALL", "timezone": TZ_LABEL,
+        "time": fmt_time(time.time() * 1000), "universe_size": len(rows), "columns": cols,
+        "rows": [[i + 1] + [r[c] for c in cols[1:]] for i, r in enumerate(rows[:limit])],
+        "note": "Maksimum kaldıraç sadece en küçük pozisyon diliminde geçerlidir; pozisyon büyüdükçe düşer.",
+    }
+
+
 def status() -> dict[str, Any]:
     out: dict[str, Any] = {"timezone": TZ_LABEL}
     for m in ("spot", "futures"):

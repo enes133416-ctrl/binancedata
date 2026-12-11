@@ -189,8 +189,25 @@ python -m binance_mcp.cli book btc --levels 20 --group 100
 python -m binance_mcp.cli chart eth 4h --limit 150 -o eth.png
 ```
 
-Diğer komutlar: `ticker`, `tops`, `klines`, `ta`, `trades`, `movers`, `overview`, `search`, `futures`, `status`.
+Diğer komutlar: `ticker`, `tops`, `klines`, `ta`, `trades`, `movers`, `overview`, `search`, `futures`, `scan`, `leverage`, `status`.
 Vadeli piyasa için komuttan önce `-m futures` ekleyin.
+
+### En yüksek kaldıraçlı 50 vadeli kontrat
+
+Binance kontrat başına maksimum kaldıracı sadece API anahtarıyla veriyor. Binance > **API Yönetimi**'nden
+**sadece "Okumayı etkinleştir"** izinli bir anahtar oluşturun (işlem/çekim izni vermeyin, mümkünse IP
+kısıtlaması koyun). Komutu Türkiye'den çalıştırın; ABD sunucularında vadeli API engelli.
+
+```bash
+export BINANCE_API_KEY="..."
+export BINANCE_API_SECRET="..."
+python -m binance_mcp.cli leverage --limit 50 --table
+```
+
+Windows PowerShell'de: `$env:BINANCE_API_KEY="..."` ve `$env:BINANCE_API_SECRET="..."`.
+`--quote ALL` ile USDC kontratları da listelenir. Sıralama maksimum kaldıraca, eşitlikte 24 saatlik
+hacme göredir. "Bu kaldıraçta maks. pozisyon" sütunu, o kaldıracın geçerli olduğu en büyük pozisyon
+büyüklüğüdür (USDT).
 
 ## Ayarlar (ortam değişkenleri)
 
@@ -199,6 +216,7 @@ Vadeli piyasa için komuttan önce `-m futures` ekleyin.
 | `BINANCE_TZ_OFFSET` | `3` | Saatlerin gösterileceği UTC farkı (Türkiye = 3) |
 | `BINANCE_SPOT_BASE_URL` | api.binance.com, …, data-api.binance.vision | Virgülle ayrılmış spot adresleri (sırayla denenir) |
 | `BINANCE_FUTURES_BASE_URL` | `https://fapi.binance.com` | Vadeli adresi |
+| `BINANCE_API_KEY`, `BINANCE_API_SECRET` | (yok) | Sadece `leverage` komutu için, okuma izinli anahtar |
 | `BINANCE_TIMEOUT` | `10` | İstek zaman aşımı (saniye) |
 | `MCP_TRANSPORT` | `stdio` | `http` ile uzak sunucu modu |
 | `PORT`, `HOST`, `MCP_PATH` | `8000`, `0.0.0.0`, `/mcp` | HTTP modu ayarları |

@@ -7,6 +7,8 @@ back to the public market-data mirror ``data-api.binance.vision``.
 
 from __future__ import annotations
 
+import hashlib
+import hmac
 import json
 import os
 import threading
@@ -113,6 +115,46 @@ class BinanceClient:
                 )
             )
         raise BinanceError(f"Binance'e ulaşılamadı ({market}). Denenen adresler: {'; '.join(errors)}.{hint}")
+
+    # ------------------------------------------------------------ signed
+    def signed_get(self, market: str, path: str, params: dict[str, Any] | None = None) -> Any:
+        """GET a USER_DATA endpoint signed with BINANCE_API_KEY / BINANCE_API_SECRET.
+
+        Only used for read-only account data (e.g. leverage brackets). A key with just
+        "Enable Reading" permission is enough; the key never leaves this machine except
+        in the request header to Binance.
+        """
+        key = os.environ.get("BINANCE_API_KEY", "").strip()
+        secret = os.environ.get("BINANCE_API_SECRET", "").strip()
+        if not key or not secret:
+            raise BinanceError(
+                "Bu komut Binance API anahtarı istiyor. Binance > API Yönetimi'nden sadece 'Okumayı etkinleştir'"
+                " izinli bir anahtar oluşturup BINANCE_API_KEY ve BINANCE_API_SECRET ortam değişkenlerine yazın."
+            )
+        clean = {k: v for k, v in (params or {}).items() if v is not None}
+        clean.setdefault("recvWindow", 10000)
+        clean["timestamp"] = int(time.time() * 1000)
+        query = urllib.parse.urlencode(clean)
+        sig = hmac.new(secret.encode(), query.encode(), hashlib.sha256).hexdigest()
+        base = self.bases[market][self._preferred[market]]
+        url = f"{base}{path}?{query}&signature={sig}"
+        req = urllib.request.Request(
+            url, headers={"User-Agent": USER_AGENT, "Accept": "application/json", "X-MBX-APIKEY": key}
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=TIMEOUT) as resp:
+                return json.loads(resp.read().decode("utf-8"))
+        except urllib.error.HTTPError as exc:
+            body = exc.read().decode("utf-8", "replace")[:300]
+            try:
+                body = json.loads(body).get("msg", body)
+            except ValueError:
+                pass
+            if exc.code == 451:
+                body = "Binance bu ülkeden vadeli işlem erişimini engelliyor; komutu Türkiye'den çalıştırın."
+            raise BinanceError(f"Binance hata döndürdü (HTTP {exc.code}): {body}") from None
+        except (urllib.error.URLError, TimeoutError, OSError) as exc:
+            raise BinanceError(f"Binance'e ulaşılamadı ({base}): {getattr(exc, 'reason', exc)}") from None
 
     # ------------------------------------------------------------ helpers
     def exchange_info(self, market: str) -> dict[str, Any]:
