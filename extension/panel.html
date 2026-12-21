@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yön Analizi</title>
+<link rel="stylesheet" href="panel.css">
+</head>
+<body>
+<div class="tabs">
+  <button data-tab="analysis" class="on">Analiz</button>
+  <button data-tab="scan">Tarama</button>
+  <button data-tab="validation">Doğrulama</button>
+  <button data-tab="settings">Ayarlar</button>
+</div>
+<div class="symbar"><input id="sym" placeholder="BTCUSDT" spellcheck="false" autocomplete="off"><button class="btn" id="go">Aç</button></div>
+<div id="view" class="wrap"></div>
+<script src="src/util.js"></script>
+<script src="src/marketData.js"></script>
+<script src="src/orderBookAnalyzer.js"></script>
+<script src="src/tradeFlowAnalyzer.js"></script>
+<script src="src/liquidityAnalyzer.js"></script>
+<script src="src/volatilityAnalyzer.js"></script>
+<script src="src/supportResistance.js"></script>
+<script src="src/openInterestAnalyzer.js"></script>
+<script src="src/probabilityCalibration.js"></script>
+<script src="src/defaultModel.js"></script>
+<script src="src/directionEngine.js"></script>
+<script src="src/backtestEngine.js"></script>
+<script src="src/scanner.js"></script>
+<script src="src/storage.js"></script>
+<script src="src/dashboard.js"></script>
+<script src="src/validationSummary.js"></script>
+<script src="src/app.js"></script>
+</body>
+</html>
