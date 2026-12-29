@@ -17,6 +17,8 @@ The project's `.mcp.json` registers it as the `binance` server.
 - "Which coin is giving a signal now?" / short-term long-short questions about the watchlist
   (SUN TRX JST GENIUS SC KMNO HYPE LUNC NIGHT LISTA): use `scan_watchlist`, give entry/target/stop/ETA
   per leverage from its plan, and say when nothing passes the threshold instead of forcing a trade.
+- Backtests of the user's range + hedge method: `python3 -m binance_mcp.cli backtest <coin> --days 3`
+  (`binance_mcp/backtest.py`). Report losing results as they are, and say when the sample is small.
 - Reply in the user's language (usually Turkish). Quote the timestamp of the data you used.
 - Cloud sessions (claude.ai/code) run on US servers: Binance blocks futures there (HTTP 451), and spot
   data automatically comes from the `data-api.binance.vision` mirror. If futures data fails for this
