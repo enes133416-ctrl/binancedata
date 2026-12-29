@@ -189,6 +189,22 @@ python -m binance_mcp.cli book btc --levels 20 --group 100
 python -m binance_mcp.cli chart eth 4h --limit 150 -o eth.png
 ```
 
+### Yöntem backtesti (aralık + hedge)
+
+Dar aralıkta üstten short / alttan long açıp kırılıma karşı ters emir koyan yöntemi, istediğiniz coinde
+geçmiş veriyle test eder ve hedge'siz / düşük riskli versiyonlarla karşılaştırır:
+
+```bash
+python -m binance_mcp.cli backtest soxsb --days 3
+```
+
+```bash
+python -m binance_mcp.cli backtest btc --days 30 --leverage 10 --tp-roi 10 --sl-roi 20 --margin 50
+```
+
+Komisyon ve 1 tick kayma dahildir, funding hariçtir. Vadeli için `-m futures` ekleyin; API engelliyse günlük
+arşiv kullanılır. Tüm ayarlar: `backtest --help`. Geçmiş sonuç gelecek için garanti değildir.
+
 Diğer komutlar: `ticker`, `tops`, `klines`, `ta`, `trades`, `movers`, `overview`, `search`, `futures`, `status`.
 Vadeli piyasa için komuttan önce `-m futures` ekleyin.
 
